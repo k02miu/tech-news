@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-11-29 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-11-29 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 2026-11-28 08:00 〜 2026-11-29 08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>TRENDnet の無線ルーター2製品（TEW-751DR／TEW-733GR）- UPnP 処理に CVSS 10.0 の2件、PoC 公開済み <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>TRENDnet TEW-751DR／TEW-733GR ファームウェア 1.03B01</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138004（<code>/soap.cgi</code> の soapcgi_main、UPnP IGD Control Endpoint）、CVE-2026-138005（<code>htdocs/upnpinc/gena.php</code> の GENA_notify_init、UPnP Event Handler）</td></tr>
+<tr><th>深刻度</th><td>いずれも CVSSv4.0 10.0（Critical）</td></tr>
+<tr><th>対策</th><td>当面は管理画面・UPnP の WAN 側公開を停止。ベンダー修正版の情報を待つ</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-138004</strong> は <code>/soap.cgi</code> の soapcgi_main で引数 <code>service</code> を操作すると OS コマンドインジェクションが成立、<strong>CVE-2026-138005</strong> は gena.php の GENA_notify_init で引数 <code>uri</code> を操作すると同様に任意コマンドを実行される。いずれもリモートから攻撃でき、エクスプロイトはすでに公開されている。</li>
+<li>家庭・小規模オフィス向けの無線ルーターで、既定で外部公開される想定は薄いものの、UPnP 有効時に踏み台化されるおそれがある。該当機種は早急に構成を確認されたい。（NVD 登録 2026-11-28）</li>
+</ul>
+
+<h3>Tenda AC10U ルーター - ATE サービスで OS コマンドインジェクション（CVE-2026-138082、CVSSv4.0 10.0） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Tenda AC10U 15.03.06.48_multi_TDE01</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138082</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 10.0（Critical）</td></tr>
+<tr><th>対策</th><td>該当ファームウェアの使用を避け、外部公開を停止。修正情報を待つ</td></tr>
+</table>
+<ul>
+<li>ファームウェアの <code>/bin/httpd</code> に含まれる ATE サービスの ate_ifconfig_set 関数を操作すると OS コマンドインジェクションが成立する。リモートから攻撃可能で、エクスプロイトは公開済み。（NVD 登録 2026-11-29）</li>
+</ul>
+
+<h3>Kestra 1.3.36 未満 - 反射型 XSS で BASIC 認証 Cookie を窃取、インスタンス乗っ取り（CVE-2026-138119、CVSSv3.1 8.8） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Kestra 1.3.36 未満（Java ベースのワークフロー基盤）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138119</td></tr>
+<tr><th>深刻度</th><td>CVSSv3.1 8.8（High）</td></tr>
+<tr><th>対策</th><td>1.3.36 以降へ更新</td></tr>
+</table>
+<ul>
+<li>実行一覧ページの <code>sort</code> パラメータを不正な値にすると、エラートーストで未サニタイズのまま HTML が描画され反射型 XSS が成立する。攻撃者はログイン済みの利用者を細工したリンクへ誘導し、HttpOnly 属性のない BASIC_AUTH の資格情報 Cookie を窃取してインスタンスを乗っ取れる。（NVD 登録 2026-11-28）</li>
+</ul>
+
+<h3>HyperSpy（Python）- 細工した .hspy／.zspy ファイルで任意コード実行（CVE-2026-138117／138118、CVSSv3.1 7.8） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>HyperSpy 1.2.0〜2.6.0 未満（CVE-2026-138117）／1.4.0〜2.6.0 未満（CVE-2026-138118）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138117、CVE-2026-138118</td></tr>
+<tr><th>深刻度</th><td>いずれも CVSSv3.1 7.8（High）</td></tr>
+<tr><th>対策</th><td>2.6.0 以降へ更新。信頼できないファイルを開かない</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-138117</strong> は <code>sympy.sympify()</code> で評価される式文字列に細工を施した axis・Expression コンポーネント等を埋め込み、<code>hs.load()</code> やモデル復元時に任意の Python コードを実行させる。</li>
+<li><strong>CVE-2026-138118</strong> はモデルの <code>_class_dump</code> 等に悪意ある pickle ペイロードを埋め込み、<code>cloudpickle.loads()</code>（1.x 系は dill）を実行させる安全でないデシリアライズ。科学技術計算のデータファイルは取り扱いに注意が必要。（NVD 登録 2026-11-28）</li>
+</ul>
+
+<h3>Gammu 1.45.2 未満 - バックアップファイル処理にバッファオーバーフロー4件（CVSSv3.1 7.0〜7.8） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Gammu 1.45.2 未満（携帯電話のバックアップ・復元ツール）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138160・138161・138163（いずれも 7.8）、CVE-2026-138162（7.0）</td></tr>
+<tr><th>深刻度</th><td>High（最大 CVSSv3.1 7.8）</td></tr>
+<tr><th>対策</th><td>1.45.2 以降へ更新。信頼できないバックアップを復元しない</td></tr>
+</table>
+<ul>
+<li>ReadBackupTextLen のスタックバッファオーバーフロー（CVE-2026-138160）、LoadBackup の MD5 値による領域破壊（CVE-2026-138161）、ReadWAPSettingsEntry のヒープバッファオーバーフロー（CVE-2026-138163）、ALCATEL_EncodeString のスタックバッファオーバーフロー（CVE-2026-138162）が確認された。いずれも細工したバックアップファイルを <code>convertbackup</code>／<code>restore</code> で読み込ませることでクラッシュやコード実行に至るおそれがある。（NVD 登録 2026-11-28）</li>
+</ul>
+
+<h3>その他（11-28〜11-29 登録分）</h3>
+<table class="cve-table">
+<tr><th>GPAC</th><td>26.07.0 未満の httpout フィルタにパストラバーサル（CVE-2026-138294、CVSSv3.1 7.5）。未正規化のリクエストパスで <code>../</code> 等を送られ、設定ファイル・TLS 秘密鍵・資格情報を読まれるおそれ。</td></tr>
+<tr><th>edbrowse</th><td>3.8.19 以下に整数オーバーフロー（CVE-2026-138159、7.5）。2GB 超の応答本文でヒープを破壊される。</td></tr>
+<tr><th>TencentCloud Octop</th><td>1.0.3b7 以下にパストラバーサル（CVE-2026-138079、7.4）と認証欠如（CVE-2026-138080、7.3）。1.0.3b8 で修正。</td></tr>
+<tr><th>OpenAirInterface</th><td>oai-cn5g-udr 2.2.2 以下、Nudr_DR の <code>ueId</code> 経由の SQL インジェクション（CVE-2026-138050、7.3）。</td></tr>
+<tr><th>ハードコード鍵・認証情報</th><td>Cloud-CV EvalAI（CVE-2026-138055、Django／JWT、7.3）、SonicJS（CVE-2026-138056、7.3）、go-dev-frame sponge（CVE-2026-138074、7.3）、shopizer（CVE-2026-138075、Java、7.3）、gpmall（CVE-2026-138083、Java、7.3）、aurora（CVE-2026-138087、SpringBoot／JWT、7.3）、0x2E fusion（CVE-2026-138078、Go、7.3）。いずれもリモートから悪用可能で PoC 公開済み。</td></tr>
+<tr><th>その他</th><td>uvwt agentdock 1.1.1 以下の認証欠如（CVE-2026-138077、7.3）、POSTAL 2 の Steam Workshop MOD によるサンドボックス脱出（CVE-2026-138154、8.6）など。</td></tr>
+</table>
+
+<div class="devtools">
+<table class="cve-table">
+<tr><th>OpenClaw</th><td>新規リリースあり。<strong>2026.12.1-beta.1</strong>（2026-11-28 公開、pre-release）で、信頼済みプロキシ認証に Cloudflare Access JWT の検証を任意で追加するなど認証まわりの強化を含む。安定版は 2026.11.x 系。</td></tr>
+<tr><th>Hermes Agent</th><td>新規リリースあり。<strong>v0.23.5</strong>（2026-11-28 公開、安定版）。v0.23.4 以降の約338 PR をまとめたロールアップで、セキュリティ特化の記載はない。</td></tr>
+<tr><th>Claude Code</th><td>対象期間内の新規リリースなし（最新は v2.1.332、2026-11-25 公開）。</td></tr>
+</table>
+</div>
+
+<hr>
+<p class="empty-notice">JVN・JPCERT/CC の新規公表、および Security NEXT の新規記事は、本対象期間（週末）では確認されませんでした（JVN の最新は 2026-11-27 12:00 の EspoCRM・マイナアプリ、Security NEXT の最新は 2026-11-27 分＝いずれも既報）。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>ZOZO - ZOZOTOWN／WEAR by ZOZO への直接不正アクセス、最大約594万人分の情報漏えいのおそれ <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社ZOZO</td></tr>
+<tr><th>発覚</th><td>2026-10-21 に監視システムが異常を検知、調査開始。2026-11-27 にお詫びとお知らせを公表</td></tr>
+<tr><th>影響</th><td>開発環境（ZOZOTOWN）で最大約<strong>594万人</strong>分（注文内容・金額、ポイント残高・利用履歴、性別・郵便番号・都道府県・靴のサイズなど）。クラウド上のギフトラッピング画像が最大約45.6万人分。WEAR by ZOZO の検証環境で最大2,020人分。本番環境（自社サーバーDB）で1人分。氏名・住所・電話・メール・生年月日・クレジットカード情報・口座情報・パスワードは含まれず、二次被害も未確認</td></tr>
+<tr><th>一次情報</th><td>ZOZO「当社システムへの不正アクセスによる情報漏えいに関するお詫びとお知らせ」（2026-11-27）</td></tr>
+</table>
+<ul>
+<li>第三者は、認証制限のかかった開発環境のシステムの脆弱性を悪用してデータベース上の情報を閲覧・取得し、あわせて管理用ページから本番環境のクラウドサービスの認証情報を窃取。これを用いてクラウド上の本番環境に不正アクセスし、さらに別の認証情報を取得して自社サーバー上のデータベースの一部にも到達していた。開発環境には過去時点の本番データを氏名等マスクのうえ保存していたが、他情報との照合で個人を識別し得るため個人情報漏えいとして対応している。</li>
+<li>ZOZO は検知当日に対象の認証情報を無効化・再設定し、攻撃元の通信を遮断。侵入口の管理用ページを削除し、外部からのアクセス経路の遮断と脆弱性修正を実施。対策後は同様の不正アクセスは確認されていない。2026-11-27 より該当者へ個別連絡を開始した。（ZOZO 2026-11-27）</li>
+</ul>
+
+<h3>プレイド「KARTE」サプライチェーン攻撃 - 波及企業の公表が続く（日本経済新聞社「日経ID」約540万件、アットコンタクト 2万6,547件） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社プレイド（「KARTE」）および同サービスを利用していた各社</td></tr>
+<tr><th>発覚</th><td>2026-11-13 未明に第三者による不正アクセス、同日 08:59 に検知し全サービス停止。11-16 に公表、11-20 に調査結果を公表</td></tr>
+<tr><th>影響</th><td>KARTE 連携データ（会員情報等）570社、解析データ 487社、キャッシュデータ 409社、外部連携の認証情報 754社。日本経済新聞社は「日経ID」利用者の<strong>539万9,986件</strong>（2026-11-27 公表）、コンタクトレンズ通販「アットコンタクト」は<strong>2万6,547件</strong>（住所・電話番号等を含む）の漏えいを確認</td></tr>
+<tr><th>一次情報</th><td>プレイド 2026-11-16／11-20、日本経済新聞社・合同会社ロケットボーイズ 2026-11-27 ほか</td></tr>
+</table>
+<ul>
+<li>公開経路の内部処理にあった脆弱性を悪用され、認証情報を窃取されて管理画面にも不正アクセスされた。契約終了後に削除されるべきデータが人為的な運用管理の不備で残っていたことも判明しており、過去に利用していた（退会済みの）利用者も対象になり得る。</li>
+<li>サービスは 11-13 から全停止中で、段階的な再開は 2027年1月中旬を目標としている。対象企業から利用者への連絡は、プレイドから企業へのデータ受け渡し（11-24 以降）を経て順次進む。漏えい公表を装った偽メール・SMS への注意が必要。（プレイド、ZOZO ほか各社公表）</li>
+</ul>
+
+<h3>東北電力フロンティア - 外部メール配信サービスへの不正アクセス、調査の結果は個人情報の漏えいなし <span class="badge-low">Low</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>東北電力フロンティア（東北電力グループ）</td></tr>
+<tr><th>発覚</th><td>外部メール配信サービスへの不正アクセス。2026-11-27 に調査結果を公表、11-28 に報道</td></tr>
+<tr><th>影響</th><td>「eポイントモール」等の会員情報について、外部への個人情報の漏えいは確認されず</td></tr>
+<tr><th>一次情報</th><td>同社発表、日本経済新聞・にいがた経済新聞 2026-11-27〜28</td></tr>
+</table>
+<ul>
+<li>委託先の外部メール配信サービスが不正アクセスを受け、最大約10万件のメールアドレス等の漏えいの可能性が指摘されていたが、調査の結果、同グループからの情報漏えいは確認されなかったと結論づけられた。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
