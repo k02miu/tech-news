@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-11-29 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-11-29 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 対象期間内に新規リリースなし（最新 v2.1.332）</h2>
+<p>公式RSSフィード（code.claude.com/docs/en/changelog/rss.xml）を確認いたしましたところ、対象期間（2026-11-28 09:00 〜 2026-11-29 09:00 JST）内に公開された新規リリースは確認されませんでした。最新バージョンは <strong>v2.1.332</strong>（2026-11-25 10:37 JST 公開）ですわ。</p>
+<h3>📌 最新版 v2.1.332 の主な内容（参考）</h3>
+<ul>
+  <li><strong>MCPサーバー由来のスキル（ベータ）</strong>: <code>/</code> メニューに <code>server:skill</code> 形式で表示されます。</li>
+  <li><strong>PreSkillShellCommand フック</strong>: スキル・コマンド読み込み時のインラインシェルコマンドを拒否できるフックイベントが追加されました。</li>
+  <li><strong>モデル既定値の変更</strong>: Microsoft Foundry の既定モデルが Sonnet 5.5 に、Google Cloud Agent Platform と Foundry の <code>sonnet</code> エイリアスも Sonnet 5.5 に変更されました。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">ソースへのリンク（Claude Code changelog）</a></p>
+
+<h2>🤖 Hermes Agent — v0.23.5</h2>
+<p>対象期間内に <strong>v0.23.5</strong>（2026-11-28 12:20 JST 公開）がリリースされました。あわせて canary ビルド <code>canary.20261128T064458Z-v0.23.5</code>（2026-11-28 16:57 JST 公開）も公開されております。</p>
+<h3>🔧 主な内容</h3>
+<ul>
+  <li><strong>パッチリリース</strong>: v0.23.4 以降の約338件のマージ済みPR（1,262非マージコミット / 1,146ファイル、+57,989 −5,346）をまとめた安定版です。CLI・インストーラ・Microsoft Store アプリ・Docker・Hermes Cloud に配布されます。</li>
+  <li><strong>CLI / TUI</strong>: OSC 7577 によるプログラム再開プロトコルに対応いたしました。</li>
+  <li><strong>ゲートウェイ</strong>: アイドル状態のチャットが全経路でバックグラウンド圧縮されるようになりました。ローカルゲートウェイ起動前に既定プラグインの有界プレフライトを実行します。</li>
+  <li><strong>ツール</strong>: <code>read_file</code> が負のオフセットによる末尾読み出しとディレクトリ一覧に対応し、<code>search_files</code> は内容検索が十分な結果であるかを明示するようになりました。</li>
+  <li><strong>プラグインAPI</strong>: OAuth エントリでリダイレクトURIを固定可能に。ターン発生元・セッション生成方法・cronスケジューリング・ゲートウェイのサイレンスヘルパーなど新しいAPI面が追加されました。</li>
+  <li><strong>プロバイダ</strong>: Solstice プロバイダがステートレスな Interactions API へ移行いたしました。</li>
+  <li><strong>修正</strong>: プロファイルのリネーム・移動・削除時にプラグインの作業が正しいプロファイルに紐付くよう、一連の不具合が修正されました。</li>
+</ul>
+<p>なお、この期間の詳細なキュレーション済みリリースノートは v0.24.0 にて公開される予定ですわ。</p>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases">ソースへのリンク（GitHub Releases）</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.1-beta.1</h2>
+<p>対象期間内に <strong>v2026.12.1-beta.1</strong>（2026-11-28 09:21 JST 公開）がリリースされました。</p>
+<h3>🔧 主な変更</h3>
+<ul>
+  <li><strong>アップデート方式</strong>: Git インストールは準備済みリリースと常駐ランチャーを使う方式に、パッケージ更新は稼働中の Gateway を止めずに準備する方式になりました。</li>
+  <li><strong>プロンプトキャッシュ</strong>: 圧縮時に暖かいプロンプトキャッシュを経路横断で再利用し、読み取り専用のプリウォームでアイドル時のキャッシュを維持します。自動圧縮はコンテキストウィンドウの85%で開始されます。</li>
+  <li><strong>Lean Gateways</strong>: コアワーカーコードを単一ホストで共有し、メモリ予算内でワーカー増加を許可することで、小型マシンのメモリ負荷を軽減いたします。</li>
+  <li><strong>Templates / Session Share</strong>: エージェントのメニューから共有可能に、テンプレートはチャットにファイルを展開せずプレビュー可能に。認可済み共有セッションはアウトバウンドWSS経由で取得し、元の Control UI で開けます。</li>
+  <li><strong>Skills</strong>: ClawHub カタログをカテゴリ別に閲覧・検索でき、インストール済みスキルはダイアログではなく全画面ページで開くようになりました。</li>
+  <li><strong>セキュリティ</strong>: 信頼済みプロキシ認証で、転送ヘッダーのみに依存せず Cloudflare Access JWT 検証を任意で有効化できます。管理画面ではプロジェクト単位の制限付きロール共有とチャットからのプロファイルロール割当が可能になりました。</li>
+  <li><strong>その他</strong>: Slack チャネル一覧取得と Knowledge 経由の学習、GBrain のプラグインインストーラ接続（Apple Silicon / x86-64 Linux で Bun 不要のネイティブ導入）、プライマリ・フォールバックモデルの harness 選択、OpenCode のブラウザサインイン、<code>/codex review</code> のブランチ・コミット・カスタム指示指定などが加わりました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">ソースへのリンク（GitHub Releases）</a></p>
+
+<h2>🐋 Orca — v1.4.281</h2>
+<p>対象期間内に <strong>v1.4.281</strong>（2026-11-28 17:15 JST 公開）がリリースされました。サブタイトルは「Even better agy support, app rail polish &amp; Phone app improvements」ですわ。</p>
+<h3>🔧 主な変更</h3>
+<ul>
+  <li><strong>agy サポート強化</strong>: 選択した agy アカウントが、古いバージョンが以前のサインインを復元した場合でもチャットとターミナルで使われます。</li>
+  <li><strong>アプリレールのUI統一</strong>: Artifacts・Automations・Skills・Tasks・Plugins が一貫したページスタイルになりました（設定 → Experimental → App Rail で有効化）。</li>
+  <li><strong>スマートフォンアプリ改善</strong>: セッションタブがサイドバーへ移動、ブラウザに下部バー、ペアリングがワンタップに。ターミナルキーは1行に収まります。ワークスペース検索、差分行へのコメント、Pi ターミナルをチャットで継続する機能も追加されました。</li>
+  <li><strong>ボットの可読性向上</strong>: リアクションが回答そのものである場合のみボットが反応します。ボットごとの自動化一覧はそのボットで絞り込まれて開きます。折りたたまれたボットには右クリックメニューと注目リングが付きました。</li>
+  <li><strong>ボットツールの信頼性</strong>: Integrations タブにキー接続済みツールが一覧表示され、アイテム質問への回答は書式が保持されます。Google Calendar・Docs・Gmail は長いリスト・添付・不正な日付への耐性が向上いたしました。</li>
+  <li><strong>ソース管理</strong>: 一時停止した rebase / merge / cherry-pick がブランチ行に表示され、次の一手を1つのボタンで実行できます。レビューノート送信は共通の「Send notes」ボタンに統一され、GitLab・Bitbucket・Azure DevOps・Jira の不具合も修正されました。</li>
+  <li><strong>MCP</strong>: <code>/mcp</code> で新規チャットが受け取るサーバーを送信前に一覧でき、共有サーバーの起動・停止がより確実になりました。</li>
+  <li><strong>安定性</strong>: macOS で GPU 描画が復帰し WebGL ページが内蔵ブラウザで開けるようになり、Windows のフリーズ問題とスペース入りパス・予約ファイル名の扱いが修正されました。設定で無効化したエージェントは全環境で無効のままになります。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases">ソースへのリンク（GitHub Releases）</a></p>
+
+<h2>⚡ Next.js — v16.5.0-rc.0</h2>
+<p>対象期間内に <strong>v16.5.0-rc.0</strong>（2026-11-29 01:13 JST 公開）が公開されました。あわせて canary の <code>v16.5.0-canary.72</code>（2026-11-29 08:44 JST 公開）も出ております。</p>
+<ul>
+  <li><strong>turbopackMinifyBeforeChunking を既定で有効化</strong>（16.5 系）。</li>
+  <li><strong><code>next upgrade --ci</code></strong>: CI アップグレード用シークレットの登録、モデルと effort の対話的指定、ハンドオフファイルの書き出しに対応いたしました。</li>
+  <li><strong>その他</strong>: <code>@next/mcp</code> が private 化されました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases">ソースへのリンク（Next.js Releases）</a></p>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+<p>AWS の「What's New」フィードおよび Google Cloud のリリースノートフィードを確認いたしましたが、対象期間内に公開された新着項目は確認されませんでした（AWS の最新項目は 2026-11-28 07:30 JST 公開の Amazon Timestream for InfluxDB 3 ヘテロジニアスクラスタ対応、GCP の最新項目は 2026-11-27 17:00 JST 公開の Managed Service for Apache Spark on GKE v2 プライベートプレビューでございます）。Azure Updates は公式フィードが取得できず（HTTP 526）、対象期間内の新着を確認できませんでした。</p>
+
+<p class="empty-notice"><strong>React</strong>（最新 v19.3.1 は 2026-10-15 02:06 JST 公開）、<strong>Python / Django</strong>、<strong>Java / Spring Boot</strong>（最新 v4.2.0 は 2026-11-20 07:00 JST 公開）、<strong>Hono</strong>（最新 v4.13.23 は 2026-11-27 06:24 JST 公開）、<strong>Claude API / SDK</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
