@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-11-30 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-11-30 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 2026-11-29 08:00 〜 2026-11-30 08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>AsyncSSH（Python）に4件 - 引数インジェクションでローカルの ssh 経由コマンド実行、認証・証明書検証の不備 <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>AsyncSSH 1.13.1〜2.24.2 未満（Python の非同期 SSH クライアント／サーバライブラリ）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138374（7.7、引数インジェクション）、CVE-2026-138377（7.6、X.509 証明書検証の不備）、CVE-2026-138376（7.4、ホストベース認証の不備）、CVE-2026-138375（2.3、情報漏えい）</td></tr>
+<tr><th>深刻度</th><td>High（最大 CVSSv4.0 7.7）</td></tr>
+<tr><th>対策</th><td>2.24.2 以降へ更新。信頼できないホスト名・ユーザー名を SSH 設定へ渡さない</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-138374</strong> は、<code>%h</code>／<code>%n</code>／<code>%r</code> を ProxyCommand へ展開する際にホスト名・ユーザー名の空白や引用符を検証しないため、<code>ssh -W %h:%p</code> 形式の踏み台設定へ <code>-o</code> を注入され、攻撃者指定のコマンドをアプリケーション権限で実行されるおそれがある。</li>
+<li><strong>CVE-2026-138377</strong> は <code>known_client_hosts</code> の照合に用いる X.509 証明書の検証不備、<strong>CVE-2026-138376</strong> は <code>trust_client_host</code> 有効時に既知クライアントホストの鍵を接続内で蓄積してしまう認証不備で、いずれも本来認められない利用者として認証され得る。（NVD 登録 2026-11-29）</li>
+</ul>
+
+<h3>react-native-pure-jwt（React Native・Android）- alg:none で署名検証を回避しトークンを偽造（CVE-2026-138378、CVSSv4.0 9.1） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>react-native-pure-jwt 3.1.1 未満（Android 版）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138378</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 9.1（Critical）</td></tr>
+<tr><th>対策</th><td>3.1.1 以降へ更新。サーバ側でも <code>alg</code> を固定して検証する</td></tr>
+</table>
+<ul>
+<li><code>RNPureJwtModule.decode()</code> が JJWT の <code>parse()</code> をアルゴリズム固定なしで呼び出すため、<code>alg: none</code> かつ空署名のトークンを「検証済み」として受理し、任意のクレームで身元やロールを偽装できる。認証情報をサーバへ送る前提のアプリでは影響が大きい。（NVD 登録 2026-11-29）</li>
+</ul>
+
+<h3>Forgejo（Git ホスティング）- email_verified を偽装して OIDC 連携先のアカウント乗っ取り（CVE-2026-138408、CVSSv3.1 7.7） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Forgejo 15.0.12 未満、16.x、17.0.2 未満</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138408</td></tr>
+<tr><th>深刻度</th><td>CVSSv3.1 7.7（High）</td></tr>
+<tr><th>対策</th><td>15.0.12／17.0.2 以降へ更新</td></tr>
+</table>
+<ul>
+<li><code>REGISTER_EMAIL_CONFIRM</code> 有効時に、未確認の副メールアドレスを本人の主メールアドレスへ設定でき、<code>email_verified</code> を偽装できる。Forgejo の OIDC プロバイダを認証に用いる外部サービスへ波及し、アカウント乗っ取りに至り得る。Web UI では「Make primary」ボタンが隠れているが、バックエンドのハンドラで確認が漏れていた。（NVD 登録 2026-11-29）</li>
+</ul>
+
+<h3>ComputerUseAgent AutoCua（Python エージェント）- Telegram 遠隔操作サービスの認証不備（CVE-2026-138286、CVSSv4.0 10.0） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>ComputerUseAgent AutoCua 0.1.9 以下（macOS の Telegram 遠隔操作サービス）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138286</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 10.0（Critical）</td></tr>
+<tr><th>対策</th><td>0.2.0 以降へ更新（パッチ c3191fa）</td></tr>
+</table>
+<ul>
+<li><code>_is_owner_chat</code>（<code>AutoCua/mac/remote_connection/telegram/service.py</code>）の認証が不適切で、遠隔から操作権限を取得できる。AI エージェントを遠隔操作チャネルへ接続する構成は、認証境界の確認が欠かせない。（NVD 登録 2026-11-29）</li>
+</ul>
+
+<h3>その他（11-29 登録分）</h3>
+<table class="cve-table">
+<tr><th>Spring-Cloud-Platform</th><td>wxiaoqi Spring-Cloud-Platform 3.0 以下の <code>RsaKeyHelper.generateKey</code> で JWT 用 RSA 秘密鍵が <code>application.yml</code> にハードコード（CVE-2026-138166、CVSSv4.0 5.5、PoC 公開・未修正）。Java／Spring 系。</td></tr>
+<tr><th>ThingsBoard</th><td>4.4.0 以下の管理設定ハンドラに認可不備（CVE-2026-138276、CVSSv4.0 2.0）。4.2.2.8／4.3.1.8／4.4.1 で修正。Java。</td></tr>
+<tr><th>psqlODBC</th><td>デバッグログの予測可能なファイル名とハードリンク検証漏れ（CVE-2026-138404、6.3）、パスワードのマスク漏れ（CVE-2026-138405、5.0）、<code>pgenlist.dll</code> のパス探索不備による DLL ハイジャック（CVE-2026-138406、7.3）。</td></tr>
+<tr><th>PAGI::FastAPI（Perl）</th><td>1.0.0〜1.4.0 未満の <code>to_app</code> が認証・CSRF ミドルウェアを適用せず、保護されたルートへ無資格で到達できる（CVE-2026-130488）。</td></tr>
+<tr><th>assimp</th><td>5.3.0〜6.0.6 の IRR インポータで UAF・二重解放（CVE-2026-138382、7.3）。細工した <code>.irr</code> ファイル。</td></tr>
+<tr><th>組込みRTOS</th><td>Zephyr に複数（カーネルのユーザーモードオブジェクト管理 CVE-2026-130477、I3C ドライバ CVE-2026-104378、いずれも 8.8 ほか）、RT-Thread 5.3.0 の 9PFS ドライバ（CVE-2026-138311、8.7）。</td></tr>
+<tr><th>AIエージェント／開発CLI</th><td>OpenHands software-agent-sdk（CVE-2026-138167、認可不備）、letta-ai letta-code（CVE-2026-138207）、Neovateai neovate-code（CVE-2026-138206）、shareAI-lab Kode-CLI（CVE-2026-138205）、MayDay-wpf snow-cli（CVE-2026-138297／138298）、Sipeed PicoClaw（CVE-2026-138106）、nextlevelbuilder GoClaw（CVE-2026-138107）など、いずれも低〜中程度だがエージェント権限の検証不備が目立つ。</td></tr>
+</table>
+
+<div class="devtools">
+<table class="cve-table">
+<tr><th>OpenClaw</th><td>新規リリースあり。<strong>2026.11.11</strong>／<strong>2026.11.12</strong>（2026-11-29 公開、安定版）と <strong>2026.12.1-beta.2</strong>（pre-release）。認証・資格情報まわりでは、IMAP の From メールボックスを送信者許可リストと照合、メールトリガーに認証済み送信元メールボックスの一致を要求、アシスタントのメディア URL に資格情報の上限を適用、特殊用途の IPv6 宛先を一貫して拒否、デバイスペアリングを許可セッションスコープ内に限定、といった修正を含む。</td></tr>
+<tr><th>Hermes Agent</th><td>新規リリースあり。<strong>v0.23.5</strong> 系の canary ビルド2件（canary.20261129T064533Z／20261129T161541Z、2026-11-29 公開）。セキュリティ特化の記載はない。安定版の最新は v0.23.5（2026-11-28）。</td></tr>
+<tr><th>Claude Code</th><td>対象期間内の新規リリースなし（最新は v2.1.332、2026-11-24 公開）。</td></tr>
+</table>
+</div>
+
+<hr>
+<p class="empty-notice">JVN・JPCERT/CC の新規公表、および Security NEXT の新規記事は、本対象期間（週末〜月曜早朝）では確認されませんでした（JVN の最新は 2026-11-27 12:00 の EspoCRM・マイナアプリ、Security NEXT の最新は 2026-11-27 分＝いずれも既報）。国内のインシデントは各社・報道の公表をもとに収録しています。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>NHK文化センター - ホームページがサイバー攻撃、受講者ら約121万人分の個人情報漏えい <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社NHK文化センター（各地のカルチャー講座を企画・運営）</td></tr>
+<tr><th>発覚</th><td>2026-11-28 20:30 頃にシステム保守業者から攻撃を受けていると連絡を受けホームページを停止。2026-11-29 に全個人情報の外部ダウンロードを確認し公表</td></tr>
+<tr><th>影響</th><td>受講者ら約<strong>121万人</strong>分。会員番号、氏名、住所、電話番号、生年月日、性別、メールアドレスなど。銀行口座番号・クレジットカード情報は含まれない</td></tr>
+<tr><th>一次情報</th><td>NHK文化センター（2026-11-29）、NHK・朝日新聞 2026-11-29</td></tr>
+</table>
+<ul>
+<li>サイトから登録した受講者に加え、過去5年間に窓口や電話で申し込んだ人の情報も対象。安全性の確認と対策が完了するまでホームページの公開を停止し、新たな事実は同社 X 公式アカウントで告知するとしている。（朝日新聞・NHK 2026-11-29）</li>
+</ul>
+
+<h3>プレイド「KARTE」不正アクセス - 金融機関への波及が判明（au PAY カード・スマートローン 3万6,416件、三井住友信託銀行 1,823件） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>auフィナンシャルサービス、三井住友信託銀行（被害元は委託先 株式会社プレイド「KARTE」）</td></tr>
+<tr><th>発覚</th><td>KARTE への不正アクセスは 2026-11-13。両社とも 2026-11-27 に漏えいを確認して公表、11-29〜30 にかけて報道</td></tr>
+<tr><th>影響</th><td>au PAY カード・au PAY スマートローンで <strong>3万6,416件</strong>（生年月日・性別・年収帯・職業区分・リボ設定・利用限度額など。カード番号・氏名・au ID・パスワードは対象外）。三井住友信託銀行「Smart Life Designer」で <strong>1,823件</strong>（アプリ内部識別子・閲覧履歴。氏名・口座情報は対象外）</td></tr>
+<tr><th>一次情報</th><td>auフィナンシャルサービス・三井住友信託銀行（2026-11-27）、プレイド（2026-11-16／11-20）</td></tr>
+</table>
+<ul>
+<li>金融関連でも、マーケティング／通知目的で外部 SaaS に連携していた顧客属性が被害範囲に含まれた点が特徴。両社はデータ連携を停止し、連携用の認証情報を無効化している。（各社公表）</li>
+<li>KARTE をめぐっては、契約終了後に削除されるべきデータが人為的な運用管理の不備で残っていたことも判明済みで、退会済みの利用者も対象になり得る。サービスは段階的な再開を 2027年1月中旬に目標としている。</li>
+</ul>
+
+<h3>フェリシモ - メール配信・旧サービスへの不正アクセス、メール最大166万2,210件とカード情報の一部が漏えいのおそれ <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社フェリシモ（通販）</td></tr>
+<tr><th>発覚</th><td>2026-11-23 0時頃〜24日16時頃に不正アクセス、11-24 に確認して関連システムを遮断。2026-11-28 に公表・個人情報保護委員会へ報告</td></tr>
+<tr><th>影響</th><td>メール配信対象のメールアドレス最大 <strong>166万2,210件</strong>。旧サービス「@Bookport」（2005〜2008年）最大6,818件、「サマーギフトウェブ」「フェリシモ夏のギフト」（2005年）最大660件で氏名・住所・電話・生年月日・カード情報など。自社従業員の氏名・従業員番号も最大2,664件</td></tr>
+<tr><th>一次情報</th><td>フェリシモ（2026-11-28）、ビジネス＋IT・NHK・日経 2026-11-28〜29</td></tr>
+</table>
+<ul>
+<li>旧サービスのカード情報は有効期限切れでセキュリティコードも含まれないが、<strong>2005年分のカード番号は平文で保存されていた</strong>（最大135件）。ビックカメラ・コジマ・ソフマップの3社も同日、別件の顧客情報漏えいを公表し、通販・小売での公表が続いている。（ビジネス＋IT 2026-11-29）</li>
+</ul>
+
+<h3>ビックカメラ・コジマ・ソフマップ - 一部システムへの不正アクセス、顧客情報15万4,034件漏えいか（別件） <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ビックカメラ、コジマ、ソフマップ（ビックカメラグループ3社）</td></tr>
+<tr><th>発覚</th><td>2026-11-27 に公表。委託先での事案を受けた点検中にデータ領域への侵入形跡を確認</td></tr>
+<tr><th>影響</th><td>法人顧客のメールアドレス・担当者氏名 15万2,874件（ビックカメラ8万7,851件、コジマ4万2,838件、ソフマップ2万2,185件）と個人の配送情報1,160件の合計 <strong>15万4,034件</strong>。決済情報・法人の取引履歴・口座情報は含まれない</td></tr>
+<tr><th>一次情報</th><td>ビックカメラグループ3社（2026-11-27）、ビジネス＋IT 2026-11-29</td></tr>
+</table>
+<ul>
+<li>外部への持ち出しの形跡は確認されていないが、データ領域に侵入されているため閲覧・取得の可能性は否定できないとしている。11月に入り、委託先（アララ約1,490万件）、問い合わせフォームに続く3件目の別事案。（ビジネス＋IT 2026-11-29）</li>
+</ul>
+
+<h3>沖縄総合事務局 - Microsoft 365 の認証情報を不正利用されメール6万8,091件に個人情報 <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>内閣府 沖縄総合事務局（国の出先機関）</td></tr>
+<tr><th>発覚</th><td>2026-11-27 付で「不正アクセスによる個人情報漏えいの可能性について」を公表</td></tr>
+<tr><th>影響</th><td>対象15アカウント。2024-06〜2026-07 に送受信されたメールのうち <strong>6万8,091件</strong> に個人情報が含まれるおそれ（氏名7,900件、所属・役職1,432件、メールアドレス9,567件、電話番号1,343件、住所107件）。要配慮個人情報・クレジットカード情報は含まれない</td></tr>
+<tr><th>一次情報</th><td>沖縄総合事務局（2026-11-27）、ビジネス＋IT 2026-11-29</td></tr>
+</table>
+<ul>
+<li>原因は同局の Microsoft 365 認証情報が第三者に不正利用されたこと。公表資料に脆弱性の記載はない。官公庁では文部科学省（最大16万3,953件）に続く公表となる。（ビジネス＋IT 2026-11-29）</li>
+</ul>
+
+<h3>SAP - GitHub の従業員認証トークンが悪用されソースコード窃取・改ざんの恐れ（「Project Granite」） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>SAP SE（ドイツの大手業務ソフトウェア企業）</td></tr>
+<tr><th>発覚</th><td>2026-11-26 に独誌 DER SPIEGEL が報道、11-27 に SAP が SecurityWeek・BleepingComputer・Reuters へ対応を説明</td></tr>
+<tr><th>影響</th><td>GitHub 上の社内開発環境で不審な活動。従業員の認証トークンを悪用しソースコードが複製・改変されたとの報道。社内対応は「Project Granite」と呼ばれる。顧客の業務データへの不正アクセスの証拠は確認されていない</td></tr>
+<tr><th>一次情報</th><td>SecurityWeek・Reuters・BleepingComputer・The Record（2026-11-27）、SAP の回答</td></tr>
+</table>
+<ul>
+<li>Handelsblatt の報道では、SAP が開発チーム向けに署名鍵の交換、GitHub へのアクセス制限、開発工程の自動処理の停止を実施したとされる。改変されたコードが顧客への配布物に混入したかは明らかになっていない。開発基盤（GitHub／CI・CD）と本番サービスを結ぶ権限・配布経路の点検が改めて求められる。（各誌 2026-11-27）</li>
+</ul>
+
+<h3>ミンカブ - 資産管理サービス「アセプラ」に不正アクセス、口座連携情報など約1万9,000件・メール約15万3,000件流出か <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社ミンカブ・ジ・インフォノイド</td></tr>
+<tr><th>発覚</th><td>2026-11-28 報道、11-29 に詳報</td></tr>
+<tr><th>影響</th><td>資産管理サービス「アセプラ」で口座連携先や金額などの情報 約1万9,000件、メールアドレス 約15万3,000件が流出した可能性</td></tr>
+<tr><th>一次情報</th><td>ミンカブ 公表、ビジネス＋IT・Media Innovation 2026-11-28〜29</td></tr>
+</table>
+<ul>
+<li>資産管理・家計簿系サービスへの攻撃が続いている。ログイン情報や連携先の金融機関情報の扱いについて、利用者・事業者双方での点検が望まれる。（ビジネス＋IT 2026-11-29）</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
