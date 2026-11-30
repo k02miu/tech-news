@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-11-30 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-11-30 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 対象期間内に新規リリースなし（最新 v2.1.332）</h2>
+<p>公式RSSフィード（code.claude.com/docs/en/changelog/rss.xml）を確認いたしましたところ、対象期間（2026-11-29 09:00 〜 2026-11-30 09:00 JST）内に公開された新規リリースは確認されませんでした。最新バージョンは <strong>v2.1.332</strong>（2026-11-25 10:37 JST 公開）でございます。</p>
+<h3>📌 本日に関係する注意事項</h3>
+<ul>
+  <li><strong>プラグインマーケットプレイスの自動更新</strong>: v2.1.331 にて告知されておりましたとおり、管理設定の <code>extraKnownMarketplaces</code> に登録されたマーケットプレイスは、<strong>2026-11-30 以降</strong>のリリースで既定により自動更新されます。無効化したい場合は該当エントリに <code>"autoUpdate": false</code> を設定くださいませ。</li>
+  <li><strong>最新版 v2.1.332 の主な内容（参考）</strong>: MCPサーバー由来スキル（ベータ、<code>/</code> メニューに <code>server:skill</code> 形式で表示）、スキル読み込み時のインラインシェルコマンドを拒否できる <code>PreSkillShellCommand</code> フック、Microsoft Foundry の既定モデルの Sonnet 5.5 への変更などが含まれます。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">ソースへのリンク（Claude Code changelog）</a></p>
+
+<h2>🤖 Hermes Agent — canary ビルド2件（安定版の新規リリースなし）</h2>
+<p>対象期間内に安定版の新規リリースは確認されませんでした。最新の安定版は <strong>v0.23.5</strong>（2026-11-28 12:20 JST 公開）ですわ。一方、canary ビルドが2件公開されております。</p>
+<h3>🔧 対象期間内の canary ビルド</h3>
+<ul>
+  <li><strong>canary.20261129T064533Z-v0.23.5</strong>: 2026-11-29 16:49 JST 公開。</li>
+  <li><strong>canary.20261129T161541Z-v0.23.5</strong>: 2026-11-30 02:32 JST 公開。macOS arm64 DMG、Windows x64 / arm64 MSIX のインストールスモークはいずれも通過しております。</li>
+  <li><strong>内容</strong>: カタログの OpenMail を 0.3.3 へ更新し複数受信者に対応、停止・差し替えされたループがキュー済みティックを破棄し、ティックの取得を単一の compare-and-set 書き込みで行うよう修正されました。</li>
+</ul>
+<p>なお、v0.23.4 以降の詳細なキュレーション済みリリースノートは v0.24.0 にて公開される予定ですわ。</p>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases">ソースへのリンク（GitHub Releases）</a></p>
+
+<h2>🐙 OpenClaw — v2026.11.11 / v2026.11.12（ほか beta.2）</h2>
+<p>対象期間内に安定版が2件公開されました。<strong>v2026.11.11</strong>（2026-11-29 09:48 JST 公開）、<strong>v2026.11.12</strong>（2026-11-29 14:53 JST 公開）でございます。あわせて <strong>v2026.12.1-beta.2</strong>（2026-11-30 03:58 JST 公開）も出ております。</p>
+<h3>🔧 主な変更</h3>
+<ul>
+  <li><strong>v2026.11.12（パッチ / 89 PR・38貢献者）</strong>: モデル・アップデート・メッセージング・メモリ全般の信頼性向上が中心です。<code>install-cli.sh --onboard</code> のパイプ実行失敗を制御端末への接続またはセットアップコマンドへの委譲で修正、Git ベースの更新で既存 SQLite データベースを取得できなかった問題を修正、Gateway 更新・再起動時に SQLite のハンドルを保持し続ける問題を修正いたしました。</li>
+  <li><strong>v2026.11.12 — Web UI</strong>: タッチレイアウトのダッシュボードスクロールで自動高さウィジェットがボードとともに伸びるよう修正、バックグラウンドターン完了後に Control UI のチャットで保存済み応答がツール表示に隠れる問題を修正。共有 OAuth / 外部 CLI 資格情報の更新時にアイドルタブが <code>models.list</code> をループし CPU とプロバイダ通信を浪費する問題も解消されました。</li>
+  <li><strong>v2026.11.11（パッチ / 100 PR・40貢献者）</strong>: Docker Compose CLI の config・channel コマンドが Gateway 稼働中に失敗する問題を、プロセス名前空間の共有により修正。user-systemd が使えない環境での非対話 Linux オンボーディングも、事前チェックで明示的に案内するようになりました。</li>
+  <li><strong>v2026.12.1-beta.2</strong>: メールトリガーで認証済み送信元メールボックスと許可リストの一致を必須化、過大なツール結果の末尾を復元、長いチャットの圧縮を再び安定化、メモリ逼迫時に小型 Linux ホストが任意の Gateway 処理を後回しにする制御などを含みます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">ソースへのリンク（GitHub Releases）</a></p>
+
+<h2>🐋 Orca — v1.4.282</h2>
+<p>対象期間内に <strong>v1.4.282</strong>（2026-11-29 19:14 JST 公開）がリリースされました。サブタイトルは「Native Windows on Arm, a new Activity inbox &amp; more ways to work from your phone ✨」ですわ。あわせて Android の <code>android-v0.0.72</code>（2026-11-30 03:06 JST 公開、プレリリース）も出ております。</p>
+<h3>🔧 主な変更</h3>
+<ul>
+  <li><strong>Windows on Arm ネイティブ対応</strong>: 専用の Arm64 インストーラと Arm64 ビルド向け自動更新が追加されました。</li>
+  <li><strong>Activity インボックス（実験的）</strong>: Activity Center に、未読のエージェント応答・入力待ちのエージェント・対応が必要なボット項目を新しい順に一覧表示します。</li>
+  <li><strong>スマートフォンからの操作拡大</strong>: ワークスペースファイルの検索・編集・アップロード／共有、ペアリング済みコンピュータ上でのプロジェクト追加・クローン・作成が可能に。スマホから「Edit computer」を開き、Orca とエージェントのCLIツールを更新できます。</li>
+  <li><strong>デスクトップの軽量化</strong>: コンポーネントの遅延読み込み、非アクティブチャットのメモリ保持削減、大規模ワークスペース一覧の更新処理削減。</li>
+  <li><strong>チャット継続性</strong>: Claude の自動圧縮がチャット履歴に表示され、下書きが貼り付け画像を保持し、ワーカー一覧がホバー一つで開きます。<code>/mcp</code> で初回メッセージ前にサーバー確認・サインインが可能になりました。</li>
+  <li><strong>その他</strong>: Artifacts ページにフィルタ・ソート列・一括削除を追加、ボットが作業中に Slack スレッドへ短い進捗を投稿可能に、タスク一覧の行から直接キャンセル可能になりました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases">ソースへのリンク（GitHub Releases）</a></p>
+
+<h2>⚡ Next.js — 安定版の新規リリースなし</h2>
+<p>対象期間内に安定版リリースは確認されませんでした。canary の <code>v16.5.0-canary.73</code> が 2026-11-30 08:47 JST に公開されております（直前の <code>v16.5.0-rc.0</code> は 2026-11-29 01:13 JST 公開、対象期間の開始前でございます）。16.5 系のリリース候補が進行中という状況ですわ。</p>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases">ソースへのリンク（Next.js Releases）</a></p>
+
+<h2>☁️ AWS / GCP / Azure</h2>
+<p><strong>AWS</strong> は re:Invent 期間らしく、対象期間内に多数の発表がございました。主なものを挙げます。</p>
+<ul>
+  <li><strong>AWS Certificate Manager の Essentials / Pro プラン</strong>（2026-11-30 07:30 JST 公開）: マルチアカウント環境の証明書を1つのインベントリで可視化し、メンバーアカウントの ACM 証明書を横断操作できます。ACM 経由のパブリック証明書は追加費用なしになりました（AWS Organizations 必須）。</li>
+  <li><strong>AWS Glue 6.1</strong>（2026-11-30 06:00 JST 公開）: 既定で Graviton ワーカーと最適化オートスケーリングを使用し、同サイズの x86 既定と比べ最大35%高速・最大40%低コスト。OpenLineage ベースのデータリネージ自動送出、システムテーブル、Iceberg マテリアライズドビューの増分リフレッシュ範囲拡大を含みます（Spark 4.1.3 / Python 3.14）。</li>
+  <li><strong>Amazon S3 の既定ストレージクラスに Intelligent-Tiering を指定可能に</strong>（2026-11-30 02:00 JST 公開）: ストレージクラス未指定の PUT が自動的に Intelligent-Tiering へ格納されます。</li>
+  <li><strong>Amazon S3 Tables の直接ストリーミング取り込み（PutRows API）</strong>（2026-11-30 02:00 JST 公開）: JSON / Avro OCF の行を Iceberg テーブルへ直接書き込み、約1分でクエリ可能に。自前のストリーミング基盤比で最大80%低コストとうたっております。</li>
+  <li><strong>Amazon S3 Metadata のライブインベントリテーブル月額費用を撤廃</strong>（2026-11-30 02:00 JST 公開、2026-12-01 適用開始）。</li>
+  <li><strong>Amazon EMR のシステムテーブル</strong>（2026-11-30 01:00 JST 公開）: EMR on EC2 / EKS / Serverless の Spark 利用データを S3 Tables 上の読み取り専用 Iceberg テーブルとして自動収集します。</li>
+  <li><strong>Amazon VPC SSE connect</strong>（2026-11-30 01:00 JST 公開）: Transit Gateway / Cloud WAN に SSE プロバイダの機能を組み込み、コネクタ機器の個別管理を不要にします（Cisco、Fortinet、Netskope、Palo Alto Networks、Versa Networks が参画）。</li>
+</ul>
+<p><strong>GCP</strong> はリリースノートフィードの最新項目が 2026-11-27 17:00 JST 公開（Managed Service for Apache Spark on GKE v2 のプライベートプレビュー）で、対象期間内の新着は確認されませんでした。<strong>Azure</strong> は公式 Updates フィードの取得に失敗いたしましたため（HTTP 526）、対象期間内の新着を確認できておりません。</p>
+
+<p class="empty-notice"><strong>React</strong>（最新 v19.3.1 は 2026-10-15 02:06 JST 公開）、<strong>Python / Django</strong>、<strong>Java / Spring Boot</strong>（最新 v4.2.0 は 2026-11-20 07:00 JST 公開）、<strong>Hono</strong>（最新 v4.13.23 は 2026-11-27 06:24 JST 公開）、<strong>Claude API / SDK</strong>（最新 Python SDK v2.14.0 は 2026-11-25 06:00 JST 公開）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
