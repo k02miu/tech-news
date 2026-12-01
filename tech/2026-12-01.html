@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-01 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-01 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.333（プラグイン拡張APIの大幅増強と <code>/code-review</code> の REVIEW.md 対応）</h2>
+<p>公式RSSフィード（code.claude.com/docs/en/changelog/rss.xml）を確認いたしましたところ、対象期間（2026-11-30 09:00 〜 2026-12-01 09:00 JST）内に <strong>v2.1.333</strong>（2026-12-01 07:36 JST 公開）がリリースされております。プラグイン（mod）向けの拡張APIが大きく拡充された、非常に内容の濃いリリースでございます。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong><code>/code-review</code> の REVIEW.md 対応</strong>: ローカルレビューが、リポジトリの既定ブランチ直下の <code>REVIEW.md</code> に従うようになりました。</li>
+  <li><strong>ワークフロー内エージェントの個別停止</strong>: ワークフロー実行中に、他のエージェントを継続させたまま1つのエージェントだけを停止できるようになりました。</li>
+  <li><strong>プラグイン（mod）APIの拡張</strong>: <code>$.http.stream</code>（レスポンスの逐次読み取り）、<code>$.fs.stat/write/remove/rename/copy</code> と compare-and-set（<code>ifVersion</code>）、<code>$.session.messages/load/waitUntil</code>、<code>$.model.stream/complete</code>（スキーマ・拡張思考対応）、<code>$.ui.render</code> や <code>ui.key</code> イベントなどが追加されました。</li>
+  <li><strong><code>/plugin</code> に Built-in タブ</strong>: 組み込みプラグインをグループ別に一覧表示し、組織設定でオン／オフが固定されているものも確認できます。</li>
+  <li><strong>誤操作防止の設定</strong>: <code>CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1</code> で、遅い PowerShell パーサーの再試行前に停止できます。</li>
+  <li><strong>[VSCode]</strong>: パネルの新しい外観を試せる <code>claudeCode.newLook</code> 設定、フォールバックモデル採用時の通知、他セッションからの保留メッセージに対する Deny / Deliver / Always deliver ボタンなどが追加されました。</li>
+</ul>
+<h3>🐛 主な変更（Changed）</h3>
+<ul>
+  <li>SDK セッションは、ホストが終了してサブエージェントが動いていなければバックグラウンドコマンド・監視・ウェイクアップを終了するようになりました（<code>CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0</code> で無効化）。</li>
+  <li><code>--allowedTools</code> / <code>--tools</code> に複数の値を渡すと起動が停止するようになりました。リストは <code>--allowedTools "Read,Edit,Write"</code> のように1つの値にまとめる必要があります。</li>
+  <li>圧縮（コンパクション）後にアップロード済みファイル・ダウンロード・保存済みツール結果が再添付されなくなりました（必要時に Claude が読み直します）。</li>
+  <li>OpenTelemetry トレーシング有効時にも Code Mode が利用可能になり、コード経由の各ツール呼び出しに個別スパンが付与されます。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">ソースへのリンク（Claude Code changelog）</a></p>
+
+<h2>🤖 Hermes Agent — canary ビルド1件（安定版の新規リリースなし）</h2>
+<p>対象期間内に安定版の新規リリースは確認されませんでした。最新の安定版は <strong>v0.23.5</strong>（2026-11-28 12:20 JST 公開）ですわ。一方、canary ビルドが1件公開されております。</p>
+<h3>🔧 対象期間内の canary ビルド</h3>
+<ul>
+  <li><strong>canary.20261130T065826Z-v0.23.5</strong>: 2026-11-30 17:27 JST 公開。macOS arm64 DMG、Windows x64 / arm64 MSIX のネイティブインストール／チャットスモークはいずれも通過しております。</li>
+  <li><strong>内容</strong>: コアツールセット内のプラグインツールが、そのツールセットを誤って有効化してしまわないよう修正されました（<code>14c58b59</code>）。</li>
+</ul>
+<p>なお、v0.23.4 以降の詳細なキュレーション済みリリースノートは v0.24.0 にて公開される予定ですわ。</p>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases">ソースへのリンク（GitHub Releases）</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.1-beta.3</h2>
+<p>対象期間内に <strong>v2026.12.1-beta.3</strong>（2026-12-01 06:45 JST 公開、プレリリース）が公開されました。最新の安定版は <strong>v2026.11.12</strong>（2026-11-29 14:53 JST 公開）で、こちらは対象期間の開始前でございます。beta.3 は修正中心の、非常に広範な内容ですわ。</p>
+<h3>🔧 主な変更</h3>
+<ul>
+  <li><strong>Gateway 復旧</strong>: クラッシュループのセーフモードがチャネルを停止している間も、Webhook 配信を利用可能に保つよう改善されました。</li>
+  <li><strong>会話の分離</strong>: Claude フォークとその圧縮を親チャットから分離し、復旧プロンプトを履歴から除外、フォーク直後のチャットで最初のユーザーメッセージを保持します。</li>
+  <li><strong>プラグイン権限</strong>: ホスト API の変更をまたいで既存の同意を保持し、有効な有効化ポリシーを適用、Doctor によるインストール記録修復後にプラグインレジストリを再読込します。</li>
+  <li><strong>メッセージ配信</strong>: 送信確認済みメッセージとチャット横断の承認プロンプトを受信側チャットの履歴へ記録し、プラグイン送信を一度だけ記録、完全重複する最終応答のみ抑制します。</li>
+  <li><strong>セッション／バックグラウンド作業</strong>: Gateway 再起動後も書き込みが継続し、再開済みサブエージェントを spawn / run ID で特定、子の完了後に元の割り当てを再確認します。</li>
+  <li><strong>エージェントランタイム</strong>: 復旧可能なセットアップ・ツール失敗後も継続し、読み取り専用 Code Mode 完了後にフォールバックモデルを許可、キャンセル時はフォールバックを停止します。</li>
+  <li><strong>自動化（Automations）</strong>: 手動実行スキップを即時報告、低速な条件下でもアクティブ時間帯を尊重、編集をまたいで開始済みジョブを継続実行します。</li>
+  <li><strong>チャネル</strong>: Telegram・Slack・WhatsApp・Matrix・Discord・Microsoft Teams 各所のスレッド処理・引用・配信失敗表示を改善。ブラウザはスロットリング後の再試行案内を追加しました。</li>
+  <li><strong>モデル／クォータ</strong>: Gemini のネイティブ推論（ClawRouter）、OpenRouter の支出上限の正しい識別、z.ai Coding Plan のクォータ表示などを改善しました。</li>
+  <li><strong>更新・復旧</strong>: タイムアウト／中断したファイナライザを復旧し、Gateway が再び応答していることを検証。Tailscale Serve / Funnel にも対応しました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">ソースへのリンク（GitHub Releases）</a></p>
+
+<h2>🐋 Orca — v1.4.283 / v1.4.284</h2>
+<p>対象期間内に安定版が2件公開されました。<strong>v1.4.283</strong>（2026-11-30 11:22 JST 公開）、<strong>v1.4.284</strong>（2026-11-30 20:02 JST 公開）でございます。最新版は <strong>v1.4.284</strong> ですわ。</p>
+<h3>🔧 主な変更</h3>
+<ul>
+  <li><strong>v1.4.283 — 軽量化</strong>: デスクトップのバックグラウンド処理を削減（必要時にコンポーネントを遅延読み込み、ターミナルスクロールバック・キャッシュ・非アクティブ worktree のメモリ使用を低減）。モバイルのターミナル入力も改善されました。</li>
+  <li><strong>v1.4.283 — PR レビュー画面</strong>: プルリクエストページにコンパクトなヘッダー、ファイルツールバー、ステータスストリップを追加し、diff の表示領域を拡大しました。</li>
+  <li><strong>v1.4.283 — ボットチャット</strong>: Orca の再起動・更新をまたいでチャットがツールを保持し、「Needs you」項目が質問と回答を1パネルにまとめます。</li>
+  <li><strong>v1.4.284 — スマホからのプロジェクト作成</strong>: 「New workspace」から、プロジェクトの追加・クローン・作成、フォルダワークスペースの作成が可能になりました。</li>
+  <li><strong>v1.4.284 — 統合ステータスバー</strong>: 再開可能なエージェントと保留中の更新が1つのコンパクトなピルにまとまりました。</li>
+  <li><strong>v1.4.284 — メモリ・ストレージ</strong>: 使用状況ストアの遅延読み込み、データベースのインプレース圧縮、削除済みワークスペースのチャット除去を実施。</li>
+  <li><strong>v1.4.284 — ログイン／Antigravity</strong>: ログインが自動で同期されます。使用状況メニューに「Antigravity のクォータは表示されない」旨の説明が追加され、クォータ追跡はユーザーのオプトインで復活する予定です。</li>
+  <li><strong>v1.4.284 — Windows / チャット性能</strong>: リモート Windows PowerShell の UTF-8 出力、Windows Git Bash 実行の安定化、長いチャットの応答性改善が含まれます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases">ソースへのリンク（GitHub Releases）</a></p>
+
+<h2>⚡ Next.js — v16.5.0-rc.1（リリース候補）</h2>
+<p>対象期間内にリリース候補 <strong>v16.5.0-rc.1</strong>（2026-12-01 05:50 JST 公開、プレリリース）が公開されました。あわせて canary も <code>v16.5.0-canary.74</code>（2026-11-30 21:29 JST）、<code>v16.5.0-canary.75</code>（2026-12-01 01:40 JST）と進行しております。</p>
+<h3>🔧 主な変更（v16.5.0-rc.1）</h3>
+<ul>
+  <li><strong>next/image</strong>: 上流の画像キャッシュ期間を 2^31 秒でキャップするよう修正（#102517 → #102588）。</li>
+  <li><strong>output: standalone</strong>: アダプタ構成時にイミュータブルな静的アセットを保持するよう修正（#102585）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases">ソースへのリンク（Next.js Releases）</a></p>
+
+<h2>☁️ AWS / GCP / Azure</h2>
+<p><strong>AWS</strong> は re:Invent 期間が続いており、対象期間内に以下の発表がございました。</p>
+<ul>
+  <li><strong>AWS Interconnect — ラストマイルが AT&amp;T とともに一般提供</strong>（2026-12-01 04:30 JST 公開）: ラストマイル接続が一般提供となりました。</li>
+  <li><strong>AWS CloudFormation / CDK — データ保護・事業継続の proactive controls を拡張</strong>（2026-11-30 15:00 JST 公開）: AWS 管理のプロアクティブコントロールが拡充されました。</li>
+  <li><strong>AWS Quick（Preview）</strong>（2026-11-30 11:51 JST 公開）: 作業内容の変化を検知し、ユーザーに代わってフォローアップする機能が追加されました。</li>
+  <li><strong>AWS Quick の新機能</strong>（2026-11-30 09:58 JST 公開）: Kiro 連携と共有ライセンスが含まれます。</li>
+</ul>
+<p><strong>GCP</strong> はリリースノートフィードの最新エントリが 2026-11-27（米国時間）で、対象期間内の新着は確認されませんでした。<strong>Azure</strong> は公式 Updates フィードを取得いたしましたが利用可能な形式で得られず（HTML が返却）、対象期間内の新着を確認できておりません。</p>
+
+<p class="empty-notice"><strong>React</strong>（最新 v19.3.1 は 2026-10-15 02:06 JST 公開）、<strong>Python / Django</strong>、<strong>Java / Spring Boot</strong>、<strong>Hono</strong>、<strong>Claude API / SDK</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
