@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-02 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-02 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.334</h2>
+<p>対象期間内に v2.1.334 が公開されました。UI・設定まわりと VSCode 拡張の新機能が中心となるリリースです。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>モデル選択の検索ボックス</strong>: モデル一覧が25件を超える場合に <code>/model</code> へ検索ボックスを追加。名前とモデルIDで絞り込めます。</li>
+  <li><strong>Windows /desktop 対応（Arm）</strong>: Arm 搭載 Windows で <code>/desktop</code> および <code>claude --desktop</code> を利用可能に。</li>
+  <li><strong>Auto-compact 設定行</strong>: <code>/config</code> に Auto-compact ウィンドウの行を追加し、<code>/autocompact</code> が設定するサイズを確認・変更できます。</li>
+  <li><strong>モデル料金の拡張</strong>: <code>modelPricing</code> に <code>cacheWrite5m</code> / <code>cacheWrite1h</code>、および Haiku 5.5 向けの <code>longPrompt</code> を追加（ゲートウェイの <code>pricing.overrides</code> も対応、旧キーも有効）。</li>
+  <li><strong>/code-review のフォルダ単位 REVIEW.md</strong>: ローカルレビューが、変更より上位フォルダの REVIEW.md にも従うようになりました。</li>
+  <li><strong>ゲートウェイの設定チェック</strong>: <code>claude gateway --config &lt;file&gt; --check config</code> で、起動せずに設定ファイルを検査できます。</li>
+  <li><strong>VSCode 拡張の多数の改善</strong>: 新しいルックで Mermaid 図のレンダリング、選択テキストへの引用／サイド質問、変更行数の表示、「Review Session Changes」コマンド、失敗返信の Try again ボタン、会話下部へ戻るボタンなどを追加。</li>
+  <li><strong>Claude Code on the web</strong>: チーム／エンタープライズ管理者が組織にリンク可能な GitHub アカウントを制限できる Git providers 設定（既定オフ）、スケジュールタスクの頻度に One-time／Custom（cron）を追加。</li>
+</ul>
+<h3>🔧 主な変更</h3>
+<ul>
+  <li>auto-compact のモデル別自動設定を、多くの現行 1M モデルで約 400K 付近に変更（<code>-p</code> や SDK 実行も対象）。</li>
+  <li>Grep が一部セッションで適用する ignore ファイルを減らし、従来隠れていたファイルを表示できるように。</li>
+  <li>Bedrock・Agent Platform・Foundry・ゲートウェイ等での <code>--system-prompt</code> に <code>__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__</code> 行を使うと、その上のテキストが独自のキャッシュブレークポイントを取得。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-334">ソースへのリンク</a></p>
+
+<h2>🤖 Hermes Agent — canary.20261201T024413Z-v0.23.5 / canary.20261130T232922Z-v0.23.5</h2>
+<p>対象期間内に canary リリースが2件公開されました。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Matrix: ダウン中のメッセージ追いかけ（canary.20261130T232922Z）</strong>: ゲートウェイ停止中に届いたメッセージのオプトイン・キャッチアップに対応。</li>
+  <li><strong>プラグインカタログの拡充</strong>: straitly・LinkBunny Exchange・attnn・prompt-stash・renderspace・vertal-run・nvidia-nvflare・Blueline Desktop・android-pilot・Kalends・Listen Notes・xmpp-platform などを追加／更新。</li>
+</ul>
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>Kanban（canary.20261201T024413Z）</strong>: ライブ上限の再読み込みが max_spawn を対象にし、毎ティックのログ出力を停止。</li>
+  <li><strong>Sessions（canary.20261201T024413Z）</strong>: 自動メンテナンスで、fire 駆動ソースの残留した空セッション行を回収。</li>
+  <li><strong>Gateway</strong>: 再起動で解消し得るダッシュボード認証拒否は終了コード1を維持。インラインのメディアを保持したまま保存ターン結果を秘匿化。</li>
+  <li><strong>Agent</strong>: 同一の成功したツール呼び出しの繰り返しをブロックし、リフレッシュ結果で連続が途切れる同一リプレイも検知。</li>
+  <li><strong>Cron</strong>: 一時的なワーカー採用の競合を再試行。引用された preflight マーカーをエージェント証跡として扱う。</li>
+  <li><strong>Sessions／Uninstall</strong>: 旧所有権・ローカルルーティング・API 受領を保護、ホーム削除の再帰ガードなど。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases">ソースへのリンク</a></p>
+
+<h2>🐙 OpenClaw — v2026.11.13</h2>
+<p>対象期間内に v2026.11.13 が公開されました（2026-12-01 10:34 JST）。モデル、アップデート、メッセージング、Web UI を中心に信頼性を高めるパッチリリースで、オートメーション、プラグイン、メモリ、ネイティブアプリ、セキュリティの課題も解決します。規模は511のプルリクエスト、193の直接コミット、54名のコントリビューターです。</p>
+<p>主な修正として、非対話スクリプトでの <code>openclaw channels add</code> のローカルプラグインコピー取得時の挙動、モデル設定／オンボーディング失敗時の小さな設定ロールバック復元、低メモリ機での Git インストール早期停止、SecretRef 格納時の API キー誤検知、ネイティブ TLS 有効時に Docker が稼働中ゲートウェイを unhealthy 判定する問題などが挙げられます。Web UI ではツール呼び出し前の長い説明の保持、自動スクロールの挙動調整、サイドチャットの最大5分延長と再試行などが改善されました。</p>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.13">ソースへのリンク</a></p>
+
+<h2>🐋 Orca — v1.4.286 / v1.4.285</h2>
+<p>対象期間内に安定版が2件公開されました。</p>
+<h3>v1.4.286（2026-12-02 07:33 JST 公開）</h3>
+<ul>
+  <li><strong>ワークスペースサイドバーのはみ出し修正</strong>: ホバー時にワークツリーサイドバーの行がずれる問題を解消。スクロールバーを細い角丸サムで常時表示。</li>
+  <li><strong>ボットのルーティングとグループチャット</strong>: グループチャットのアイテムチップをそのグループの Items パネルで直接開き、グループ外のチャットへの要求はルーム境界で拒否、<code>FREQ=weekly</code> など小文字の RRULE を受け付け、CJK の ask 理由の整形を改善。</li>
+  <li><strong>セッション詳細とタブ</strong>: ネイティブチャットの AI Vault セッション詳細で再開ボタンを1つに集約。生成タブタイトルを全角句読点で適切に区切る。</li>
+  <li><strong>モバイル</strong>: エージェント起動が遅い場合でも送信保存を先に通知、Markdown の語中アンダースコアを保持、プッシュ通知で絵文字が分割される問題を解消。</li>
+  <li><strong>コネクタ／エージェント</strong>: OpenCode の設定ファイル変更時にモデル一覧を再読込、SKILL.md メタデータのエスケープ引用符をデコード、Google Calendar の場所を空フラグでクリア、Git／Slack／Gmail／Jira／PR で非 ASCII 名を保持。</li>
+</ul>
+<h3>v1.4.285（2026-12-01 20:43 JST 公開）</h3>
+<ul>
+  <li><strong>ネイティブ Rust ファイルウォッチャを既定で有効化</strong>: クロスプラットフォームでネイティブの <code>orca-sidecar</code> を使い低オーバーヘッド化。</li>
+  <li><strong>MCP サーバー対応と Codex 永続化</strong>: Orca 内で MCP サーバーを追加でき、共有 Codex サーバーは再起動後も維持。低速接続中でもエージェントツールを即時表示。</li>
+  <li><strong>チャット切替の高速化</strong>: 一度開いたチャットをロード維持し、利用上限の通知を1枚のコンパクトなドックカードに集約、画像カルーセルをインライン描画。</li>
+  <li><strong>リモートブラウザの注釈</strong>: リモートページで Annotate／Grab／Draw パレットを利用可能。</li>
+  <li><strong>ボット返信とオンボーディング</strong>: サイドポップオーバーでインライン回答、Slack スレッドの静かな離脱、<code>except=</code>／<code>project=</code> オートメーションフィルタ、オンボーディングカードの非表示。</li>
+  <li><strong>モバイルのサインインと Source Control</strong>: 電話の自ブラウザでサインイン完了、モバイル表示でリンクを開く、リスト／ツリー表示の切替、macOS Dock の未読バッジの切替。</li>
+</ul>
+<p>なお対象期間内に Android 版 <code>android-v0.0.73</code>（プレリリース、2026-12-01 22:15 JST 公開）も確認されました。</p>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases">ソースへのリンク</a></p>
+
+<h2>🔧 その他のトピック</h2>
+<h3>☁️ AWS — re:Invent にあわせ多数の発表（2026-12-01）</h3>
+<ul>
+  <li><strong>Amazon Ergo</strong>: ソフトウェアエンジニアリング／エージェント用途のオープンウェイト基盤モデルが Amazon Bedrock で利用可能に。</li>
+  <li><strong>AWS Assurance GA</strong>: AI 活用のコンプライアンスサービスが一般提供。SOC 2・PCI DSS・NIST 800-53・FedRAMP など15以上の枠組みへ継続的にマッピング。</li>
+  <li><strong>AWS Continuum</strong>: ソフトウェアサプライチェーン保護（悪性パッケージ／MCPサーバーの事前ブロック）と、エージェントのフリート可視化・シャドーエージェント検出のプレビューを発表。</li>
+  <li><strong>AWS Greenlight（プレビュー）</strong>: 自動推論でエージェントを境界内に保つサービス。Kiro の power、Claude Code と Codex のプラグインとして提供。</li>
+  <li><strong>Amazon Bedrock Gateway とスマートルーティング</strong>: モデルアクセス制御・支出上限・最適モデルへの自動振り分けを提供（限定プレビュー）。</li>
+  <li><strong>Amazon EC2 X9gdz</strong>: 高周波 Graviton5 搭載、EDA 向け最速インスタンスのプレビュー。</li>
+  <li><strong>Amazon Athena powered by DuckDB</strong>: プレビュー。大規模データセットで最大2倍高速・最大50%低コスト。</li>
+  <li>ほか、AWS Context GA、AI コストガバナンス（AI Cost Dashboard／AI Budgets）、Redshift Serverless の express 構成など。</li>
+</ul>
+<h3>⚡ Next.js — v16.5.0-rc.4</h3>
+<p>対象期間内に v16.5.0-rc.4（プレリリース、2026-12-02 06:18 JST 公開）が出ました。Turbopack のチャンキング既定値のドキュメント化、画像オプティマイザ（<code>@next/safe-image-optimization</code> 0.0.5）、<code>route.go</code> と Switchyard 直接ルーティングのバックポート、<code>sharp@0.35.6</code> への更新などが含まれます。</p>
+<h3>☁️ Google Cloud — 2026-12-01</h3>
+<p>Virtual Private Cloud で、Private Service Connect インターフェース向けにネットワークアタッチメントのサブネットから静的内部 IPv4／IPv6 アドレスを予約できる機能が一般提供（GA）となりました。プロデューサが VM／インターフェースを削除・置換しても予約アドレスは保持されます。</p>
+
+<p class="empty-notice"><strong>React</strong>、<strong>Hono</strong>、<strong>Python</strong>、<strong>Django</strong>、<strong>Java / Spring Boot</strong>、<strong>Azure</strong>、<strong>Claude API / SDK</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
