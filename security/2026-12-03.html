@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-03 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-03 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 2026-12-02 08:00 〜 2026-12-03 08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>「Google Chrome」- 229件の脆弱性を修正、21件がクリティカル（158.0.8127.108／同107） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Google Chrome（Windows／macOS／Linux）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-141729／CVE-2026-141885（ANGLE ほか）、CVE-2026-141751（Writing Assistance）、CVE-2026-141857（Web Authentication）など</td></tr>
+<tr><th>深刻度</th><td>Critical 21件（うち14件が Use After Free）</td></tr>
+<tr><th>対策</th><td>Chrome 158.0.8127.108（Windows／macOS）／158.0.8127.107（Linux）以降へ更新</td></tr>
+</table>
+<ul>
+<li>Google は現地時間2026年12月1日、Windows／macOS 向け「Chrome 158.0.8127.108」「同158.0.8127.107」、Linux 向け「同158.0.8127.107」を公開し、あわせて229件の脆弱性を修正した。重要度4段階で最上位の「Critical」が21件含まれ、うち14件が解放後メモリ使用（Use After Free）だった。</li>
+<li>グラフィックス関連「ANGLE」では CVE-2026-141729／CVE-2026-141885（バッファオーバーフロー）ほか計5件が Critical。文章作成支援「Writing Assistance」の CVE-2026-141751、パスキー・セキュリティキーを扱う「Web Authentication」の CVE-2026-141857 も UAF だった。（Security NEXT 2026-12-02／Google）</li>
+</ul>
+
+<h3>「Joomla」- ファイルキャッシュのガード処理不備で PHP オブジェクトインジェクション（CVE-2026-133347、CVSSv4.0 9.4） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Joomla 6.2.2 未満／5.4.12 未満（ファイルキャッシュ利用時）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-133347（CVSSv4.0 9.4、影響評価 Critical／重要度 Moderate）</td></tr>
+<tr><th>深刻度</th><td>Critical</td></tr>
+<tr><th>対策</th><td>6.2.2／5.4.12 へ更新。直ちに適用できない場合はファイル以外のキャッシュハンドラを使用</td></tr>
+</table>
+<ul>
+<li>Joomla 開発チームは現地時間2026年12月1日、「Joomla 6.2.2」「同5.4.12」を公開した。ファイルを利用したキャッシュ機能における PHP オブジェクトインジェクション（CVE-2026-133347）に対処したもの。前週11月24日のアップデートとは異なる脆弱性である。</li>
+<li>キャッシュデータから保護用ヘッダを取り除く処理に問題があり、本来は先頭のヘッダのみを除くべきところ、データ全体から同一文字列をすべて除去していた。悪用には高い権限が必要だが、リモートよりコードを実行されるおそれがある。（Security NEXT 2026-12-02／Joomla Security Centre）</li>
+</ul>
+
+<h3>Spring 製品群 - Spring Security／Spring AI／Spring LDAP テスト用サーバなど多数の脆弱性（spring-ldap-test CVE-2026-59367 は CVSSv4.0 9.4） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Spring Security、Spring AI、Spring Data MongoDB、Spring Vault、Spring GraphQL、Spring Boot Actuator、spring-ldap-test ほか</td></tr>
+<tr><th>CVE</th><td>CVE-2026-59367（9.4）、CVE-2026-59333／59330（各 7.4）、CVE-2026-59338（7.5）ほか多数</td></tr>
+<tr><th>深刻度</th><td>Critical／High／Medium 混在</td></tr>
+<tr><th>対策</th><td>各プロジェクトの修正版へ更新。テスト用の組込み LDAP を外部公開しない</td></tr>
+</table>
+<ul>
+<li>NVD 登録 2026-12-02 08:17 UTC（JST 17:17）。<strong>CVE-2026-59367（CVSSv4.0 9.4 Critical）</strong> は spring-ldap-test の組込み LDAP サーバがホストの全ネットワークインタフェースで待ち受け、ライブラリ組込みの公開済み管理者資格情報を受理するもの。テスト用フィクスチャのつもりが外部から管理者バインドを許しうる。</li>
+<li><strong>CVE-2026-59333（7.4）</strong> は Spring Security の IP アドレス照合（IpAddressMatcher 等）が、アドレス長を確認せず先頭バイトのみを比較するため、細工した IP で照合をすり抜けられる。<strong>CVE-2026-59330（7.4）</strong> は WebAuthn の署名カウンタ検査が実効的に機能していなかった。</li>
+<li>Spring AI では TikaDocumentReader の無制限バッファリング（CVE-2026-59338）、フィルタ式パーサの DoS（CVE-2026-59339）、ベクターストアのメタデータフィルタバイパス（CVE-2026-59344／59361／59369）、Amazon Bedrock 連携の SSRF（CVE-2026-59336）、WARN ログへの PII・システムプロンプト出力（CVE-2026-59337）など。</li>
+<li>このほか Spring Data MongoDB のパラメータバインディング不備（CVE-2026-59342）、Spring Vault の識別子未検証（CVE-2026-41698）、Spring GraphQL の例外メッセージ露出（CVE-2026-59356）、Spring Web Services の複数項目、Spring Boot Actuator のサニタイズ不備（CVE-2026-59372）などが一括登録された。（NVD 2026-12-02）</li>
+</ul>
+
+<h3>「Netty」- codec 群に多数の DoS・インジェクション（netty-codec-http のメモリ枯渇 CVE-2026-142443、haproxy の長さ計算不備 CVE-2026-142456） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Netty（netty-codec-http／http2／http3、netty-codec-haproxy／dns／socks／xml、netty-handler ほか）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-142456（8.2）、CVE-2026-142440／142443／142444／142445／142450／142441（各 7.5）ほか</td></tr>
+<tr><th>深刻度</th><td>High／Medium</td></tr>
+<tr><th>対策</th><td>修正版の Netty へ更新</td></tr>
+</table>
+<ul>
+<li>NVD 登録 2026-12-02 19:18 UTC（JST 2026-12-03 04:18、Red Hat 採番）。<strong>CVE-2026-142456（8.2）</strong> は netty-codec-haproxy が PROXY v2 ヘッダのネストした SSL TLV を処理する際にメッセージ長を誤計算し、後続デコーダがアプリケーションデータをヘッダメタデータと誤解釈する。</li>
+<li><strong>CVE-2026-142443（7.5）</strong> は netty-codec-http が要求ヘッダフレームを無制限にバッファリングし、未認証の遠隔攻撃者が接続を開いたまま送信し続けることでメモリを枯渇させられる。netty-codec-dns／socks／xml／http2／http3、delimiter デコーダ、netty-handler にも同種の項目が多数登録された。（NVD 2026-12-02）</li>
+</ul>
+
+<h3>「Apache NiFi」- X-ProxiedEntitiesChain ヘッダの取り扱い不備でユーザー偽装（CVE-2026-107163、CVSSv4.0 7.6） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Apache NiFi 1.10.0〜2.12.0（クラスタ構成）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-107163（7.6）、CVE-2026-107164／107165／97733／97734／111725 ほか</td></tr>
+<tr><th>深刻度</th><td>High／Medium／Low</td></tr>
+<tr><th>対策</th><td>修正版へ更新</td></tr>
+</table>
+<ul>
+<li>NVD 登録 2026-12-02 19:17 UTC。NiFi はクラスタノード間で認証済みユーザー要求を複製し X-ProxiedEntitiesChain ヘッダでユーザーを識別するが、クライアントが供給した大文字小文字違いのヘッダを除去しないため、後段のヘッダ正規化でクライアント値が認証済みユーザーを置き換えうる。</li>
+<li>このほか、Parameter Provider を既存の Parameter Context に接続できる不備（CVE-2026-107164）、Parameter Context 作成時の権限不備（CVE-2026-107165）、JoltTransformJSON プロセッサの式評価（CVE-2026-111725）、Controller Service 参照 API の認可（CVE-2026-97733）などが登録された。（NVD 2026-12-02）</li>
+</ul>
+
+<h3>「JetBrains TeamCity」- エージェント登録時の認証バイパスでビルドエージェントを乗っ取られる（CVE-2026-136858、CVSSv3.1 9.1） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>JetBrains TeamCity 2026.3／2026.2.3／2026.1.7 より前</td></tr>
+<tr><th>CVE</th><td>CVE-2026-136858（CVSSv3.1 9.1）</td></tr>
+<tr><th>深刻度</th><td>Critical</td></tr>
+<tr><th>対策</th><td>2026.3／2026.2.3／2026.1.7 以降へ更新</td></tr>
+</table>
+<ul>
+<li>NVD 登録 2026-12-02 22:18 UTC（JST 2026-12-03 07:18）。ビルドエージェント登録時の認証バイパスにより、正規のビルドエージェントを乗っ取られうる。CI/CD 基盤はサプライチェーンの要衝であり、早急な更新が望まれる。（NVD 2026-12-02）</li>
+</ul>
+
+<h3>「Exim」- メールヘッダデコードのヒープ域外書込、修正不十分で再アップデート（CVE-2026-141382、CVSSv3.1 8.1） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Exim 4.100.3 未満（4.100.2 では修正不十分）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-141382（CVSSv3.1 8.1）、CVE-2026-137702</td></tr>
+<tr><th>深刻度</th><td>High（当初 Medium から引き上げ）</td></tr>
+<tr><th>対策</th><td>Exim 4.100.3 以降へ更新</td></tr>
+</table>
+<ul>
+<li>開発チームは現地時間2026年12月1日、「Exim 4.100.3」を公開した。メールヘッダのデコード処理で文字コード変換に失敗した際、ヒープ領域で域外メモリへの書き込みが発生しうる。リモートより認証を要することなくメモリ破壊を起こせる。</li>
+<li>メールの受信・配送が停止するほか、後続の文字列展開処理が root 権限で実行されコード実行に至るおそれ。11月25日公開の 4.100.2（CVE-2026-137702）では修正が不十分だったため、CVE-2026-141382 として追加対応した。（Security NEXT 2026-12-02／Exim）</li>
+</ul>
+
+<h3>「Red Hat OpenShift Container Platform」- TemplateInstance のグルーピング偽装でクラスタ管理者権限を取得（CVE-2026-140094、CVSSv3.1 9.9） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Red Hat OpenShift Container Platform 5／4</td></tr>
+<tr><th>CVE</th><td>CVE-2026-140094（CVSSv3.1 9.9、Red Hat 重要度 Important）</td></tr>
+<tr><th>深刻度</th><td>Critical</td></tr>
+<tr><th>対策</th><td>Red Hat 提供の緩和策に従う（公表時点で修正版の明示なし）</td></tr>
+</table>
+<ul>
+<li>Red Hat は2026年11月30日、認可不備の脆弱性 CVE-2026-140094 を公表した。API サーバ「openshift-apiserver」において、テンプレートからリソースを生成する TemplateInstance の処理で、要求者が指定する所属グループ情報を適切に検証していないことが原因。</li>
+<li>後続処理がこの情報を信頼するため、管理者グループに所属しているように偽装して権限昇格が可能。悪用には有効な認証情報とクラスタ API へのアクセスが必要だが、既定構成では通常ユーザーもテンプレートを利用でき、アクセス制御を回避してクラスタ全体の管理権限を取得しうる。（Security NEXT 2026-12-02／Red Hat）</li>
+</ul>
+
+<h3>「mcp-fetch-server」- SSRF でループバック・クラウドメタデータへ到達（CVE-2026-141591、CVSSv4.0 9.2） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>mcp-fetch-server 1.1.0〜1.2.0 未満</td></tr>
+<tr><th>CVE</th><td>CVE-2026-141591（CVSSv4.0 9.2）</td></tr>
+<tr><th>深刻度</th><td>Critical</td></tr>
+<tr><th>対策</th><td>1.2.0 以降へ更新</td></tr>
+</table>
+<ul>
+<li>NVD 登録 2026-12-02 02:17 UTC。MCP の取得ツールに渡す URL を制御できる攻撃者が、16進表記の IPv6 リテラル・末尾ドットの localhost・<code>*.localhost</code> 名などを用いて validateUrl／validateResolvedIp の検査を回避し、ループバックサービス・内部ホスト・クラウドメタデータエンドポイントへ到達できる。（NVD 2026-12-02）</li>
+</ul>
+
+<h3>WordPress プラグイン「ActivityPub」- 未認証でキャッシュ媒体を検証せず PHP 実行のおそれ（CVE-2026-131965、CVSSv3.1 9.8） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>WordPress プラグイン ActivityPub 9.4.4 未満</td></tr>
+<tr><th>CVE</th><td>CVE-2026-131965（CVSSv3.1 9.8）</td></tr>
+<tr><th>深刻度</th><td>Critical</td></tr>
+<tr><th>対策</th><td>9.4.4 以降へ更新</td></tr>
+</table>
+<ul>
+<li>NVD 登録 2026-12-02 06:17 UTC。コメント表示時にキャッシュするリモートメディアを適切に検証しないため、未認証ユーザーがアップロードディレクトリに格納された PHP ファイルを取得でき、当該ディレクトリの PHP を実行するサーバで RCE に至りうる。（NVD 2026-12-02）</li>
+</ul>
+
+<h3>その他の注目脆弱性 - HPE Networking COP（Critical 12件）、GoAnywhere MFT、Devolutions Server、NASA Trick ほか <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>HPE Networking Central On-Premises、GoAnywhere MFT、Devolutions Server、NASA Trick Simulation Environment、Docker Desktop ほか</td></tr>
+<tr><th>CVE</th><td>CVE-2026-137285／137286（HPE、各 CVSSv3.1 10.0）、CVE-2026-18543（GoAnywhere、9.3）、CVE-2026-138114（Devolutions、9.1）、CVE-2026-141353（NASA Trick、10.0）、CVE-2026-133304（Docker Desktop、5.7）</td></tr>
+<tr><th>深刻度</th><td>Critical／High／Medium</td></tr>
+<tr><th>対策</th><td>各ベンダの修正版・緩和策を適用</td></tr>
+</table>
+<ul>
+<li><strong>HPE Networking COP</strong>：HPE は2026年12月1日付アドバイザリ HPESBNW05189 で21件を公表、Critical 12件。CVE-2026-137285／137286 はハードコードされた認証情報（CVSSv3.1 10.0、SSH 経由でアプライアンスの管理権限を奪われるおそれ）。CVE-2026-137289 は API の安全でないデシリアライゼーションによる認証回避、CVE-2026-137295 も認証回避で管理対象機器の設定を改変されうる。（Security NEXT 2026-12-02／HPE）</li>
+<li><strong>GoAnywhere MFT</strong>：CVE-2026-18543（CVSSv3.1 9.3）は「Recent Web User Logins」ダッシュボードガジェットの格納型 XSS。未認証の攻撃者が細工した入力を保存させ、管理者のブラウザで任意 JavaScript を実行させられる。</li>
+<li><strong>Devolutions Server</strong> 2026.3.15.0 以下：CVE-2026-138114（9.1）はログイン機能の認証不備で、無効なパスワードでもドメインユーザーとしてログインできる。パストラバーサルや認可不備も複数。</li>
+<li><strong>NASA Trick Simulation Environment</strong>：CVE-2026-141353（CVSSv4.0 10.0）は「variable server」機能が既定で有効かつ無認証・IP 制限なし。遠隔の未認証攻撃者がシミュレーションホスト上で任意の Python コマンドを実行できる。<strong>Docker Desktop</strong> 4.101.0 未満は CVE-2026-133304（5.7）で、悪意あるコンテナが <code>host.docker.internal</code> を偽装しうる。（NVD 2026-12-02）</li>
+</ul>
+
+<h3>開発ツールの状況 - Hermes Agent v0.23.6、OpenClaw 2026.12.1、Claude Code v2.1.335</h3>
+<table class="cve-table">
+<tr><th>ツール</th><td>Hermes Agent ／ OpenClaw ／ Claude Code</td></tr>
+<tr><th>状況</th><td>いずれも新規リリースあり。セキュリティ特化の CVE 修正告知はなし</td></tr>
+<tr><th>対策</th><td>通常の更新手順で最新版へ</td></tr>
+</table>
+<ul>
+<li><strong>Hermes Agent v0.23.6</strong>（2026-12-02 05:35 UTC＝JST 14:35 公開）：v0.23.5 以降の約586 PR をロールアップした安定版。Feishu／Lark・QQ Bot・DingTalk・Weixin をプラグイン化、ByteRover／RetainDB のメモリプロバイダを削除。セキュリティ特化の記載はない。（GitHub Releases）</li>
+<li><strong>OpenClaw 2026.12.1</strong>（2026-12-02 05:55 UTC＝JST 14:55 公開、安定版）：「Security and Privacy」節で承認・実行の権限検証を強化（プラグインIDツール許可リストの検証を厳格化 #196907 など）、Tlon グループDM でオーナー承認を必須化、秘匿・分離を強化。Code Mode・Tool Search・Templates なども追加。（OpenClaw Changelog）</li>
+<li><strong>Claude Code v2.1.335</strong>（2026-12-03 06:54 JST 公開/ v2.1.334 は 2026-12-02 03:55 JST）：2.1.334 は /model の検索ボックス、mTLS クライアント証明書の取り扱い、worktree の分岐・未 push コミット処理などの修正を含む。セキュリティ特化の記載は今回のリリースノートには見当たらない。（npm / CHANGELOG）</li>
+</ul>
+
+<hr>
+<p class="empty-notice">JVN のお知らせは 2026-12-02 09:30 公開分（OpenSSL 更新・Siemens 製品 2026年12月アップデート・CISA ICS Advisory）が最新で、本対象期間内の新規 CVE 告知は確認されませんでした。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>日本漢字能力検定協会（漢検）- ウェブサービスへのサイバー攻撃で複数サービスを停止 <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>日本漢字能力検定協会</td></tr>
+<tr><th>事象</th><td>運営ウェブサービスへのサイバー攻撃、8件のサービスを一部または全部停止</td></tr>
+<tr><th>発表</th><td>2026-12-02</td></tr>
+</table>
+<ul>
+<li>同協会は、運営するウェブサービスが侵害を受けたことを明らかにした。影響拡大防止のため、8件のサービスについて全部または一部の機能へのアクセスを一時停止した。</li>
+<li>「日本漢字能力検定」「文章読解・作成能力検定」の受検者向けマイページのほか、団体専用ページ、書籍注文サイトなどが対象。個人情報流出の有無を含め影響範囲を確認中で、外部と連携しながら復旧を進めている。受検者向けマイページは問題がないことを確認し12月2日に再開、他サービスは復旧時期の見通しが立っていない。（Security NEXT 2026-12-02／日本漢字能力検定協会）</li>
+</ul>
+
+<h3>MBS（旧毎日放送）- 映像素材の受渡システム「MBSFLight」が侵害、約1100件が流出か <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>MBS（旧毎日放送）</td></tr>
+<tr><th>事象</th><td>素材搬入システム「MBSFLight」への海外からの不正侵入、DB 操作</td></tr>
+<tr><th>発表</th><td>2026-12-02（初回検知 2026-11-29）</td></tr>
+</table>
+<ul>
+<li>番組制作に利用する映像素材の受け渡しシステム「MBSFLight」が海外から不正侵入され、データベースを操作された。2026年11月29日より同システムのメール通知不具合の問い合わせがあり、開発会社の調査で不正操作の痕跡を確認した。</li>
+<li>同社はシステムを停止し外部からのアクセスを遮断。システム利用者の氏名・連絡先・アカウント情報など約1100件が外部に流出したおそれがある。情報流出の有無を含め被害状況を調査中で、放送業務への影響は否定している。（Security NEXT 2026-12-02／MBS）</li>
+</ul>
+
+<h3>ステップゴルフ（インドアゴルフスクール）- 管理者情報の悪用で最大19万2426件が流出か <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ステップゴルフ（インドアゴルフスクール）</td></tr>
+<tr><th>事象</th><td>業務・予約システムへの不正アクセス、DB バックアップ流出のおそれ</td></tr>
+<tr><th>発表</th><td>2026-12-02（初回検知 2026-11-05）</td></tr>
+</table>
+<ul>
+<li>2026年11月5日にシステムで異常な処理を検知。管理者・スタッフのログイン情報が悪用され不正アクセスを受けたことが判明した。アクセス記録の調査で、11月5日に加え10月23日・25日にも侵害されていたことが分かり、個人情報を含むデータベースのバックアップファイルなどが流出した可能性が高い。</li>
+<li>フォレンジック調査の結果、2015年3月25日から2026年11月5日までに入会した会員・体験レッスン申込者・退会者の一部について、重複を含め最大19万2426件が流出したおそれがある。氏名・住所・電話番号・メールアドレス・生年月日・所属店舗名・顔写真・口座振替情報、要配慮個人情報を含むレッスンカルテなどが対象。（Security NEXT 2026-12-02／ステップゴルフ）</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
