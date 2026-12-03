@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-04 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-04 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 2026-12-03 08:00 〜 2026-12-04 08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>Django 6.1.4／6.0.11／5.2.20 - 「Django4Shell」など7件の脆弱性を修正（High 2件）</h3>
+<table class="cve-table">
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> / <span class="badge-medium">Moderate</span> ×1 / <span class="badge-low">Low</span> ×4</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-124827（High）、CVE-2026-132092（High）、CVE-2026-115868（Moderate）、CVE-2026-125673 / CVE-2026-119642 / CVE-2026-127929 / CVE-2026-132809（Low）</td></tr>
+  <tr><th>修正版</th><td>Django 6.1.4、6.0.11、5.2.20（2026-12-03 10:33 JST 報道）</td></tr>
+  <tr><th>情報源</th><td><a href="https://www.djangoproject.com/weblog/2026/dec/02/security-releases/" target="_blank" rel="noopener noreferrer">Django Software Foundation</a></td></tr>
+</table>
+<ul>
+  <li><strong>CVE-2026-124827（High、通称 Django4Shell）</strong> - PostGIS のラスターを扱う <code>RasterField</code> にユーザー制御の <code>name</code> と既定以外の <code>driver</code> を指定して代入すると、GDAL が攻撃者の指定先へファイルを書き込む。ドライバ次第で遠隔コード実行に至る。管理画面や ModelForm・書き込み可能なシリアライザで <code>RasterField</code> を公開している構成では既定で到達可能だった。<code>RasterField</code> は既定で <code>editable=False</code> となり、既定以外のドライバ指定時は <code>GDALException</code> を送出するよう変更された。</li>
+  <li><strong>CVE-2026-132092（High）</strong> - <code>range</code>／<code>in</code> ルックアップで、パーセント記号を含むエイリアスやキートランスフォームを用いた際に SQL インジェクションが成立する。<code>__range</code> は右辺が3値以上、<code>__in</code> は双方向トランスフォームの場合に成立していた。</li>
+  <li><strong>CVE-2026-115868（Moderate）</strong> - テンプレートフィルタ <code>truncatechars_html</code> と <code>Truncator.chars(html=True)</code> で、切り詰め長と文字数が一致する入力の処理時に XSS が成立しうる。</li>
+  <li><strong>Low 4件</strong> - ドットセグメントを含むリクエストパスでキャッシュポイズニング（CVE-2026-125673、更新後は影響を受けうるキャッシュの削除を推奨）、<code>OneToOneField</code> の <code>pk</code> エイリアス経由の管理画面 changelist 情報漏えい（CVE-2026-119642）、逆参照関係を悪用した同種の情報漏えい（CVE-2026-127929、Django 5.0.3 で回帰）、4GB 超のジオメトリで <code>OGRGeometry.wkb</code> が過小バッファを確保するヒープバッファオーバーフロー（CVE-2026-132809）。</li>
+</ul>
+
+<h3>Apache Camel 4.18.6／4.22.3／4.24.0 - 53件の脆弱性を一括修正（最大 CVSSv3.1 9.1）</h3>
+<table class="cve-table">
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 1件 / <span class="badge-high">High</span> 6件 / ほか Medium・Low</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-115689（9.1）、CVE-2026-133005（8.8）、CVE-2026-107485（8.6）、CVE-2026-130612（8.2）、CVE-2026-119026 / CVE-2026-121883 / CVE-2026-122029（各8.1）ほか計53件</td></tr>
+  <tr><th>修正版</th><td>Apache Camel 4.18.6、4.22.3、4.24.0（NVD登録 2026-12-03 21:18 JST）</td></tr>
+  <tr><th>情報源</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-115689" target="_blank" rel="noopener noreferrer">NVD</a> / Apache Software Foundation</td></tr>
+</table>
+<ul>
+  <li><strong>CVE-2026-115689（9.1 Critical）</strong> - <code>camel-netty-http</code> で <code>NettyHttpSecurityConfiguration</code> を設定している場合、コンポーネントが生成するエンドポイントが同一の設定インスタンスを共有する。あるエンドポイント URI が <code>securityConfiguration.*</code>（公開ルートの認証無効化など）を指定すると共有オブジェクトがその場で書き換えられ、同じ設定を共有する他のルートにも波及する。認証を回避されうる。</li>
+  <li><strong>CVE-2026-133005（8.8）</strong> - <code>camel-redis</code> の <code>RedisAggregationRepository.doStart()</code> がコーデック未設定の Redisson クライアントを生成し、信頼できないデータのデシリアライズに至る。</li>
+  <li><strong>CVE-2026-107485（8.6）</strong> - <code>camel-platform-http-main</code> で Camel Main の HTTP サーバと管理用サーバが同時に有効な場合に認証が不適切となる。</li>
+  <li><strong>CVE-2026-121883（8.1）</strong> - <code>camel-netty</code> の TCP コンシューマで Netty のオブジェクトコーデック（<code>ObjectDecoder</code>）を用いた場合のデシリアライズ問題。<strong>CVE-2026-122029（8.1）</strong> は <code>camel-hazelcast</code> の <code>hazelcast-seda</code> コンシューマ、<strong>CVE-2026-119026（8.1）</strong> は <code>camel-oauth</code> の認証不備。</li>
+  <li>ほかに XXE（Smooks・XSLT Saxon、各7.5）、SSRF（LRA、7.5）、CRLF インジェクション（Undertow・FTP・JSch）、証明書検証不備（Milo・Vert.x・FTP）、パストラバーサル（SFTP）、機密情報のログ出力などが含まれる。Java／SpringBoot 基盤で Camel を用いている場合は修正版への更新を。</li>
+</ul>
+
+<h3>Hibernate ORM 7.x／8.0.0.CR1 - 細工した SQL 文による SQL インジェクション（CVE-2026-133442、CVSSv3.1 8.8）</h3>
+<table class="cve-table">
+  <tr><th>深刻度</th><td><span class="badge-high">High</span></td></tr>
+  <tr><th>CVE</th><td>CVE-2026-133442</td></tr>
+  <tr><th>影響版</th><td>7.0.0.Beta2〜7.2.25.Final、7.3.0.CR1〜7.4.16.Final、8.0.0.Alpha1〜8.0.0.CR1</td></tr>
+  <tr><th>情報源</th><td><a href="https://www.ibm.com/support/pages/node/7297919" target="_blank" rel="noopener noreferrer">IBM PSIRT アドバイザリ</a>（NVD登録 2026-12-03 13:18 JST）</td></tr>
+</table>
+<ul>
+  <li>遠隔の未認証の攻撃者が細工した SQL 文を送り込むことで、バックエンドデータベースの情報を閲覧・追加・改修・削除されうる。Java／SpringBoot で ORM に Hibernate を用いる構成に影響するため、修正版への更新と入力値の検証を。</li>
+</ul>
+
+<h3>Gemini CLI／run-gemini-cli GitHub Action - Issue 入力のコードインジェクション（CVE-2026-85259、CVSSv4.0 10.0）</h3>
+<table class="cve-table">
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span></td></tr>
+  <tr><th>CVE</th><td>CVE-2026-85259</td></tr>
+  <tr><th>影響版</th><td>2026-05-12 より前のワークフロー</td></tr>
+  <tr><th>情報源</th><td><a href="https://github.com/google-github-actions/run-gemini-cli" target="_blank" rel="noopener noreferrer">google-github-actions/run-gemini-cli</a> / Google Cloud</td></tr>
+</table>
+<ul>
+  <li>「Gemini CLI」および「run-gemini-cli GitHub Action」を用いた自動トリアージ処理で、リポジトリの Issue 入力を処理する際にコードインジェクションが成立する。細工した入力により、認証なしで任意コマンドの実行や機密ファイルの読み取りが可能。両プロジェクトはソース取得時に認証情報を保持しないようワークフロー設定を変更しており、CVE 情報は 2026-12-01 に公開、12-03 に報道された。AI エージェントを CI に組み込む構成では、Issue 本文など信頼できない入力をシェルへ渡さない設計が求められる。</li>
+</ul>
+
+<h3>SigNoz signoz-mcp-server 0.18.0 未満 - 未認証で API キーを漏えい（CVE-2026-143959、CVSSv4.0 8.7）</h3>
+<table class="cve-table">
+  <tr><th>深刻度</th><td><span class="badge-high">High</span></td></tr>
+  <tr><th>CVE</th><td>CVE-2026-143959</td></tr>
+  <tr><th>修正版</th><td>0.18.0（NVD登録 2026-12-03 21:18 JST）</td></tr>
+  <tr><th>情報源</th><td><a href="https://github.com/SigNoz/signoz-mcp-server" target="_blank" rel="noopener noreferrer">SigNoz/signoz-mcp-server</a></td></tr>
+</table>
+<ul>
+  <li>攻撃者が制御する <code>X-SigNoz-URL</code> ヘッダを付けて <code>/mcp</code> へ API キーヘッダなしで要求すると、サーバが保持する <code>SIGNOZ_API_KEY</code> をそのホストへ転送してしまう。MCP サーバを外部公開している構成では、キーのローテーションと修正版への更新を。</li>
+</ul>
+
+<h3>certifi - 失効済みルート証明書の残存で TLS なりすまし（CVE-2026-144304、CVSSv4.0 9.1）</h3>
+<table class="cve-table">
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span></td></tr>
+  <tr><th>CVE</th><td>CVE-2026-144304</td></tr>
+  <tr><th>修正版</th><td>2026.10.18（NVD登録 2026-12-04 03:17 JST）</td></tr>
+  <tr><th>情報源</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144304" target="_blank" rel="noopener noreferrer">NVD</a></td></tr>
+</table>
+<ul>
+  <li>2019-03-09 から 2026-10-18 までの certifi のルート証明書ストアに、鍵漏えい後に中間 CA が失効された emSign のルート証明書が含まれていた。ネットワークを傍受できる攻撃者が、 compromised な階層に連なる証明書を提示して正規の TLS ホストになりすまし、通信の窃取・改ざんが可能。Python の主要な依存関係であるため、同梱しているアプリケーションの更新を。</li>
+</ul>
+
+<h3>SHIRASAGI 1.21.1 以下 - サーバサイドリクエストフォージェリ（CVE-2026-137283、CVSSv4.0 5.3）</h3>
+<table class="cve-table">
+  <tr><th>深刻度</th><td><span class="badge-medium">Medium</span></td></tr>
+  <tr><th>CVE</th><td>CVE-2026-137283（JVN#12986769）</td></tr>
+  <tr><th>修正版</th><td>SHIRASAGI 1.21.2（JVN公開 2026-12-03 14:00 JST）</td></tr>
+  <tr><th>情報源</th><td><a href="https://jvn.jp/jp/JVN12986769/" target="_blank" rel="noopener noreferrer">JVN#12986769</a></td></tr>
+</table>
+<ul>
+  <li>認証済みの攻撃者により、当該製品が動作するサーバから到達可能な内部ネットワークの情報が取得される可能性がある。自治体サイト等で採用例の多い国産 CMS であり、1.21.2 への更新が求められる。</li>
+</ul>
+
+<h3>ツールの更新（Claude Code／OpenClaw／Hermes Agent）</h3>
+<table class="cve-table">
+  <tr><th>Claude Code</th><td>v2.1.336（2026-12-04 05:16 JST 公開）。Enterprise Admin Console 管理組織向けのフック・ステータス行、Bedrock のベース URL 対応などを追加。セキュリティ特化の記載はないが、Windows で Bash コマンド停止後も子プロセスが継続する問題、停止したツール呼び出しが権限回答の再送で再実行される問題などを修正。</td></tr>
+  <tr><th>OpenClaw</th><td>2026.12.2（2026-12-04 06:55 JST 公開、 stable）。サインイン整合性（初回アカウント連携は検証済みメール一致時のみ、Tailscale 経由の iPhone 識別維持、共有プロバイダの再接続）、ファイルベースシークレットの起動タイムアウト再試行などを修正。セキュリティアドバイザリの記載はなし。</td></tr>
+  <tr><th>Hermes Agent</th><td>canary.20261203T070141Z-v0.23.6 のみ（2026-12-03 16:01 JST）。セキュリティ関連の記載なし。安定版は v0.23.6。</td></tr>
+</table>
+
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>安楽亭 - サーバ侵害で顧客・従業員 約56万件の個人情報が流出（2026-12-02 公表）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>株式会社安楽亭（東証スタンダード 7562）</td></tr>
+  <tr><th>発生日</th><td>2026-11-27 侵害／11-28 不審な通信を検知</td></tr>
+  <tr><th>規模</th><td>約56万件</td></tr>
+  <tr><th>情報源</th><td><a href="https://www.anrakutei.co.jp/ir/2026/20261202_01.pdf" target="_blank" rel="noopener noreferrer">安楽亭 IR リリース（PDF）</a></td></tr>
+</table>
+<ul>
+  <li>第三者による不正アクセスを受け、サーバ内に保存されていた個人情報の一部が外部へ持ち出された。11-28 に不審な通信記録を確認し、調査の結果 11-27 の侵害が判明した。</li>
+  <li>対象は、安楽亭アプリ会員のうち店舗でチェックイン機能を利用した顧客（メールアドレス・生年・性別）、各業態店舗の予約客（氏名・電話・メール・予約内容）、テイクアウト購入客（氏名・電話・メール・支払額・受取店舗）、問い合わせ・意見を寄せた顧客（氏名・住所・電話・メール・年齢・意見内容）、子会社アークミールのメールマガジン会員（メールアドレス）、グループ従業員（在職・退職者。氏名・生年月日・性別・入退社日・社用メール・住所・電話）。</li>
+  <li>銀行口座情報・クレジットカード情報の漏えいはなし。不正アクセス経路を遮断し、サーバのセキュリティ強化と監視体制の厳格化、個人情報保護委員会への報告、所轄警察への相談・届け出を実施。対象顧客へ順次メールで連絡する。二次被害は未確認。</li>
+</ul>
+
+<h3>東急レクリエーション「109シネマズ」- 公式サイト侵害、最大9万1364件の個人情報流出のおそれ（2026-12-02 公表）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>株式会社東急レクリエーション（109シネマズ）</td></tr>
+  <tr><th>発生日</th><td>2026-12-01 未明に不正アクセスを検知</td></tr>
+  <tr><th>規模</th><td>最大 91,364 件</td></tr>
+  <tr><th>情報源</th><td><a href="https://www.tokyu-rec.co.jp/news/6065/" target="_blank" rel="noopener noreferrer">東急レクリエーション お知らせ</a></td></tr>
+</table>
+<ul>
+  <li>12-01 未明、映画情報ページに対する第三者による不正アクセスとシステム侵害を検知。同ページを停止しログ調査・証拠保全を開始。当時チケット販売ページへの影響は未確認だったため販売を継続していたが、同日夕方に販売ページを含む全ウェブサービスを停止した。</li>
+  <li>流出の可能性があるのは、2014-08-03〜2024-02-22 に一部の Web キャンペーンへ応募した顧客の氏名・メールアドレス・電話番号・住所・職業・年齢・シネマポイント会員番号。クレジットカード情報は含まれない。</li>
+  <li>12-03 上映分はオンライン販売を停止し劇場窓口・自動券売機のみで販売。12-04〜12-06 上映分は新規チケット販売を停止した（既購入分は鑑賞可能）。</li>
+</ul>
+
+<h3>福井県「291JOBS」- 委託先の設定ミスで履歴書など 864 ファイルが閲覧可能（2026-12-03 公表）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>福井県（就職支援サイト「291JOBS」）</td></tr>
+  <tr><th>発覚</th><td>2026-10-29 に登録者からの指摘で判明</td></tr>
+  <tr><th>規模</th><td>368人分・864ファイル（うち10人分14ファイルが実際にアクセス）</td></tr>
+  <tr><th>情報源</th><td><a href="https://www.pref.fukui.lg.jp/" target="_blank" rel="noopener noreferrer">福井県</a> / <a href="https://www.security-next.com/193495" target="_blank" rel="noopener noreferrer">Security NEXT</a></td></tr>
+</table>
+<ul>
+  <li>保守業務の委託先事業者における設定ミスにより、外部から個人情報が閲覧できる状態となっていた。対象は登録者がアップロードした職務経歴書や履歴書などのファイルで、氏名・住所・電話番号・性別・生年月日・メールアドレス・職務経歴・顔写真が含まれる。</li>
+  <li>県はサイトを停止し、個人情報を外部からアクセスできない領域へ移行。対象登録者には委託業者を通じて書面で謝罪を行った。</li>
+</ul>
+
+<h3>米 CISA - AIエージェントによる攻撃自動化に警鐘（2026-11-30 注意喚起、12-03 報道）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）</td></tr>
+  <tr><th>区分</th><td>注意喚起（Agentic Offensive Framework）</td></tr>
+  <tr><th>情報源</th><td><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener noreferrer">CISA Alert</a></td></tr>
+</table>
+<ul>
+  <li>LLM を活用した AI エージェントで攻撃工程を自動化する「Agentic Offensive Framework（AOF）」の悪用が、米国の連邦機関・地方政府・重要インフラで多数確認されている。「ARTEX」「Cairn」「PentAGI」「HexStrike」「Cyber Strike AI」などの利用が確認された。</li>
+  <li>戦術・手法や標的となる脆弱性自体は従来と変わらないが、侵入速度の向上と規模の拡大、標的の増加・攻撃経路の多様化につながっている。CISA はインターネット公開資産の削減、リスクに応じた脆弱性対応、フィッシング耐性のある多要素認証、最小権限、ネットワーク分離など多層防御の徹底を求めている。</li>
+</ul>
+
+<h3>その他：CISA KEV に Acronis の脆弱性を追加（2026-12-03）</h3>
+<ul>
+  <li>CISA は 2026-12-03、悪用が確認された脆弱性カタログ（KEV）に Acronis の不適切な認可（CVE-2026-87887、Acronis Backup）を追加した。バックアップ基盤は侵害されると復旧手段ごと失われるため、優先的な確認が望まれる。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
