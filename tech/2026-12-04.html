@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-04 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-04 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.335 / v2.1.336</h2>
+<p>対象期間内に v2.1.335（2026-12-03 09:23 JST 公開）と v2.1.336（2026-12-04 05:22 JST 公開）の2件がリリースされました。いずれも Enterprise Admin Console 管理組織向けの設定・認証まわりと、ターミナル／エディタ体験の改善が中心です。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>管理組織の設定反映（v2.1.336）</strong>: Anthropic の Enterprise Admin Console で管理する組織の設定として、フックとステータスラインが適用可能に。コンソールに保存済みのフックも対象となります。</li>
+  <li><strong>Bedrock / Vertex / Foundry のベースURL対応（v2.1.336）</strong>: Amazon Bedrock、Mantle、Google Cloud Agent Platform、Microsoft Foundry の接続でベースURLを指定できるようになりました。</li>
+  <li><strong>BedrockプロキシのIdPサインイン（v2.1.336）</strong>: 管理者が <code>/gateway-sign-in/callback</code> を登録すれば、<code>/login</code> から ID プロバイダー経由でサインインできます。SSH やディスプレイのない Linux 環境でも組織ゲートウェイへのサインインを完了できるようになりました（v2.1.335）。</li>
+  <li><strong><code>/claude-api harness-audit</code>（v2.1.335）</strong>: 旧モデル向けに書かれたエージェントハーネスコード（ループ上限、サブエージェント、コンテキスト管理、注入リマインダー等）を検出し、修正案を diff として提示します。</li>
+  <li><strong><code>claude mcp add --web</code>（v2.1.335）</strong>: ターミナルからリモート MCP サーバーを claude.ai コネクタとして追加できます（有料プラン）。</li>
+  <li><strong>Interrupt フックイベント（v2.1.335）</strong>: ターンが中断された際に発火し、人間・別セッション・システムのいずれが停止させたかを通知します。<code>session.stop</code> イベントにも <code>source</code> と <code>via</code> が追加されました。</li>
+  <li><strong>クリックでファイル表示（v2.1.335）</strong>: VS Code 以外のフルスクリーン表示で、git リポジトリかつ幅110桁以上のウィンドウなら、応答中のファイルパスをクリックして該当行を横に開けます。</li>
+  <li><strong>Linux デスクトップ対応（v2.1.335）</strong>: <code>/desktop</code> と <code>claude --desktop</code> が Linux デスクトップで利用可能になりました。</li>
+  <li><strong>入力補完と検索の強化</strong>: <code>/model</code>、<code>/effort</code>、<code>/mcp</code> などの引数に Tab 補完を追加（v2.1.335）。<code>/help</code> のコマンド一覧に検索機能を追加（v2.1.336）。</li>
+  <li><strong>長時間処理の制御</strong>: <code>BASH_DEFAULT_BACKGROUND_TIMEOUT_MS</code> で Agent SDK／クラウドセッションのバックグラウンドシェル制限時間を延長可能に。無人のリトライモード向けに <code>CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS</code> も追加されました（v2.1.336）。</li>
+</ul>
+
+<h3>🐛 主な修正・変更</h3>
+<ul>
+  <li>macOS の computer use が新しい安全ルールに更新され、拒否されるクリックが増え、一部アプリは閲覧のみに制限されました（v2.1.335 / v2.1.336 で段階的に適用）。</li>
+  <li>computer use の承認は、2時間（クリップボードとシステムショートカットは30分）未使用で失効、承認から24時間で必ず失効する仕様に変更。</li>
+  <li><code>--add-dir</code> の信頼確認で「No」を選んだ場合、多くのケースでそのディレクトリを除外してセッションを開始するように変更（Esc は従来どおり終了）。</li>
+  <li>auto モードがレビューする Bash / PowerShell コマンドの範囲を拡大。<code>/model</code> は退役モデルを（使用中のものを除き）表示しなくなりました。</li>
+  <li>Windows の長いコマンド・パスヒント・作業フォルダに関する Bash 修正が、Team / Enterprise / API キーにも適用されました。</li>
+  <li>[VSCode] 新デザインで MCP ツール行に「Request」表示、画像プレビューに「エディタで開く」、差分のごみ箱アイコンを折りたたみシェブロンに変更。プランモードのセッションは再読み込み後もプランモードで再開されます。</li>
+  <li>プラグインの <code>bin/</code> フォルダにファイルがある場合の <code>claude plugin validate</code> 警告を追加（<code>--strict</code> では失敗）。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-336">ソースへのリンク（Claude Code changelog）</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.2</h2>
+<p>v2026.12.2 が 2026-12-04 05:44 JST に公開されました。更新処理の堅牢化、Gateway の応答性、コンパクション後の会話継続、サインイン整合性の修正が主な内容です。</p>
+<h3>🔧 主な変更</h3>
+<ul>
+  <li><strong>ディスク逼迫時・サービスインストール時の更新</strong>: インプレース更新がステート全体のコピーを要求しなくなり、プラグインの勧告で更新の確定が止まらないように。サービスアカウントでのインストールには所有権のガイダンスが付きます。</li>
+  <li><strong>Gateway の応答性維持</strong>: 長大なプロバイダーエラーメッセージ、巨大フォルダでの存在しないファイル読み取り、worktree 上限到達時に Gateway が停止したり新規セッションがハングしたりしなくなりました。</li>
+  <li><strong>コンパクション後の長い会話</strong>: 小さいコンテキストウィンドウでもコンパクション後に会話を再開でき、最初のリクエストがオーバーフローと誤認されなくなりました。</li>
+  <li><strong>Windows Gateway の復旧</strong>: 新しいポートでのログイン項目 Gateway 再インストール、失敗時の旧ランチャー復元、Doctor による修復後の再起動が機能します。</li>
+  <li><strong>サインインの整合性</strong>: 初回の OpenClaw ID アカウントは検証済みメールが一致する場合のみデバイスサインインからリンク。Tailscale 経由のペア iPhone は識別情報を維持します。</li>
+  <li><strong>MiniMax メディア生成</strong>: 動画（H3 V2）、音楽（Music 3.0）、画像（H3、ネイティブサイズ・出力形式・バリデーション対応）を生成可能に。</li>
+  <li><strong>ネイティブチャットモデル</strong>: ACPX で Google Antigravity モデルを選択可能。Control UI が接続アカウントと完全なモデル名を表示します。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.2">ソースへのリンク（OpenClaw v2026.12.2）</a></p>
+
+<h2>⚡ Next.js — v16.6.0-canary.1 / canary.2</h2>
+<p>対象期間内に canary が2件公開されました。v16.6.0-canary.1 は 2026-12-03 09:00 JST、v16.6.0-canary.2 は 2026-12-04 08:51 JST の公開です。安定版の最新は v16.5.0（2026-12-03 01:19 JST 公開）で、対象期間の開始前となります。</p>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases">ソースへのリンク（Next.js Releases）</a></p>
+
+<h2>☁️ GCP — 2026-12-03 のリリースノート</h2>
+<ul>
+  <li><strong>Apigee hybrid v1.16.15</strong>: パッチリリース。ランタイムは引き続き ApigeeValkey を使用し、<code>apigee-redis</code> チャートはロールバック用に残します。HPA のレプリカ固定につながる接続数リークや、デバッグセッションでのマスク漏れなどを修正。</li>
+  <li><strong>Agent Platform Workbench</strong>: 新しい VM／カスタムコンテナイメージから旧 Gemini CLI と JupyterLab ランチャー拡張が削除されました。Debian 12（workbench-instances-2603）以降では Antigravity CLI の利用が案内されています。</li>
+</ul>
+<p>🔗 <a href="https://cloud.google.com/release-notes">ソースへのリンク（GCP リリースノート）</a></p>
+
+<p class="empty-notice"><strong>🤖 Hermes Agent</strong>（最新版 v0.23.6 は 2026-12-02 14:35 JST 公開）、<strong>🐋 Orca</strong>（最新版 v1.4.287 は 2026-12-02 20:08 JST 公開）、<strong>AWS</strong>（最新の発表は 2026-12-03 05:00 JST 公開の Cloud WAN Policy Dry Run）、<strong>Microsoft Azure</strong>、<strong>⚛️ React</strong>、<strong>Python / Django / Java / Spring Boot / Hono / Claude API・SDK</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
