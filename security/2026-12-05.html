@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-05 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-05 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>CISA KEV に 3 件追加 — Microsoft Azure API Management と Ping Identity PingIDM（2026-12-04 追加）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 〜 <span class="badge-high">High</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-139934（Microsoft）／CVE-2026-80325・CVE-2026-80326（Ping Identity）</td></tr>
+<tr><th>影響</th><td>Microsoft Azure API Management、Ping Identity PingIDM</td></tr>
+<tr><th>出典</th><td>CISA Known Exploited Vulnerabilities Catalog（catalog 2026.12.04）</td></tr>
+</table>
+<ul>
+<li>米 CISA は 2026-12-04、悪用が確認された脆弱性カタログ（KEV）に 3 件を追加した。</li>
+<li><strong>CVE-2026-139934</strong>（Microsoft Azure API Management、CVSSv3.1 9.8）は認可の不備。未認証の遠隔攻撃者が細工したリクエストを APIM Classic インスタンスへ送信し、シークレット管理を含む管理操作を実行できる。Microsoft は影響を受ける資格情報・シークレットのローテーションを求めている。米行政機関の対応期限は 2026-12-07。</li>
+<li><strong>CVE-2026-80325</strong> は PingIDM の重要リソースへの権限割り当ての不備（CWE-732）。認証済みユーザーがポリシーオブジェクト検証を利用して IDM サーバ上で任意スクリプトを実行できる。対応期限 2026-12-07。</li>
+<li><strong>CVE-2026-80326</strong> は PingIDM の権限保持の不備（CWE-281）。低権限ユーザーが管理対象オブジェクトのコピーを通じてフィールドレベルのアクセス制御を回避できる。一次情報は Ping Identity の SECADV202607。</li>
+</ul>
+
+<h3>Microsoft クラウド製品に複数の脆弱性 — Azure Center for SAP Solutions は CVSSv3.1 10.0</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-133300（10.0）／CVE-2026-118743（9.6）</td></tr>
+<tr><th>影響</th><td>Azure Center for SAP Solutions、Microsoft Copilot</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-04 JST 登録）</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-133300</strong>（CVSSv3.1 10.0）は Azure Center for SAP Solutions の認可の不備。未認可の攻撃者がネットワーク経由でコードを実行できる。</li>
+<li><strong>CVE-2026-118743</strong>（9.6）は Microsoft Copilot のサーバサイドリクエストフォージェリ（SSRF）。認可済みの攻撃者がネットワーク経由で権限を昇格できる。</li>
+</ul>
+
+<h3>IBM「AIX」「PowerVM VIOS」に 20 件 — うち 2 件が Critical（CVSSv3.1 9.8）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-119106／CVE-2026-121835（いずれも CVSSv3.1 9.8）</td></tr>
+<tr><th>影響</th><td>IBM AIX、PowerVM Virtual I/O Server（VIOS）</td></tr>
+<tr><th>出典</th><td>IBM セキュリティアドバイザリ（2026-11-30）／Security NEXT 2026-12-04</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-119106</strong> は NFS クライアント機能のヒープベースバッファオーバーフロー、<strong>CVE-2026-121835</strong> は Network Installation Management（NIM）のコマンドインジェクション。いずれも遠隔から任意のコード・コマンドを実行されるおそれ。</li>
+<li>同アドバイザリでは計 20 件の脆弱性が明らかになっており、IBM は修正プログラムを提供している。</li>
+</ul>
+
+<h3>顧客データ基盤「Apache Unomi」に 2 件（CVE-2026-126628 は Critical 9.3）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>／<span class="badge-high">High</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-126628（CVSSv4.0 9.3）／CVE-2026-126634（8.8）</td></tr>
+<tr><th>影響</th><td>Apache Unomi 2.0.0〜3.1.0 未満、4.0.0 未満</td></tr>
+<tr><th>出典</th><td>Apache 開発チーム（2026-11-29 公表）／Security NEXT 2026-12-04</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-126628</strong> は GraphQL の WebSocket 接続時の認証欠如。GraphQL は既定で無効だが有効化している場合に影響する。</li>
+<li><strong>CVE-2026-126634</strong> はパーソナライズ機能で入力値の検証結果が後続処理に反映されない問題。修正版は 4.0.0（11-24）／3.1.0（11-19）。</li>
+</ul>
+
+<h3>JVN — TP-Link 製 Deco BE68 に OS コマンドインジェクション（CVE-2026-85785、CVSSv4.0 8.5）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-85785</td></tr>
+<tr><th>影響</th><td>Deco BE68 v1 ファームウェア 1.3.11 Build 26110312 より前</td></tr>
+<tr><th>出典</th><td>JVNVU#93684101（2026-12-04 11:00 公開）</td></tr>
+</table>
+<ul>
+<li>内部管理 API の OS コマンドインジェクション（CWE-78）。当該デバイスに SSH ログインしたユーザーが細工したデータを送信することで任意の OS コマンドを実行できる。CVSSv4.0 8.5／CVSSv3.1 6.8。</li>
+<li>TP-Link が提供する最新ファームウェアへのアップデートが対策。報告者は株式会社ゼロゼロワンの早川宙也氏。</li>
+</ul>
+
+<h3>開発ツールの動向（Claude Code／Hermes Agent／OpenClaw）</h3>
+<table class="cve-table">
+<tr><th>ツール</th><td>状況</td></tr>
+<tr><th>Claude Code</th><td>v2.1.337 を 2026-12-04 公開。プラグイン／mod 基盤や表示まわりの修正が中心で、セキュリティ特化の記載はない。</td></tr>
+<tr><th>Hermes Agent</th><td>canary <code>canary.20261204T064749Z-v0.23.6</code> を 2026-12-04 公開。MCP クライアントの再構成・プラグインカタログ更新などが中心で、セキュリティ特化の記載はない。</td></tr>
+<tr><th>OpenClaw</th><td>対象期間内の新規リリースなし（最新安定版は 2026.12.2、2026-12-03 公開）。</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">上記のほか、対象期間内に該当スタック（Next.js／Java／Python／Django／Hono／GCP／AWS／React／SpringBoot）に直接関連する重大な新規セキュリティ情報は確認されませんでした。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>ミズノ — 施設運営管理システムへの不正アクセス、利用者約 5 万 5,000 件の個人情報流出（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ミズノ・ミズノスポーツサービス</td></tr>
+<tr><th>発生</th><td>2026-11-25 に侵害を確認</td></tr>
+<tr><th>規模</th><td>80 施設・約 5 万 5,000 件</td></tr>
+</table>
+<ul>
+<li>スポーツ施設の運営管理システム「BIZ MANAGER」の管理画面や関連環境が第三者にアクセスされ、個人情報を含む画面の参照、CSV ダウンロード、内部機能へのアクセスが行われた。</li>
+<li>氏名・住所・電話番号・生年月日・性別・メールアドレス・保護者氏名・学校名・施設利用履歴・団体代表者情報などが対象。</li>
+<li>アクセス経路の遮断、不正利用アカウントの削除、個人情報保護委員会への報告を実施。IP アドレス検証方法の修正、WAF 設定見直し、追加認証の導入、既存ログイン状態のリセット、監視強化を講じた。</li>
+</ul>
+
+<h3>ビューカード — 「VIEW's NET」侵害、会員 4,838 件の個人情報流出（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ビューカード（JR 東日本グループ）</td></tr>
+<tr><th>発生</th><td>2026-11-30 に侵害、12-01 に判明</td></tr>
+<tr><th>規模</th><td>4,838 件</td></tr>
+</table>
+<ul>
+<li>会員サイト「VIEW's NET」が外部より侵害され、会員の氏名・住所・電話番号・生年月日・性別が流出。クレジットカード番号は対象に含まれない。</li>
+<li>同サイトおよびビューカードアプリを停止。カード利用や駅の ATM「VIEW ALTTE」は平常どおり。</li>
+</ul>
+
+<h3>三菱自動車 — 工場見学予約システム侵害、予約者 2,062 件の情報流出のおそれ（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>三菱自動車工業</td></tr>
+<tr><th>発生</th><td>2026-11-23 に侵害を確認</td></tr>
+<tr><th>規模</th><td>2,062 件（2017-03-23〜2020-07-14 の予約者）</td></tr>
+</table>
+<ul>
+<li>見学予約関連システムの侵害を確認。過去に運営していた「PHEV World」の予約者情報（氏名・電話番号・メールアドレス）が流出した可能性がある。</li>
+<li>「PHEV World」および「三菱オートギャラリー」でサイト改ざんを確認。同システムを停止しアクセス経路を遮断、個人情報保護委員会へ報告した。</li>
+</ul>
+
+<h3>共立美容外科 — ウェブサーバ侵害で顧客 2,736 人の個人情報流出（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>共立美容外科</td></tr>
+<tr><th>発生</th><td>2026-11-16 以降に侵害、11-20 に検知</td></tr>
+<tr><th>規模</th><td>2,736 人</td></tr>
+</table>
+<ul>
+<li>問い合わせフォーム・予約フォームからの連絡者（2024-08-16〜同年 11-20）の個人情報が流出。氏名・電話番号・性別・生年月日・年齢・メールアドレス・希望院と施術メニュー・相談内容などが含まれる。</li>
+<li>ウェブサーバを遮断し外部協力のもと調査。個人情報保護委員会と厚生労働省へ報告している。</li>
+</ul>
+
+<h3>米政府 — AI の進化が既存暗号技術の安全性に影響、共同声明（2026-12-02 発表）</h3>
+<table class="cve-table">
+<tr><th>発表</th><td>米国家サイバー長官室（ONCD）・NSA・CISA</td></tr>
+<tr><th>区分</th><td>政府動向</td></tr>
+</table>
+<ul>
+<li>最先端 AI モデルが従来未解決だった複雑な数学上の問題を解く能力を示しており、一部の暗号技術の安全性に影響が及ぶとの報告があったと公表。具体的な発見内容や影響を受ける暗号技術には言及していない。</li>
+<li>現時点で差し迫った広範な脅威にはなっていないとしつつ、官民が連携してデジタルインフラやサイバーセキュリティ対策を早急に強化する必要があると訴えている。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
