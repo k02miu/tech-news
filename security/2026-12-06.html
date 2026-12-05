@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-06 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-06 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>OpenClaw 2026.12.3 を公開（2026-12-05 11:39 JST）— プラグイン導入の安全性とアクセス制御を強化</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">強化</span></td></tr>
+<tr><th>種別</th><td>リリース（セキュリティ関連の変更を含む）</td></tr>
+<tr><th>影響</th><td>OpenClaw 2026.12.3（最新安定版）</td></tr>
+<tr><th>出典</th><td>GitHub Releases（openclaw/openclaw）</td></tr>
+</table>
+<ul>
+<li>セキュリティに関わる変更として、<strong>中断されたプラグインのインストールは、そのケイパビリティが承認されるまで読み込まれない</strong>ようになった（Plugin install safety、#211376）。</li>
+<li><strong>WhatsApp / Matrix は、許可リストに有効なエントリが1つも無い場合にメッセージを拒否</strong>するようになり、転送時もリンク済み送信者のロールが維持される（#207441 ほか）。</li>
+<li>取り消された MCP リレーの付与は以降の認可を行わなくなり、プラグインの HTTP リクエストは認証時のデバイス ID を保持する。ハートビートのブロードキャストは読み取り権限を要求し、ペアリングは証明書が一致しない場合にコードを表示しない（#211330 ほか）。</li>
+<li>そのほか、モデルのフォールバック、ACP 履歴の復旧、長時間チャットの回復、Slack / Feishu のスレッド継続性などが改善されている。</li>
+</ul>
+
+<h3>ZKTeco「BioTime」に4件 — Django ベースの勤怠管理システム、Critical 2件（2026-12-05 08:16 JST 登録）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> ／ <span class="badge-high">High</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-118323・CVE-2026-118325（各 9.3）／CVE-2026-118324（8.7）／CVE-2026-118326（8.3）</td></tr>
+<tr><th>影響</th><td>ZKTeco BioTime 2.0.2 より前（Django を利用した勤怠管理システム）</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-05 JST 登録）</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-118323</strong>（CVSSv4.0 9.3 Critical）は、言語管理エンドポイントにおける OS コマンドの特殊要素の中和不備。遠隔の未認証攻撃者が任意の OS コマンドを実行できる。</li>
+<li><strong>CVE-2026-118325</strong>（9.3 Critical）は、パスワードリセットのトークン検証にハードコードされた暗号鍵と初期化ベクトルが使われている問題。</li>
+<li><strong>CVE-2026-118324</strong>（8.7 High）は Django の秘密鍵生成における予測可能な値の生成。セッション偽造などに悪用されうる。</li>
+<li><strong>CVE-2026-118326</strong>（8.3 High）は勤怠写真アップロード処理のパス名制限不備（パストラバーサル）。</li>
+</ul>
+
+<h3>Drupal の寄稿モジュールに複数の脆弱性 — 認証回避・XSS・CSRF・署名検証不備など（2026-12-05 08:16 JST 一括登録）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span> 〜 <span class="badge-medium">Medium</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-142395 〜 CVE-2026-142517 ほか多数</td></tr>
+<tr><th>影響</th><td>Drupal の寄稿（contributed）モジュール群</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-05 JST 登録）</td></tr>
+</table>
+<ul>
+<li>認証回避（別経路・別チャネルの利用）、特権昇格、クロスサイトスクリプティング、CSRF、署名検証不備、不適切な認可など、幅広い種類の脆弱性が多数のモジュールについて登録された。</li>
+<li>例として、OpenID Connect / OAuth クライアント（CVE-2026-142399・142400）、SAML 認証（142401）、CAS（142408〜142410）、二要素認証（142418）、署名検証の不備（142429・142436）などが含まれる。</li>
+<li>Drupal 本体ではなく寄稿モジュールに関する修正のため、利用中のモジュールの更新状況を確認することが望ましい。</li>
+</ul>
+
+<h3>開発ツールの動向（Claude Code／Hermes Agent）</h3>
+<table class="cve-table">
+<tr><th>ツール</th><td>状況</td></tr>
+<tr><th>Claude Code</th><td>対象期間内の新規リリースなし。最新版は v2.1.337（2026-12-05 04:30 JST 公開）。</td></tr>
+<tr><th>Hermes Agent</th><td>対象期間内の新規リリースなし。最新版は canary <code>canary.20261204T064749Z-v0.23.6</code>（2026-12-04 17:03 JST 公開）。</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">上記のほか、対象期間内に該当スタック（Next.js／Java／Python／Hono／GCP／AWS／Azure／React／SpringBoot）に直接関連する重大な新規セキュリティ情報は確認されませんでした。CISA KEV カタログは 12-04 版から更新されていません。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>NTTデータ「ローンデジタルプラットフォーム」への不正アクセス — 8金融機関がローン申し込みを停止、京都銀行で1万638人分漏えい（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>NTTデータ（提供先の金融機関8行）</td></tr>
+<tr><th>発生</th><td>2026-12-02 に被害を公表</td></tr>
+<tr><th>規模</th><td>京都銀行で1万638人分（うち本人確認書類の画像26人分）</td></tr>
+</table>
+<ul>
+<li>個人ローンの申し込みから契約までをデジタル化する SaaS「ローンデジタルプラットフォーム」への不正アクセスにより、同システムを利用する京都銀行・愛媛銀行・三十三銀行・北洋銀行・りそなグループの4行ら計8つの金融機関がローン申し込みサービスの提供を停止した。</li>
+<li>京都銀行の個人ローン申し込みサイトの利用者1万638人分の氏名・住所などが漏えいし、免許証やマイナンバーカードの画像26人分も含まれる。</li>
+<li>NTTデータは侵入経路についてセキュリティ上の理由から回答を控えており、サービス再開は安全性を十分確認したうえで判断するとしている。同社が関わるシステムでは10月以降、不正アクセスによる情報漏えいが相次いでいる。</li>
+</ul>
+
+<h3>ZOZO — 取引先や従業員の情報も追加流出、取引先3,324社・うち1,506社は振込口座情報（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ZOZO（ZOZOTOWN・WEAR by ZOZO）</td></tr>
+<tr><th>発生</th><td>2026-10-21 に検知</td></tr>
+<tr><th>規模</th><td>取引先3,324社（うち1,506社は口座情報）、取引先 最大2万8,000人・従業員 最大3万8,000人</td></tr>
+</table>
+<ul>
+<li>11月27日に公表した最大594万人分の注文情報などに続き、その後の調査で ZOZOTOWN の開発環境データベースから取引先・従業員情報の追加流出が判明した。</li>
+<li>新たに漏えいした可能性があるのは、取引先の会社名・屋号・住所・電話・FAX番号など3,324社分（うち1,506社は金融機関コード・口座番号・口座名義を含む）、取引先 最大2万8,000人分の氏名、従業員 最大3万8,000人の氏名・社員番号。</li>
+<li>開発環境のデータベースでは本番データを複製して利用しており、顧客の氏名・連絡先はマスキングしていたが、取引先・従業員情報は対象外だった。同社は開発・検証環境でのデータの取り扱いを見直し、対象範囲を拡大して再発防止を進める。</li>
+</ul>
+
+<h3>イードのECシステム「marble ASP」への不正アクセス — 2社のECサイトが改ざん、クレジットカード情報流出の可能性（2026-12-03 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>イード（「marble ASP」利用企業2社）</td></tr>
+<tr><th>発生</th><td>2026-11-17 に不審ファイルを確認</td></tr>
+<tr><th>規模</th><td>影響を確認したECサイト2社（件数は調査中）</td></tr>
+</table>
+<ul>
+<li>「marble ASP」を利用する企業2社が運営するECサイトで購入画面などの一部プログラムが第三者に改ざんされ、当該サイトの利用者が入力したクレジットカード情報・個人情報が外部に流出した可能性がある。</li>
+<li>同社は「marble ASP」の一部機能の脆弱性が悪用されたことを確認しており、影響サイトと関連管理機能の停止、不正プログラムの停止・隔離、認証情報や暗号鍵の変更、外部専門会社によるフォレンジック調査などを進めている。</li>
+</ul>
+
+<h3>U.S.M.H「Scan＆Go ignica」への不正アクセス — 64,003アカウントの氏名・メールアドレス（2026-11-12 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ユナイテッド・スーパーマーケット・ホールディングス</td></tr>
+<tr><th>発生</th><td>不正アクセスを確認のうえ公表</td></tr>
+<tr><th>規模</th><td>6万4,003アカウント（利用者約240万アカウントのうち）</td></tr>
+</table>
+<ul>
+<li>買い物アプリ「Scan＆Go ignica」のシステムへの不正アクセスにより、新規登録時の氏名・メールアドレスの一部が流出した可能性がある。</li>
+<li>クレジットカード情報・住所・電話番号・生年月日は対象ファイルに含まれていない。該当顧客へのメールおよびアプリ内通知で案内し、被害拡大防止の措置を実施した。</li>
+</ul>
+
+<h3>日本アムウェイ会員向けサイト「amwaylive」への不正アクセス（2026-11-27 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>日本アムウェイ</td></tr>
+<tr><th>発生</th><td>2026-11-27 に公表</td></tr>
+<tr><th>規模</th><td>ごく一部の会員アカウント</td></tr>
+</table>
+<ul>
+<li>会員向けサイト「amwaylive」で一部会員アカウントへの不正アクセスを確認した。「amwaylive」を停止するとともに、関連システムの調査と追加のセキュリティ対策を実施した。</li>
+<li>影響を受けた可能性のあるアカウントの確認、アカウント情報の変更、本人の認識・承認によらない注文への対応、外部専門家と連携した原因・影響範囲の特定を進めている。</li>
+</ul>
+
+<h3>JPCERT/CC — cjdns を悪用したバックドア「CJDoor」を解析（2026-12-04 公開）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>JPCERT/CC（脅威アクター UAT-7810 関連）</td></tr>
+<tr><th>種別</th><td>マルウェア解析・注意喚起</td></tr>
+<tr><th>影響</th><td>MIPS 64bit アーキテクチャ向け ELF（Linux）</td></tr>
+</table>
+<ul>
+<li>UAT-7810 が使用するマルウェア配布サーバの「Open Directory」状態を調査したところ、暗号化オーバーレイネットワークを利用するパッシブ型バックドアを確認し、「CJDoor」と命名した。</li>
+<li>CJDoor は cjdns の暗号化メッシュネットワークにノードとして参加し、感染端末から特定の C2 へ定期通信するのではなく外部からの接続を待ち受ける。待受ポートはランダムに決定され、通信は暗号化されるため通信内容からの検知が難しい。</li>
+<li>正規の cjdns には無い14個のコマンド（任意のシェルコマンド実行、リバースシェル起動など）に加え、既存モジュールにも計24個のコマンドが追加されている。感染端末上の TUN インタフェースや <code>ud</code>／<code>ts</code> といったツールのファイルが調査の手掛かりになる。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
