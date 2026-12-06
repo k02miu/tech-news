@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-06 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-06 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは v2.1.337（2026-12-05 04:30 JST 公開）です。プラグイン導入の簡略化とモッド（拡張UI）向け要素の拡充が含まれています。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a></p>
+
+<h2>🤖 Hermes Agent</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は canary.20261204T064749Z-v0.23.6（2026-12-04 17:03 JST 公開）です。安定版の最新は v0.23.6（2026-12-02 14:35 JST 公開）ですわ。</p>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases">NousResearch/hermes-agent releases</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.3 / v2026.12.6-beta.1</h2>
+<p>対象期間内に2件のリリースが公開されました。2026-12-05 11:39 JST に安定版 v2026.12.3、続いて 2026-12-05 12:15 JST にベータ版 v2026.12.6-beta.1 です。</p>
+<h3>v2026.12.3（2026-12-05 11:39 JST）</h3>
+<h4>🔧 主な改善</h4>
+<ul>
+  <li><strong>プラグイン導入の安全性</strong>: 中断されたインストール由来のプラグインは、権限（ケイパビリティ）が承認されるまで読み込まれなくなりました。</li>
+  <li><strong>メッセージングのアクセス制御</strong>: WhatsApp と Matrix では許可リストに有効なエントリが無い場合にメッセージを拒否。大きなバッチ転送時もリンク済み送信者のロールが維持されます。</li>
+  <li><strong>モデルフォールバックの重複実行防止</strong>: ツール呼び出しでモデルが停止した場合の復帰、CLI モデルが再開できない場合の別バックアップへの切替、レート制限後のコマンド再実行回避に対応。</li>
+  <li><strong>停止操作の正確化</strong>: Stop が実行中のターンだけを対象とし、停止内容を報告。未受理のキュー済みメッセージは保持されます。</li>
+  <li><strong>ACP 履歴の復元</strong>: セッション再開時に過去メッセージを復元。大規模チャットや大きな貼り付けを含む短いチャット、Claude Code から切り替えた会話にも対応。</li>
+  <li><strong>長い会話の復帰</strong>: 出力余地が乏しくなった小規模コンテキストのチャットが復帰し、チェックポイントが初回ターンの事実を保持します。</li>
+  <li><strong>Slack / Feishu のスレッド継続</strong>: 実行中ターンへの追撃メッセージ、Feishu トピックの単一セッション化、Slack チャンネル配信への返信に対応。</li>
+  <li><strong>Gemini 4 in Talk</strong>: 会話に Gemini 4 Live を選択可能に。カメラ映像に基づく応答や Gemini 4 Live Translate も選択できます（既定の Google Talk モデルは変更なし）。</li>
+</ul>
+<h4>🐛 主な修正</h4>
+<ul>
+  <li>ツール承認の allow-once が Codex MCP 呼び出し1回だけに適用されるよう修正（並列の同一呼び出しを含む）。</li>
+  <li>失効した MCP リレー許可が作業を認可し続ける問題、復元された受信呼び出しが元の Webhook の許可判定を用いる問題を修正。</li>
+  <li>Nextcloud Talk がオープングループポリシー下でもルーム許可リストを尊重するよう修正。Telegram の操作はトリガーした送信者の権限で実行されます。</li>
+  <li>読み取り専用ユーザーに読み取り専用の設定画面を表示。権限コマンドは要求元セッションを更新します。</li>
+  <li>Windows のアップグレード／再インストール復旧：Doctor が旧 npm インストールから Gateway を復元でき、再インストール時に Gateway のログイン項目が保持されます。</li>
+</ul>
+<h3>v2026.12.6-beta.1（2026-12-05 12:15 JST）</h3>
+<ul>
+  <li><strong>セッション単位の共有</strong>: 個別セッションをロールの範囲内で「閲覧・提案・送信」可能な形で招待でき、Control UI や iPhone からアクセスを管理できます。</li>
+  <li><strong>iPhone チャットの再設計</strong>: サイドバーでピン留め・アクティブチャットを表示し、モデルとエフォートをネイティブシートで切替。ロック画面や Dynamic Island から進行中のチャットを追えます。</li>
+  <li><strong>ダッシュボード外への通知</strong>: チャットアカウントを連携し、対応チャットアプリや Web Push 経由で OpenClaw の受信通知（任意で要約付き）を受け取れます。</li>
+  <li><strong>モデル／メディアプロバイダ</strong>: Z.AI Coding Plan 向け GLM-5.4、MiniMax H3 画像／H3 V2 動画生成、MiniMax Music 3.0 を追加。Hugging Face は任意で Hub ツールを公開できます。</li>
+  <li><strong>自動化の実行場所選択</strong>: オートメーションの実行場所を選べるようになり、iPhone 上でも直接管理できます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">openclaw/openclaw releases</a></p>
+
+<h2>🐋 Orca — v1.4.291</h2>
+<p>2026-12-05 16:04 JST 公開。ターミナル・デーモン・ワークツリーの性能改善、チャットメッセージへの返信、エージェントピッカーの再設計が中心ですわ。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>メッセージ返信とチャット文字サイズ</strong>: チャット内の特定メッセージに返信でき、本文サイズを最大 28px、行間も調整可能に。ワークツリー生成中も入力を続けられます。</li>
+  <li><strong>エージェントピッカーの刷新</strong>: 左レールにエージェントを並べ、モデル行と検索バーを共有。エフォートはスライダーで、Fast も同じ行に配置。キュー済みメッセージは選択したエージェントとオプションを保持します。</li>
+  <li><strong>ボットの引き継ぎと静かな通知</strong>: ボットの項目を別のボットや自分自身に再割り当て可能。PR やワーカーが稼働中の項目はクローズせず、Home Chat はバックグラウンド更新を畳んで必要な項目だけを目立たせます。</li>
+  <li><strong>モバイル</strong>: Word・PowerPoint・Excel を Quick Look またはシステムビューアで開き、Floating Workspace でブラウザタブを開けます。アプリアイコンのバッジに「Needs You」を表示。</li>
+  <li><strong>自動アカウント切替（実験的）</strong>: アカウントの実行順と自動切替を有効にすると、エージェントの利用上限到達時に次の有効な保存アカウントを選びます。</li>
+</ul>
+<h3>🐛 主な修正・性能</h3>
+<ul>
+  <li>ターミナル・デーモン・ワークツリー一覧・git チェックの重複処理を削減し、非表示ターミナルの表示を高速化。</li>
+  <li>macOS／Linux のヘッドレスチャットが orcad や orca serve の再起動を跨いで継続するようになりました。</li>
+  <li>外部 Git ストアをバックエンドとするワークツリーが表示され、プロジェクト設定でリポジトリのチェックアウトをまとめて扱えます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.291">Orca v1.4.291</a></p>
+
+<h2>🔧 その他のトピック</h2>
+<p><strong>Next.js</strong>: v16.6.0-canary.5（2026-12-06 08:42 JST 公開）がカナリアとして公開されました。安定版の最新は v16.5.0（2026-12-03 01:19 JST 公開）です。</p>
+<p class="empty-notice"><strong>React</strong>（最新は v19.3.1、2026-10-15 公開）、<strong>Python</strong>、<strong>Django</strong>、<strong>Spring Boot</strong>（最新は v4.2.0、2026-11-20 公開）、<strong>Hono</strong>（最新は v4.13.23、2026-11-27 公開）、<strong>Claude API／SDK</strong>（最新は Python SDK v2.17.0、2026-12-04 03:31 JST 公開）、<strong>AWS</strong>、<strong>Azure</strong>、<strong>GCP</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
