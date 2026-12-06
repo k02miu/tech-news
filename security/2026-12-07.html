@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-07 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-07 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>pnpm 12.0.0〜12.10.0 未満 — グローバル仮想ストアのバージョン文字列経由のパストラバーサル（CVE-2026-145650、CVSSv4.0 10.0 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（10.0）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145650</td></tr>
+<tr><th>影響</th><td>pnpm 12.0.0 〜 12.10.0 未満（Node.js／JavaScript パッケージマネージャ）</td></tr>
+<tr><th>出典</th><td>NVD（GitHub Security Advisory GHSA-jg5c-8mvg-5wph）</td></tr>
+</table>
+<ul>
+<li>検証されていない <code>version</code> 文字列からスロットパスを組み立てるため、悪意ある依存パッケージがストア外へファイルを書き込める。<code>enable-global-virtual-store</code> 有効時、<code>git hooks</code> などを上書きしてコード実行に至るおそれがある。</li>
+<li>フロントエンド／Node.js を用いる開発環境・CI に広く影響しうる。<strong>12.10.0 以降</strong>への更新が強く推奨される。</li>
+</ul>
+
+<h3>BerriAI「LiteLLM」に複数 — 未認証のファイル読み取り（10.0 Critical）と Azure／Vertex AI 認証情報の漏えい（2026-12-06 登録）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> ／ <span class="badge-high">High</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145672（10.0）／CVE-2026-145673（8.6）／CVE-2026-145671（8.3）</td></tr>
+<tr><th>影響</th><td>LiteLLM（Python 製の LLM プロキシ）各バージョン帯</td></tr>
+<tr><th>出典</th><td>NVD（GHSA-w4c7-34wj-hqm8 ほか）</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-145672</strong>（10.0 Critical）は Enterprise ライセンスのプロキシで、<code>gcs_path_service_account</code> などのコールバック引数がローカルファイルパスを制御し、<code>/proc/self/environ</code> を窃取される未認証のファイル読み取り。<code>LITELLM_MASTER_KEY</code> や各社 API キーが漏えいし、プロキシの管理者権限が奪われうる。</li>
+<li><strong>CVE-2026-145673</strong>（8.6 High）は <code>/utils/transform_request</code> のリクエストボディのブロックリストが <code>vertex_ai_credentials</code> を欠くため、Google の外部アカウント資格情報を供給してローカルファイルを読み出される。</li>
+<li><strong>CVE-2026-145671</strong>（8.3 High）は Azure Entra ID の資格情報パラメータがブロックリストから漏れており、<code>client_id</code> を環境変数参照に設定して <code>LITELLM_MASTER_KEY</code> を漏えいさせられる。</li>
+</ul>
+
+<h3>JeecgBoot — 匿名パスワードリセットのSMSコード検証不備で管理者アカウントを乗っ取り（CVE-2026-145649、CVSSv4.0 9.1 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（9.1）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145649</td></tr>
+<tr><th>影響</th><td>JeecgBoot 3.9.6 未満（Java／Spring Boot 製の低コード基盤）</td></tr>
+<tr><th>出典</th><td>NVD</td></tr>
+</table>
+<ul>
+<li>匿名のパスワードリセットフローで 6 桁の SMS コードの試行回数が制限されておらず、ユーザー名と電話番号を知る未認証の攻撃者が <code>/sys/user/passwordChange</code> へ無制限に推測を送信できる。</li>
+<li>600 秒の有効時間内に総当たりで突破されると、管理者アカウントを含むパスワードをリセットされる。Java／Spring Boot 系の Web アプリで広く採用されているため影響が大きい。</li>
+</ul>
+
+<h3>MeterSphere — API キー認証バイパスで管理者権限を取得（CVE-2026-145814、CVSSv4.0 9.2 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（9.2）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145814</td></tr>
+<tr><th>影響</th><td>MeterSphere 3.6.4-lts 〜 3.6.10-lts（Java 製テスト管理基盤）</td></tr>
+<tr><th>出典</th><td>NVD</td></tr>
+</table>
+<ul>
+<li><code>ApiKeyHandler.getUser</code> において、<code>|</code> 区切りを欠く署名ヘッダを送ると secretKey の一致・accessKey の一致・タイムスタンプ検証をすべて回避できる。</li>
+<li>有効な accessKey さえ分かれば未認証でその鍵の所有者としてログインでき、管理者権限を含む権限を取得される。</li>
+</ul>
+
+<h3>Shibboleth SP／OpenSAML C++ — ECP エンドポイントで SAML アサーション偽造による認証回避（CVE-2026-145755、CVSSv4.0 9.1 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（9.1）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145755</td></tr>
+<tr><th>影響</th><td>OpenSAML C++ 3.3.2 未満（Shibboleth Service Provider 3.6.1 未満 等）</td></tr>
+<tr><th>出典</th><td>NVD（Shibboleth アドバイザリ secadv_20261130）</td></tr>
+</table>
+<ul>
+<li>規定で有効な SAML 2 Enhanced Client/Proxy（ECP）エンドポイントへ、未認証の遠隔攻撃者が偽造した SAML アサーションを送信でき、任意の信頼済み IdP からの正規メッセージに見せかけられる。</li>
+<li>結果としてセッションを生成して保護リソースのアクセス制御を回避できる。SOAP エンドポイントにも同種の不備があり、偽のログアウト要求などを通せる。</li>
+</ul>
+
+<h3>Obot（MCP ゲートウェイ）— OAuth アカウント連携の欠陥と認可バイパス、いずれも Critical（CVE-2026-145653・CVE-2026-145654、各 9.3）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（9.3）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145653・CVE-2026-145654（ほか CVE-2026-145651：CSRF 7.6、CVE-2026-145652：URL テンプレート注入 7.0）</td></tr>
+<tr><th>影響</th><td>Obot 0.8.0 〜 0.28.2 未満（MCP サーバのゲートウェイ）</td></tr>
+<tr><th>出典</th><td>NVD（GHSA-gjv5-3gxw-g748 ほか）</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-145653</strong> は、リモート MCP サーバへの OAuth サインインを完了した利用者が開始者本人かを検証しないため、攻撃者が開始した認可リンクをサインイン済み利用者に踏ませると、その被害者として上流サービスの MCP ツール呼び出しを実行できる。</li>
+<li><strong>CVE-2026-145654</strong> は、認証済み利用者が名前を「anonymous」に変更するだけで MCP サーバのアクセス検査（所有権・アクセス規則・仮想サーバプロファイル・API キーのスコープ）を回避できる。</li>
+</ul>
+
+<h3>SiYuan — MCP OAuth の混線と AI セッションタイトル経由の DOM XSS（CVE-2026-145600 8.8／CVE-2026-145602 7.7）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145600（8.8）／CVE-2026-145602（7.7）</td></tr>
+<tr><th>影響</th><td>SiYuan 3.8.12 未満（メモアプリ／AI 連携）</td></tr>
+<tr><th>出典</th><td>NVD</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-145600</strong>：MCP OAuth コールバックが <code>iss</code> パラメータを欠く応答を受け入れ、悪意ある MCP 事業者が認可サーバのメタデータを混線させると、正規発行者の認可コードと PKCE 検証子が攻撃者のトークンエンドポイントへ送られ、承認済みスコープのトークンを取得されうる。</li>
+<li><strong>CVE-2026-145602</strong>：文書内のプロンプトインジェクションでモデルに細工したセッションタイトルを返させると、二重引用符がエスケープされず <code>aria-label</code> に挿入され、デスクトップ版では Node.js 経由で OS レベルのコードが実行されうる。</li>
+</ul>
+
+<h3>開発ツールの動向（Claude Code／OpenClaw／Hermes Agent）</h3>
+<table class="cve-table">
+<tr><th>ツール</th><td>状況</td></tr>
+<tr><th>Claude Code</th><td>対象期間内の新規リリースなし。最新版は v2.1.337（2026-12-05 04:30 JST 公開）。</td></tr>
+<tr><th>OpenClaw</th><td>対象期間内の新規リリースなし。最新安定版は 2026.12.3（2026-12-05 11:39 JST 公開、プラグイン導入の安全性・アクセス制御を強化）。</td></tr>
+<tr><th>Hermes Agent</th><td>対象期間内の新規リリースなし。最新版は canary <code>canary.20261204T064749Z-v0.23.6</code>（2026-12-04 17:03 JST 公開）。</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">上記のほか、対象期間内に該当スタック（Next.js／Django／Hono／GCP／AWS／Azure／React）に直接関連する重大な新規セキュリティ情報は確認されませんでした。CISA KEV カタログにも新規追加はありません。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>アララ「アララメッセージ」不正アクセス — SQL インジェクション起点、メールアドレス8,203万5,384件の漏えいが確定（2026-12-04 調査結果公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>アララ（メール配信サービス「アララメッセージ」／親会社 ペイクラウドホールディングス）</td></tr>
+<tr><th>発生</th><td>2026-10-28 に不正メール送信を確認、10-31 に全停止</td></tr>
+<tr><th>規模</th><td>メールアドレス 8,203万5,384件、対象契約企業 369社</td></tr>
+</table>
+<ul>
+<li>外部専門機関の調査が完了し、一連の不正アクセスが<strong>サーバの SQL インジェクション脆弱性を起点</strong>とし、奪った接続情報を使って契約企業の環境のデータベースから情報が持ち出されたこと、および件数が確定したことを公表した。</li>
+<li>持ち出されたのはメールアドレス、契約企業が登録した項目（氏名・性別・生年月日・電話番号・会員番号・住所等）、配信の宛先記録。クレジットカード番号は保有しておらず含まれない。第3報（11-06）の 8,132万9,467件から 70万5,917件増加した。</li>
+<li>不正アクセスは 10-28 に本サービス基盤から不審メール（最大約713万通）が送信され、10-29〜30 に各契約企業の専用環境へ侵入、10-31 に全面停止という経過。同社はサーバを再利用せず新環境でサービスを再構築し、12-08 より順次提供を再開する。</li>
+</ul>
+
+<h3>大創産業（DAISO）の「店舗別注システム」に不正アクセス — 顧客情報26万6,080件が漏えい、別注受付を停止（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>大創産業（DAISO）</td></tr>
+<tr><th>発生</th><td>2026-11-30 にアクセス障害、12-01 に不正アクセスを検知</td></tr>
+<tr><th>規模</th><td>約26万6,080件（氏名・電話番号・一部メールアドレス、注文商品名・数量・受取店舗名）</td></tr>
+</table>
+<ul>
+<li>店舗で商品の取り寄せ（別注）を受け付ける社内システムのサーバへの不正アクセスで、第三者が<strong>管理者権限を不正取得</strong>し顧客情報を閲覧・取得したことをアクセスログで確認した。</li>
+<li>対象は 2021-02-18〜2026-11-30 に別注を申し込んだ顧客の 26万6,080件分。クレジットカード情報・口座情報・住所・生年月日・パスワードはシステム上に保有しておらず含まれない。</li>
+<li>現在は全店舗で別注の受付を停止。12-03 に個人情報保護委員会へ報告し、所轄警察署にも連絡。店舗の通常営業やネットストアへの影響はない。</li>
+</ul>
+
+<h3>東急レクリエーション「109シネマズ」不正アクセス — 会員情報約170万件が漏えいした可能性、8・9日も全劇場休館（2026-12-05 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>東急レクリエーション（109シネマズ）</td></tr>
+<tr><th>発生</th><td>2026-12-01 未明に公式 Web サイトへの不正アクセスを検知</td></tr>
+<tr><th>規模</th><td>シネマポイントカード会員 約170万件（パスワード情報を含む）</td></tr>
+</table>
+<ul>
+<li>漏えいした可能性があるのは会員番号・ログインID・氏名・生年月日・性別・住所・電話番号・メールアドレス・パスワード。クレジットカード情報やその他の決済情報は含まれない。2日に公表した「Web キャンペーン応募者 最大9万1,364件」とは別案件。</li>
+<li>12-01 検知後、チケット販売ページを含む全 Web サービスを停止。影響範囲の調査と復旧に時間がかかるため、<strong>12-08・09 は全劇場を休館</strong>する。10日以降の営業・チケット販売は方針が決まり次第告知する。</li>
+</ul>
+
+<h3>SaaS 統合管理「Josys」に不正アクセス — 利用企業の外部連携アクセスキーが窃取されたおそれ（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ジョーシス（Josys）</td></tr>
+<tr><th>発生</th><td>2026-11-30 未明に発生、12-02 午後に検知（約2日半）</td></tr>
+<tr><th>規模</th><td>影響範囲は調査中（外部アプリ連携用に登録されたアクセスキー）</td></tr>
+</table>
+<ul>
+<li>利用企業が連携画面で登録したアクセスキーが窃取された可能性があり、対象企業にアクセスキーの無効化と再発行、各外部サービスのアクセスログの確認を求めている。</li>
+<li>Google Workspace・Microsoft 365 などの OAuth 連携、カスタムスクリプト連携（Josys App Script・AI Integration）は現時点で影響なし。Josys が管理する SaaS・AI アプリ上の従業員 ID・パスワードの窃取もないとしている。</li>
+<li>Josys は 2026-06 時点で1,000以上の組織が利用。認証情報の漏えいモニタリングなどセキュリティ機能を前面に打ち出していた。</li>
+</ul>
+
+<h3>家事代行「ベアーズ」に不正アクセス — 18万3,886人の個人情報が漏えい、口座・鍵管理情報も（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ベアーズ（家事代行マッチング）</td></tr>
+<tr><th>発生</th><td>不正アクセスを確認し公表</td></tr>
+<tr><th>規模</th><td>18万3,886人</td></tr>
+</table>
+<ul>
+<li>氏名・住所のほか、<strong>口座情報や鍵管理情報</strong>を含む個人情報の漏えいを確認した。家事代行サービスは利用者の自宅へのアクセス手段（鍵）を預かるため、影響が重大になりうる。</li>
+<li>利用者に対し、不審な連絡への注意や鍵・アカウントの見直しなどの対策が呼びかけられている。</li>
+</ul>
+
+<h3>産業技術総合研究所（産総研）にサイバー攻撃 — 最大1万6,372人の個人情報が漏えいした可能性（2026-12-04 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>国立研究開発法人 産業技術総合研究所（AIST）</td></tr>
+<tr><th>発生</th><td>2026-10-29 に情報システムの一部で外部からの不正アクセスを確認</td></tr>
+<tr><th>規模</th><td>最大1万6,372人（役職員等 1万875人／所外 5,497人）</td></tr>
+</table>
+<ul>
+<li>役職員等 1万875人分（メールアドレス・氏名・所属・役職）、所外の連携先 5,497人分（組織名・所属・氏名・住所・電話番号）が漏えいした可能性がある。</li>
+<li>現時点で二次被害は確認されていない。関係省庁等と連携して対応し、再発防止に努めるとしている。国の基幹的研究機関を狙った攻撃として注意を要する。</li>
+</ul>
+
+<h3>シグマ（SIGMA）— 委託先スカラコミュニケーションズ「i-entry」へのサイバー攻撃で7万9,798件の個人情報漏えいのおそれ（2026-12-07 報道）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>シグマ（カメラ・交換レンズメーカー）／委託先 スカラコミュニケーションズ「i-entry」</td></tr>
+<tr><th>発生</th><td>委託先サービスへのサイバー攻撃</td></tr>
+<tr><th>規模</th><td>7万9,798件</td></tr>
+</table>
+<ul>
+<li>シグマが利用するキャンペーン応募管理等の委託先サービス「i-entry」へのサイバー攻撃により、顧客の個人情報が漏えいしたおそれがある。</li>
+<li>サプライチェーン（委託先）経由の情報漏えい事案であり、委託先を含めた管理体制の確認が望まれる。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
