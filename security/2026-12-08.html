@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-08 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-08 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>Microsoft Exchange Server「Outlook on the web（OWA）」にゼロデイ XSS（CVE-2026-145693、CVSSv3.1 9.3 Critical、悪用確認済み）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（9.3）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145693</td></tr>
+<tr><th>影響</th><td>Exchange Server Subscription Edition（更新状況を問わず）／サポート終了済みの Exchange Server 2019・2016。Exchange Online は影響なし</td></tr>
+<tr><th>出典</th><td>マイクロソフト（MSRC）／Security NEXT 2026/12/07</td></tr>
+</table>
+<ul>
+<li>細工したメールを送信し、利用者が OWA でそのメールを開いて一定の操作条件を満たすと、<strong>認証を要さずに利用者のセッション内でスクリプトを実行</strong>される。ゼロデイ攻撃が検出されている。</li>
+<li>同社はセキュリティ更新を準備中で緩和策を案内。重要度は4段階中最高の「緊急（Critical）」。</li>
+</ul>
+
+<h3>Edimax「BR-6288ACL」1.12 以下に一連の重大脆弱性 — OS コマンドインジェクションが CVSSv3.1 10.0（CVE-2026-145767〜145771／145858〜145862）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（10.0／9.3）</span> ほか <span class="badge-high">High</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145767・145770・145771・145858（各 10.0／9.3 Critical）、CVE-2026-145768・145769 ほか（領域外書き込み・バッファオーバーフロー 7.7〜8.6 High）</td></tr>
+<tr><th>影響</th><td>Edimax BR-6288ACL ファームウェア 1.12 以下（無線LANルーター）</td></tr>
+<tr><th>出典</th><td>NVD（VulDB 採番）</td></tr>
+</table>
+<ul>
+<li><code>/goform/formAccept</code>・<code>formWlbasic</code>・<code>formWlbasic5G</code>・<code>mp</code> などの各エンドポイントで引数を操作すると <strong>OS コマンドインジェクション</strong>が成立し、遠隔から攻撃可能。</li>
+<li>いずれもエクスプロイト（PoC）が公開済み。同一研究者による一連の追加登録で、<code>formWlSiteSurvey</code> などのバッファオーバーフローも含む。修正版の提供状況を確認のうえ、外部公開を避けるなどの対処が必要。</li>
+</ul>
+
+<h3>Veeam「Backup &amp; Replication」に多数 — 未認証で Backup Administrator 権限を取得（CVE-2026-108144、CVSSv4.0 9.5 Critical ほか）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> ／ <span class="badge-high">High</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-108144（9.5）／CVE-2026-108145（9.4）／CVE-2026-108142（9.1）／CVE-2026-108557（8.6）ほか計20件を追加公表</td></tr>
+<tr><th>影響</th><td>Veeam Backup &amp; Replication 13.1.1.18 以前の 13.1 系・13.0 系 など（12.x は影響なし）</td></tr>
+<tr><th>出典</th><td>Veeam（KB4948）／Security NEXT 2026/12/07</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-108144</strong>（9.5）は、Windows 版バックアップサーバが Enterprise Manager への登録待ち状態にあるとき、<strong>認証なしで Backup Administrator 権限を取得</strong>される。</li>
+<li>修正は 13.1.2（build 13.1.2.57）／13.0.3。10月27日公開の 13.1.2 で24件に対処済みだが、当初公表の4件に加えて20件がアドバイザリに追記された。バックアップ基盤は侵害時の影響が大きいため優先的な更新が望まれる。</li>
+</ul>
+
+<h3>Webmin 2.680 未満 — 監視 Webhook 経由で資格情報が漏えい（CVE-2026-146400、CVSSv4.0 6.0 Medium）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">Medium（6.0）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-146400（ほか XSS 2件：CVE-2026-146398／146399、各 2.3 Low）</td></tr>
+<tr><th>影響</th><td>Webmin 2.680 未満（サーバ管理ツール）</td></tr>
+<tr><th>出典</th><td>NVD</td></tr>
+</table>
+<ul>
+<li><code>status/monitor.pl</code> の <code>send_status_webhook</code> が、保存済みの監視ユーザー名とパスワードを送信してしまう。同バージョン帯で未認証 XSS・格納型 XSS も同時に登録された。</li>
+</ul>
+
+<h3>Tenda「AC5」03.03.14.11 に3件 — ファームウェア更新・Web UI・ファイル取得の各機能（CVE-2026-145835〜145837）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（8.6）</span> ほか</td></tr>
+<tr><th>CVE</th><td>CVE-2026-145835（8.6）／CVE-2026-145836（6.9）／CVE-2026-145837（5.1）</td></tr>
+<tr><th>影響</th><td>Tenda AC5 ファームウェア 03.03.14.11（無線LANルーター）</td></tr>
+<tr><th>出典</th><td>NVD（VulDB 採番）</td></tr>
+</table>
+<ul>
+<li><code>/cgi-bin/upgrade</code> のファームウェア更新、Web UI、<code>/cgi-bin/DownloadFlash</code> の各処理に脆弱性が登録された。家庭用ルーターは境界機器であり、放置は侵害の入口になりやすい。</li>
+</ul>
+
+<h3>セイコーエプソン製インクジェットプリンター複数機種 — NULL ポインタ参照で DoS（CVE-2026-129340、JVNVU#97751833）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">Medium（CVSSv4.0 6.9）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-129340</td></tr>
+<tr><th>影響</th><td>セイコーエプソンの複数のインクジェットプリンター</td></tr>
+<tr><th>出典</th><td>JVN（2026/12/07 公開）</td></tr>
+</table>
+<ul>
+<li>特定の PJL コマンドを送信するとサービス運用妨害（DoS）に至る可能性がある。対策はファームウェアの最新版更新。milCERT AT が開発者へ報告し調整のうえ公表された。</li>
+</ul>
+
+<h3>総務省「会計帳簿・収支報告書等作成ソフト」に XSS（CVE-2026-131907、JVN#63837644）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">Medium（CVSSv4.0 4.6）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-131907</td></tr>
+<tr><th>影響</th><td>Windows 版／macOS 版 1.0.2 およびそれ以前</td></tr>
+<tr><th>出典</th><td>JVN（2026/12/07 公開、修正版 1.0.3）</td></tr>
+</table>
+<ul>
+<li>スクリプトが記載された画像ファイルや XML ファイルを読み込むと、任意のスクリプトが実行されるおそれがある。修正版 1.0.3 への更新が推奨される。</li>
+</ul>
+
+<h3>CISA が KEV に追加 — Azure API Management と Ping Identity「PingIDM」の脆弱性が悪用（CVE-2026-139934、CVSSv3.1 9.8）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（9.8）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-139934（Azure API Management）ほか PingIDM の2件</td></tr>
+<tr><th>影響</th><td>Azure API Management の「Classic」インスタンス（v2／Consumption は影響なし）</td></tr>
+<tr><th>出典</th><td>米 CISA KEV（2026-12-04 追加）／Security NEXT 2026/12/07</td></tr>
+</table>
+<ul>
+<li>認可処理の不備により、認証を要さず遠隔から細工したリクエストで管理操作が可能。同社は定例外でセキュリティアドバイザリを公開し悪用を確認した。<strong>侵害状況の確認</strong>が呼びかけられている。</li>
+</ul>
+
+<h3>そのほかの新規 CVE（Octopus Server／osTicket／eladmin）</h3>
+<table class="cve-table">
+<tr><th>製品</th><td>CVE と概要</td></tr>
+<tr><th>Octopus Server</th><td>CVE-2026-144700（CVSSv4.0 8.3 High）：Active Directory ログイン時のユーザー名検証不備で、未認証の攻撃者がサーバ接続先を制御できる（SSRF）。3.x〜2026.2.x／2026.3.x の各修正版で対処。</td></tr>
+<tr><th>osTicket</th><td>CVE-2026-145763（6.3 Medium）：CSV エクスポートの <code>CsvExporter::escape</code> で CSV インジェクション。修正版 1.17.9／1.18.5。</td></tr>
+<tr><th>elunez eladmin</th><td>CVE-2026-145772（5.4 Medium）：eladmin-generator の <code>GenUtil.java</code> でパストラバーサル。修正版 2.8。</td></tr>
+</table>
+
+<h3>開発ツールの動向（Claude Code／OpenClaw／Hermes Agent）</h3>
+<table class="cve-table">
+<tr><th>ツール</th><td>状況</td></tr>
+<tr><th>Claude Code</th><td><strong>v2.1.339</strong> を公開（2026-12-08 06:23 JST）。Bedrock／Vertex／Foundry の <code>/model</code> に Haiku 5.5 を追加、別アカウント・別組織での継続時に端末で確認するプロンプトの追加、auto モードの安全性チェック終了に伴う警告の追加など。多数のバグ修正を含む。セキュリティ特化の記載はない。</td></tr>
+<tr><th>OpenClaw</th><td><strong>2026.12.4</strong> を公開（2026-12-07 09:27 JST）。共有チャットの再起動復旧を安全化（依頼者が保存されていない場合はセッション所有者の権限で再開しない）、モデル権限をチャット以外（Talk・文字起こし・メディア生成）にも適用、スケジュール実行が呼び出し元の権限を引き継ぐよう修正、アーカイブ処理の依存（tar）を強化。<span class="badge-critical">#212137</span> の権限まわりとあわせ、アクセス制御の改善が中心。</td></tr>
+<tr><th>Hermes Agent</th><td>対象期間内の新規リリースなし。最新版は canary <code>canary.20261204T064749Z-v0.23.6</code>（2026-12-04 公開）。</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">上記のほか、対象期間内に該当スタック（Next.js／Django／Hono／GCP／AWS／Azure／React）に直接関連する重大な新規セキュリティ情報は確認されませんでした。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>オートバックスセブン「オートスタイル」に不正アクセス — 会員・配送先情報が流出、メール不正配信も（2026-12-07 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>オートバックスセブン（通信販売サイト「オートスタイル」）</td></tr>
+<tr><th>発生</th><td>2026-11-28 〜 11-30 に不正アクセスを確認</td></tr>
+<tr><th>規模</th><td>会員情報 3万8,510件 ＋ 配送先情報 のべ11万7,170件</td></tr>
+</table>
+<ul>
+<li>同サイトの脆弱性が悪用され、会員や配送先の氏名・住所・電話番号・メールアドレスなどが流出した可能性がある。</li>
+<li>さらに第三者によって<strong>メール送信機能が悪用</strong>され、「パスワード再設定の案内」「退会完了の連絡」など約3万2,700件の通知メールが不正送信された。対象サーバの外部接続を遮断し、同サイトを停止。12-04 より対象会員へ順次通知している。</li>
+</ul>
+
+<h3>滋賀県甲賀市 — ランサムウェア攻撃で音声放送システムが一時停止、個人情報流出の可能性（2026-12-07 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>滋賀県甲賀市（音声放送システム）</td></tr>
+<tr><th>発生</th><td>2026-11-12 以降、音声放送端末機や屋外拡声器が使用不能に</td></tr>
+<tr><th>規模</th><td>音声放送端末機の設置者の氏名・事業所名などの個人情報が含まれる可能性</td></tr>
+</table>
+<ul>
+<li>自治体の音声放送システムのサーバがランサムウェアによるサイバー攻撃を受け、防災行政無線に相当する屋外拡声器や端末が一時使えなくなった。11-26 6時から<strong>仮復旧</strong>により放送を再開している。</li>
+<li>本復旧は原因調査を踏まえ、十分なセキュリティを確保して再構築するとして時期未定。住民生活に直結するインフラへの攻撃として注意を要する。</li>
+</ul>
+
+<h3>厚生労働省「共働き・共育て推進事業」サイトに不正アクセス — 6,508人分の個人情報が流出か（2026-12-07 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>厚生労働省／委託先 博報堂・再委託先 コクーンエイト</td></tr>
+<tr><th>発生</th><td>運営サイトが第三者にアクセスされ個人情報が流出した可能性</td></tr>
+<tr><th>規模</th><td>6,508人分</td></tr>
+</table>
+<ul>
+<li>投稿型コンテンツの利用者やイベント申込者のメールアドレス・電話番号、企業担当者の氏名・連絡先などが対象。個人情報の悪用や二次被害は確認されていない。</li>
+<li>不正アクセス元の IP アドレスからの通信を遮断し、不正プログラムの除去や一部機能の改修を実施。委託先を含めた管理体制の確認が求められる。</li>
+</ul>
+
+<h3>IIJ「ISP向けMailSaaSソリューション」に不正アクセス — 最大13事業者・約30.9万件のメールアドレス・パスワードが漏えいの可能性（発表 2026-11-30）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>インターネットイニシアティブ（IIJ）</td></tr>
+<tr><th>発生</th><td>2026-11-19 に事業者から相談、11-26 にサーバ1台への不正アクセスの痕跡を確認</td></tr>
+<tr><th>規模</th><td>最大13事業者・最大309,342件のメールアドレスおよびメールパスワード</td></tr>
+</table>
+<ul>
+<li>ISP・ケーブルテレビ事業者向けに提供するメール基盤で、構成するサーバの1台が侵害され、情報が外部から参照されたことを確認した。当該サーバをネットワークから切り離し、対象事業者へ個別に報告している。</li>
+<li>影響範囲の特定と再発防止策の策定を進めている。メールのパスワードが対象のため、該当サービス利用者は<strong>パスワードの変更</strong>が望ましい。</li>
+</ul>
+
+<h3>ヤマトホールディングス — 問い合わせチャットサービスに不正アクセス、外国語チャットの顧客情報が漏えいの可能性（2026-12-07 報道）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ヤマトホールディングス／チャットプラス（提供元）</td></tr>
+<tr><th>発生</th><td>2026-11-13 に提供元で不正アクセスが判明、11-17 に連絡</td></tr>
+<tr><th>規模</th><td>外国語対応チャットの顧客情報（氏名・住所・電話番号）</td></tr>
+</table>
+<ul>
+<li>顧客対応に利用するチャットサービスへの第三者不正アクセスにより、11-17 に転送・受取・回収・外国語対応の4種のチャット受付を停止した。このうち<strong>外国語対応チャット</strong>の顧客情報が漏えいした可能性がある。</li>
+<li>宅急便など本体サービスは通常どおり。チャット停止中は問い合わせフォームまたは電話への誘導が行われている。</li>
+</ul>
+
+<h3>MJS M&amp;A パートナーズ（ミロク情報サービス子会社）— ファイアウォールに第三者の不審設定、M&amp;A資料流出のおそれ（2026-12-07 報道）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>MJS M&amp;A パートナーズ（ミロク情報サービス子会社）</td></tr>
+<tr><th>発生</th><td>2026-11-06 に社員がファイアウォール機器の不審な管理アカウント等を発見</td></tr>
+<tr><th>規模</th><td>顧客・取引先担当者の氏名・連絡先、M&amp;A 検討・支援資料（対象は最大で数千社）</td></tr>
+</table>
+<ul>
+<li>役職員の認証情報の一部が不正取得されたことを確認。情報保存サーバへの不正ログイン成功や外部流出を示す事実は確認されていないが、一部期間の記録が残っておらず漏えいの可能性を否定できない。</li>
+<li>不正アクセス経路の遮断、不審設定の無効化、全役職員の認証情報変更を実施し、外部専門機関によるデジタルフォレンジック調査を開始する。M&amp;A 案件情報は機微性が高く、影響が懸念される。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
