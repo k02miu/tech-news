@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-09 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-09 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>TeamViewer クライアントにクリティカルな脆弱性チェーン — CVSSv3.1 10.0、早急な更新を（CVE-2026-125690、悪用兆候なし）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（10.0）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-125690</td></tr>
+<tr><th>影響</th><td>TeamViewer Remote／Tensor／ONE の各クライアント（Windows・Linux・macOS の Full Client／Host／Quick Support／Portable、モバイル、旧版）</td></tr>
+<tr><th>出典</th><td>TeamViewer セキュリティアドバイザリ TV-2026-1017（2026-12-07）／Security NEXT 2026/12/08</td></tr>
+</table>
+<ul>
+<li>リモートアクセスツールのクライアントに脆弱性チェーンがあり、<strong>利用者の操作を必要とせずにネットワーク越しへコードを実行</strong>されるおそれ（CVSSv3.1 ベーススコア 10.0、S:C のスコープ変更あり）。バグバウンティ経由の報告で、公表時点で悪用の兆候はない。</li>
+<li>修正版は各プラットフォームで提供（Windows・Linux・macOS の Full Client／Host／Quick Support／Portable は <strong>15.84.7</strong>）。悪用リスク抑止のため技術的詳細は非公開。暫定的に、サーバ側で既接続パートナーのみ接続を許可する緩和措置も実装済み。直ちの更新が推奨される。</li>
+</ul>
+
+<h3>Progress「WhatsUp Gold」に15件の脆弱性 — 未認証で任意コード実行（CVE-2026-124048、CVSSv3.1 9.8 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（9.8）</span> ／ <span class="badge-high">High 12件</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-124048（9.8）／CVE-2026-124049（認証処理不備）／CVE-2026-124050（Web API 認可不備）ほか計15件</td></tr>
+<tr><th>影響</th><td>Progress Software「WhatsUp Gold」（ネットワーク監視ツール）</td></tr>
+<tr><th>出典</th><td>Progress セキュリティアドバイザリ（2026-12-07）／Security NEXT 2026/12/08</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-124048</strong> はバックアップ関連のネットワークサービスにおけるデシリアライズ処理の不備で、<strong>認証を要さず任意コードを実行</strong>できる（CVSSv3.1 9.8）。ネットワークサービスの認証処理不備（CVE-2026-124049）、Web API の認可処理不備（CVE-2026-124050）も任意コード実行につながる。</li>
+<li>11月のアップデートで修正済み。未適用の環境は速やかな更新が求められる。監視基盤は侵害されると影響が広範に及ぶため優先度が高い。</li>
+</ul>
+
+<h3>シークレット管理ツール「OpenBao」に脆弱性 — 8月に修正済み、CVE情報が公開（CVE-2026-104088、CVSSv4.0 9.2 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（9.2）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-104088</td></tr>
+<tr><th>影響</th><td>OpenBao（オープンソースのシークレット管理ツール）</td></tr>
+<tr><th>出典</th><td>GitHub（2026-12-07 公開）／Security NEXT 2026/12/08</td></tr>
+</table>
+<ul>
+<li>インライン認証やワークフローで内部生成されるリクエストにおいて、<strong>操作の種類を適切に検証していない</strong>認可処理の不備。特定の内部操作がログイン処理として扱われると、意図しないトークンが発行されアクセスポリシーが付与されるおそれ。</li>
+<li>開発チームは 2026-08-18 リリースの <strong>OpenBao 2.6.2</strong> で解消済み。未対策環境は注意が必要。</li>
+</ul>
+
+<h3>NVIDIAのLinux向けGPUドライバに脆弱性 — 修正版を公開（CVE-2026-65152、CVSSv3.1 8.8 High）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（8.8）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-65152</td></tr>
+<tr><th>影響</th><td>NVIDIA RTX PRO／RTX／Quadro／Tesla の Linux 向け GPU ドライバ、および vGPU の Linux 向けゲストドライバ（vGPU Software 19.7／20.3／21.0 および各系列以前）</td></tr>
+<tr><th>出典</th><td>NVIDIA セキュリティアドバイザリ（2026-12-07）／Security NEXT 2026/12/08</td></tr>
+</table>
+<ul>
+<li>カーネルモードドライバの認可処理の不備により、<strong>特権を持たず GPU デバイスへアクセスできるローカルの攻撃者が、ホストと共有する読み取り専用メモリを改変</strong>できる。コード実行・権限昇格・情報漏えい・データ改ざん・DoS に至るおそれ。</li>
+<li>NVIDIA は製品・ブランチごとに修正版を提供。vGPU は各系列の更新プログラムについて同社担当チームへ問い合わせるよう案内している。</li>
+</ul>
+
+<h3>Microsoft「Exchange Server」のゼロデイ XSS — CISA が KEV に追加、12-10 期限で緩和策適用を（CVE-2026-145693）【続報】</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（CVSSv3.1 9.3）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145693</td></tr>
+<tr><th>影響</th><td>Exchange Server のウェブメール機能「Outlook on the web（OWA）」（Exchange Online は影響なし）</td></tr>
+<tr><th>出典</th><td>米 CISA KEV（2026-12-07 追加）／Security NEXT 2026/12/08</td></tr>
+</table>
+<ul>
+<li>前回既報の OWA ゼロデイ XSS について、米 CISA が「悪用が確認された脆弱性カタログ（KEV）」に追加した。米行政機関には<strong>2026-12-10 を期限に緩和策の適用と侵害状況の確認</strong>を要請。修正プログラムは準備中。</li>
+<li>緩和策は 5月判明の CVE-2026-42897 向け対策と同一で有効と説明。自組織でも Exchange Health Checker 等で適用状況の確認が望ましい。</li>
+</ul>
+
+<h3>開発ツールの動向（Claude Code／OpenClaw／Hermes Agent）</h3>
+<table class="cve-table">
+<tr><th>ツール</th><td>状況</td></tr>
+<tr><th>Claude Code</th><td><strong>v2.1.340</strong> を公開（2026-12-08）。管理設定に <code>lockedEffortLevel</code> を追加、Gateway に <code>managed.require_loaded_settings</code>（組織設定未読込のリクエストを拒否）や監査イベントへのサインイン・IP・UA 記録を追加。MCP の不具合修正や Intel Linux コンテナのクラッシュ修正など多数。セキュリティ特化ではないが、管理・監査まわりの強化を含む。</td></tr>
+<tr><th>OpenClaw</th><td><strong>2026.12.6-beta.3</strong> を公開（2026-12-08、pre-release）。Gateway が直接のツール呼び出しに設定ポリシーを強制、ACP エージェント起動時にセッション権限を保持、WhatsApp 承認へのエージェントのリアクション承認を防止、診断出力から資格情報引数をマスク。アクセス制御・権限の改善が中心。</td></tr>
+<tr><th>Hermes Agent</th><td><strong>v1.0.0「The Olympus Release」</strong>を公開（2026-12-08）。リモート／Cloud エージェントが手元 PC を操作できる新機能（既定オフ、Ask every time／Always allow、危険コマンド承認と API キー除去あり）、自作ターン（ルーチン等）は <code>main</code> へのマージ・リリース・プッシュを拒否、インブラウザのサインインはワンタイムコードを本人のみ閲覧するフォームで入力するなど、安全側の設計を多数追加。</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">上記のほか、対象期間内に該当スタック（Next.js／Java／Python／Django／Hono／GCP／AWS／Azure／React／SpringBoot）に直接関連する重大な新規セキュリティ情報は確認されませんでした。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>厚生労働省「認定臨床研究審査委員会申請・情報公開システム」が侵害 — ファイル約5,700件が流出の可能性、うち約2,400件は非公開情報（2026-12-08 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>厚生労働省（認定臨床研究審査委員会 申請・情報公開システム）</td></tr>
+<tr><th>発生</th><td>2026-12-04 にシステム保守業者から情報流出の可能性の報告を受け、同日運用を停止</td></tr>
+<tr><th>規模</th><td>申請時提出ファイル 約5,700件（うち約2,400件は非公開ファイル。個人情報を含む）</td></tr>
+</table>
+<ul>
+<li>特定の IP アドレスから多数のアクセスがあり、申請時に提出が必要なファイル約5,700件が流出した可能性。<strong>約2,400件は非公開</strong>で、委員の勤務歴・資格情報などを含む委員の略歴、設置法人の登記事項証明書などがあり、<strong>個人情報が含まれる</strong>。</li>
+<li>厚労省は同日にシステム運用を停止し、影響範囲の調査を進めている。委託先を含む管理体制の確認が求められる。</li>
+</ul>
+
+<h3>富国生命保険「フコク生命お客さまマイページ」で個人情報が流出 — 約52万人分（2026-12-08 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>富国生命保険（フコク生命お客さまマイページ）</td></tr>
+<tr><th>発生</th><td>2026-12-01 に通常と異なる大量アクセスを検知、調査で外部流出を確認</td></tr>
+<tr><th>規模</th><td>約52万人分（氏名・住所・電話番号・生年月日・性別・証券番号・口座情報など）</td></tr>
+</table>
+<ul>
+<li>顧客向けページへの大量アクセスにより、契約者・被保険者の個人情報が外部流出。<strong>マイページ未利用の顧客も対象になる可能性</strong>がある。</li>
+<li>同社はマイページのサービスを停止した。個人情報の不正利用などは確認されていない。影響範囲を調査中で、対象顧客へ順次連絡する。証券番号や口座情報を含むため、なりすまし等の二次被害への注意が必要。</li>
+</ul>
+
+<h3>栃木県のサイクリング情報サイト「ぐるとち」が改ざん — 偽サイトも確認、公開停止（2026-12-08 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>栃木県（サイクリング情報サイト「ぐるとち」）</td></tr>
+<tr><th>発生</th><td>2026-11-10 夜に改ざんの疑い、翌11日に改ざんと偽サイトの存在を確認</td></tr>
+<tr><th>規模</th><td>サイト全体（同サイトを装った偽サイトも確認）</td></tr>
+</table>
+<ul>
+<li>不正アクセスによりサイトが改ざんされ、<strong>同サイトを装った偽サイト</strong>も確認された。サイトのドメインには正規サイトと同じ文字列が一部含まれていた。</li>
+<li>栃木県は同日中に公開を停止し、公式サイトや SNS でアクセスしないよう注意喚起。業務委託先と連携して原因調査・復旧を進めている。フィッシングへの発展に注意が必要。</li>
+</ul>
+
+<h3>東京都水道局で個人情報を含む HDD が所在不明 — 社内点検で判明（2026-12-08 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>東京都水道局</td></tr>
+<tr><th>発生</th><td>2026-10-23 〜 11-06 の情報資産点検で所在不明が判明</td></tr>
+<tr><th>規模</th><td>個人情報871件（うち51件に口座情報を含む）</td></tr>
+</table>
+<ul>
+<li>2022年度末廃止の工業用水道事業のユーザー情報（氏名・住所・電話番号・使用水量など）が保存された HDD 1台が所在不明となっていた。</li>
+<li>2026年10月にハードディスクの紛失や置き忘れなど個人情報関連の事故が発生したことを受け、全部署で点検を実施したところ判明した。対象関係者へ説明と謝罪を行っている。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
