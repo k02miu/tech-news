@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-08 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-08 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.339</h2>
+<p>対象期間内に1件のリリースが公開されました。2026-12-08 06:28 JST に v2.1.339 が公開されています。モデル選択肢の拡充、Code Mode と Remote Control の機能追加、および起動要件やバイナリ配布方式の変更が含まれます。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Haiku 5.5 を追加</strong>: Bedrock・Vertex・Foundry 上の <code>/model</code> に Haiku 5.5 が加わりました。</li>
+  <li><strong>アカウント切り替え時の確認</strong>: 会話を開始したアカウント／組織と異なる環境で継続する前に、終了・ログイン変更・コピーでの継続を選ぶプロンプトが表示されます。「次回から確認しない」選択肢と <code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code> も追加。</li>
+  <li><strong>Code Mode の拡張</strong>: Code Mode に Remote Control・<code>/background</code>・<code>/fork</code> が追加されました。</li>
+  <li><strong>Remote Control のライブ出力</strong>: 実行中コマンドの出力を Remote Control セッションから閲覧できるようになりました。</li>
+  <li><strong>auto モードの注意喚起</strong>: 組み込みの安全チェックが廃止される旨、およびそれを置き換えるサーバー側チェックを受けられないセッション向けの警告が追加されました。</li>
+  <li><strong>モッド（拡張UI）API</strong>: <code>$.model.complete</code> / <code>$.model.stream</code> に messages・tools・<code>from</code> オプションが追加され、<code>from</code> でキャッシュ済みプレフィックスから会話を継続できます。</li>
+  <li><strong>[VSCode] 新UIの強化</strong>: フォローアップ提案タスク、チャット内検索（Ctrl+F／macOS は Cmd+F）、セッションの自動リネーム、MCP 入力フォーム、前後セッション／プロンプトへ移動するコマンドが追加されました。</li>
+  <li><strong>[Claude Code on the web]</strong>: クラウドおよび Remote Control セッションのメニューに「Copy session ID」が追加されました。</li>
+  <li><strong>[Remote Control]</strong>: claude.ai/code の新規セッションにフォルダピッカーが追加され、<code>claude remote-control</code> 実行ディレクトリのサブフォルダで開始できます（v2.1.334 以降が必要）。</li>
+</ul>
+<h3>🐛 主な変更・修正</h3>
+<ul>
+  <li><strong>2.1.337 の修正を巻き戻し</strong>: 利用上限に達したクラウドセッションでの繰り返し拒否に関する修正を、Stop 後に再開してしまう問題があるため取り消しました。</li>
+  <li><strong>バイナリの AOT コンパイル化</strong>: 全プラットフォームのバイナリが事前コンパイル方式になり、<code>BUN_INSPECT</code> と大半の <code>BUN_OPTIONS</code> を無視します（Linux／macOS は 540KB 以上のスタック上限が必要）。</li>
+  <li><strong>Linux の起動要件変更</strong>: <code>vm.overcommit_memory=2</code>、7GB 未満の <code>ulimit -d</code>、キャッシュ有効下の Rosetta 上の x64 などで起動に失敗する場合があります。</li>
+  <li><strong>Remote Control の既定動作変更</strong>: 既定で有効化する前にターミナルで確認するようになりました（管理者は <code>remoteControlAtStartup</code> で制御可能）。</li>
+  <li><strong>macOS の computer use</strong>: macOS 14 以降が必要になり、Claude デスクトップアプリの拒否リストにあるアプリを扱わなくなりました。</li>
+  <li><strong>権限プロンプトの挙動</strong>: 未送信メッセージがある間は権限プロンプトや質問が待機するようになりました（送信・クリア・Ctrl+S での退避で回答）。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-339">Claude Code changelog v2.1.339</a></p>
+
+<h2>🤖 Hermes Agent</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は canary.20261204T064749Z-v0.23.6（2026-12-04 17:03 JST 公開）です。安定版の最新は v0.23.6（2026-12-02 14:35 JST 公開）ですわ。</p>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases">NousResearch/hermes-agent releases</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.4</h2>
+<p>対象期間内に1件のリリースが公開されました。2026-12-07 09:27 JST に v2026.12.4 が公開されています。</p>
+<h3>🔧 主なハイライト</h3>
+<ul>
+  <li><strong>共有チャットの再起動復旧を安全に</strong>: 元の要求者が保存されていない状態で他者が参加している場合、中断された作業がセッション所有者の権限で再開されなくなりました。</li>
+  <li><strong>モデル権限をチャット以外にも適用</strong>: Talk・文字起こし・メディア生成が呼び出し元のモデルポリシーに従うようになりました（許可リストの無い非チャットモデルを不必要にブロックしません）。</li>
+  <li><strong>受理済み作業の保持</strong>: 再起動で中断された承認済みフォローアップや、親チャット再起動時の子結果が保持されます。</li>
+  <li><strong>ペアリング端末・クラウドワーカーでのリポジトリ連携タスク</strong>: 選択したワーカーが指定のブランチ／タグ／コミットをチェックアウトしてタスクを開始します。</li>
+  <li><strong>Gateway 証明書の更新</strong>: 不完全・不一致の更新時に、稼働中の証明書チェーンを置き換えなくなりクライアント接続を維持します。</li>
+  <li><strong>Claude／Codex の ACP セッションの信頼性向上</strong>: プラグインのクリーンアップが起動を妨げず、保存済み Claude チャットの再オープンやツール呼び出し後のストリーミング完了が改善されました。</li>
+  <li><strong>Ollama のチャット／ビジョン分離</strong>: 画像リクエストはビジョン用サーバーを使用し、テキスト専用チャットモデル使用時もその認証情報を保持します。</li>
+  <li><strong>Linux 再インストールで Gateway 設定を保持</strong>: インストーラ再実行時も既存ポートを維持し、意図的に停止した Gateway をオフラインのまま保ちます。</li>
+</ul>
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>2026.9.9 からのアップグレード</strong>: 旧アップデータが状態DBを開いたままでも更新を完了可能に。Doctor はトランザクション対応の移行バックアップを使用します。</li>
+  <li><strong>スケジュール作業の権限</strong>: スマホ通知が所有者のツール権限を継承しなくなり、読み取り専用会話由来の自動化は読み取り専用のままになります。</li>
+  <li><strong>シェル承認と互換性</strong>: 承認されたコマンドを実行し、プレースホルダシェル設定のサービスもコマンド実行が可能になりました。</li>
+  <li><strong>ワークスペース境界</strong>: プロセスアクセスと返信添付がサンドボックス内に留まり、一時ディレクトリは作成前に検査されます。</li>
+  <li><strong>チャンネル</strong>: WhatsApp のネストメッセージ応答、Matrix の不正なリレーション時の応答継続、Slack のチャンネルツール規則などを修正。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.4">openclaw v2026.12.4</a></p>
+
+<h2>🐋 Orca — v1.4.294 / v1.4.295 / v1.4.296</h2>
+<p>対象期間内に3件のリリースが公開されました。2026-12-07 12:19 JST に v1.4.294、続いて 2026-12-07 18:40 JST に v1.4.295、2026-12-08 08:26 JST に v1.4.296 です。</p>
+<h3>v1.4.294（2026-12-07 12:19 JST）— 修正と磨き込み</h3>
+<ul>
+  <li>同日先行の v1.4.292／v1.4.293 の上に載る小規模な修正リリース。保存済みアカウントの一時停止（自動アカウント切替の対象から外す）などを追加。</li>
+</ul>
+<h3>v1.4.295（2026-12-07 18:40 JST）— Antigravity チャットの分離とサイドバー改善</h3>
+<ul>
+  <li><strong>Antigravity チャットの分離</strong>: 最新の Antigravity ACP に対応し、各チャットが独立サーバー上で動作。コンテキストを抑えて高速を維持し、既存チャットは自動移行します。</li>
+  <li><strong>Antigravity サインインの円滑化</strong>: ターミナルで別の Google アカウントにサインインした場合、そのアカウントを保存して起動します。</li>
+  <li><strong>サイドバーの整理</strong>: フィルタやプロジェクト追加ボタンがホバー時に表示され、エージェント作成のワークスペースがそのエージェント配下に表示されます。</li>
+  <li><strong>ボットのループ維持</strong>: Needs-you の質問が全回答オプションを詳細付きで表示し、ボットは到達可能な Slack チャンネル／DM／スレッドへチャートやテーブルを投稿可能に。</li>
+  <li><strong>Claude 使用量リセット</strong>: 上限到達時にリセット可能なら、ステータスバーやアカウントカードから直接リセットを実行できます。</li>
+</ul>
+<h3>v1.4.296（2026-12-08 08:26 JST）— 左パネルの刷新と Pi チャットの永続化</h3>
+<ul>
+  <li><strong>左サイドパネルの刷新</strong>: オプション・折り畳み・全折り畳みなどのセクション見出しコントロールが、ホバー時のみ表示されるようになり、パネルがすっきりします。</li>
+  <li><strong>Pi チャットの再起動耐性</strong>: Orca の再起動／更新後も Pi チャットが継続し、アイドル状態や返信中、拡張ダイアログも元の位置に復帰します。</li>
+  <li><strong>macOS のスワイプ戻る／進む</strong>: 2本／3本指のトラックパッドスワイプで Orca と内蔵ブラウザを行き来でき、ウィンドウ端にインジケータを表示します。</li>
+  <li><strong>プロジェクト連携ボット</strong>: ボット作成時にプロジェクトを紐付け、ボットパネルでプロジェクト文脈を確認し、ボット専用 MCP サーバーを付与できます。</li>
+  <li><strong>Claude チャットでの Skills over MCP</strong>: Claude チャットで <code>/</code> を入力し、HTTP MCP サーバーからスキルを選択可能（Claude Code 2.1.248 以降）。</li>
+  <li><strong>スマホチャットの強化</strong>: 次のメッセージ候補をコンポーザに表示し、右スワイプで採用。自分のメッセージに Edit &amp; resend を追加。</li>
+  <li><strong>Rust ターミナルホストを既定化</strong>: ネイティブターミナルホストが実験設定を卒業し既定で動作、起動不可時は自動フォールバックします。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.296">Orca v1.4.296</a> · <a href="https://github.com/stablyai/orca/releases/tag/v1.4.295">v1.4.295</a> · <a href="https://github.com/stablyai/orca/releases/tag/v1.4.294">v1.4.294</a></p>
+
+<h2>🔧 その他のトピック</h2>
+<p><strong>Claude API／SDK</strong>: 対象期間内に Anthropic Python SDK v2.18.0（2026-12-08 03:36 JST 公開）と TypeScript SDK v1.18.0（2026-12-08 03:38 JST 公開）が公開されました。</p>
+<p><strong>AWS</strong>: 新しい Amazon Bedrock コンソール（bedrock-runtime 向けにモデル発見・テスト・API アクセス・監視を統合、2026-12-08 00:43 JST 発表）、Bedrock の Web Search が OpenAI GPT モデル向けに bedrock-runtime でも利用可能（2026-12-08 00:11 JST）、AWS Direct Connect の新拠点（オハイオ州コロンバス近郊）などが確認されました。</p>
+<p><strong>GCP</strong>: 2026-12-07 のリリースノートで、Agent Registry のスタンドアロン skills 向け CMEK が GA、およびテンプレートの共有／非共有／利用権限が editor 系ロールへ変更されました。Backup and DR の広範なセキュリティ修正も含まれます。</p>
+<p><strong>Next.js</strong>: カナリア v16.6.0-canary.9（2026-12-08 08:48 JST 公開）が対象期間内に公開されました（安定版の新規リリースは確認されませんでした）。</p>
+<p class="empty-notice"><strong>React</strong>（最新は v19.3.1、2026-10-15 公開）、<strong>Python</strong>、<strong>Django</strong>、<strong>Java</strong>、<strong>Spring Boot</strong>、<strong>Hono</strong>、<strong>Azure</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
