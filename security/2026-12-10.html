@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-10 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-10 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>Microsoft 2026年12月の月例更新（Patch Tuesday）— CVEベース1,327件、Critical 105件。Exchange OWA のゼロデイは今回の修正に含まれず緩和策の継続を（CVE-2026-133300、CVSS 10.0）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（最高 10.0）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-133300（Azure Center for SAP Solutions、CVSS 10.0）ほかCVEベースで1,327件</td></tr>
+<tr><th>影響</th><td>Windows、Microsoft Office、SharePoint、SQL Server、Exchange Server、Visual Studio、Azure など幅広い製品・サービス</td></tr>
+<tr><th>出典</th><td>Microsoft MSRC（2026-12-08 米国時間）／JPCERT-AT-2026-0037／Security NEXT 2026/12/09</td></tr>
+</table>
+<ul>
+<li>2026年12月の月例更新を公開。対象はCVEベースで<strong>1,327件</strong>、うち最上位「緊急（Critical）」が105件、次位「重要（Important）」が1,222件。CVSS基本値9.0以上は28件。最高は「Azure Center for SAP Solutions」のリモートコード実行 <strong>CVE-2026-133300（CVSS 10.0）</strong>で、Microsoft側で対策済みのため利用者側の対応は不要。</li>
+<li>すでに悪用が確認されている Exchange Server の「Outlook on the web（OWA）」ゼロデイ <strong>CVE-2026-145693（CVSSv3.1 9.3）</strong>は、今回のExchange向け更新プログラム KB5133455 には含まれていない。KB5133455 には別の緊急脆弱性の修正が含まれるため、緩和策を解除せずに適用することが推奨される。Azure API Management の権限昇格 <strong>CVE-2026-139934</strong> も悪用確認済みだが、クラウド側で修正済み。</li>
+</ul>
+
+<h3>Ivanti「ITSM」「VTM」に計6件 — 未認証の安全でないデシリアライズでリモートコード実行（CVE-2026-126124、CVSSv3.0 10.0）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（10.0）</span> ／ <span class="badge-high">High（8.8）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-126124（デシリアライズ、10.0）ほかITSM 4件・VTM 2件</td></tr>
+<tr><th>影響</th><td>Ivanti IT Service Management（ITSM）2026.2／2026.1／2025.4／2025.3、Ivanti Virtual Traffic Manager（VTM）</td></tr>
+<tr><th>出典</th><td>Ivanti セキュリティアドバイザリ（2026-12-08）／Security NEXT 2026/12/09</td></tr>
+</table>
+<ul>
+<li>ITSM の <strong>CVE-2026-126124</strong> は信頼できないデータのデシリアライズで、<strong>認証なしにリモートからコードを実行</strong>されるおそれ（CVSSv3.0 10.0、Critical）。ほかSQLインジェクション3件（CVSS 8.8、悪用には認証が必要で High）。</li>
+<li>ITSM 2026.2／2026.1／2025.4／2025.3 を対象にパッチを提供。クラウドサービスは11月8日に更新済み。</li>
+</ul>
+
+<h3>Google Chrome 159 — 脆弱性273件を修正、Critical 6件（ANGLE CVE-2026-147933、Dawn CVE-2026-148045、WebAudio CVE-2026-147937 ほか）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical 6件</span> ／ <span class="badge-high">High 100件</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-147933（ANGLE BO）／CVE-2026-148045（Dawn BO）／CVE-2026-147937（WebAudio UAF）ほか計273件</td></tr>
+<tr><th>影響</th><td>Google Chrome 159.0.8154.58／.59（Windows・macOS・Linux）</td></tr>
+<tr><th>出典</th><td>Google Chrome Releases（2026-12-08）／Security NEXT 2026/12/09</td></tr>
+</table>
+<ul>
+<li>ANGLE のバッファオーバーフロー <strong>CVE-2026-147933</strong>、ANGLE の解放後メモリ使用 CVE-2026-147913、Dawn のバッファオーバーフロー <strong>CVE-2026-148045</strong>、未初期化変数の使用 CVE-2026-147989、WebAudio の解放後メモリ使用 <strong>CVE-2026-147937</strong>、ShapeDetection のバッファオーバーフロー CVE-2026-147970 の Critical 6件を含む。ほか High 100件、Medium 100件、Low 67件。すみやかな更新が望ましい。</li>
+</ul>
+
+<h3>Mozilla Firefox 162 — 脆弱性114件を修正、High 61件（サンドボックス脱出10件、CVE-2026-147061 UAF、CVE-2026-147063 同一生成元ポリシー回避）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High 61件</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-147061（UAF）／CVE-2026-147063（同一生成元ポリシー回避）ほか計114件</td></tr>
+<tr><th>影響</th><td>Mozilla Firefox 162（および延長サポート版 ESR）</td></tr>
+<tr><th>出典</th><td>Mozilla Foundation（2026-12-08）／Security NEXT 2026/12/09</td></tr>
+</table>
+<ul>
+<li>Critical は含まれないが「High」が61件。XPCOM・プロセス間通信（IPC）・ネットワークキャッシュ・グラフィックス処理などで<strong>サンドボックス脱出</strong>が可能となる脆弱性10件、権限昇格5件、サイト分離や同一生成元ポリシーを回避される <strong>CVE-2026-147063</strong> などを修正した。</li>
+</ul>
+
+<h3>Tera Term 5.7.2 — 8件の脆弱性、SCP受信やタブストップ設定で任意コード実行のおそれ（CVE-2026-137692〜137699、JVN#95360045）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">CVSSv4.0 5.3（8件）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-137692（SCP整数アンダーフロー〜スタックBOF）／CVE-2026-137693（境界外書き込み）ほか計8件</td></tr>
+<tr><th>影響</th><td>Tera Term 5.7.1以前、TTSSH2 3.7.1以前、TTProxy 1.0.0.27以前 ほか</td></tr>
+<tr><th>出典</th><td>TeraTerm Project セキュリティアドバイザリ（2026-12-07）／JVN#95360045（2026-12-08 公開）</td></tr>
+</table>
+<ul>
+<li>本体と同梱プラグインの TTSSH2・TTProxy に合わせて8件。悪意あるサーバーへ接続した場合に影響を受けるおそれがあり、プロセスの停止、メモリ破壊、内部情報の破壊・漏えいなどが想定される。<strong>CVE-2026-137692 と CVE-2026-137693 では環境により任意のコードが実行される可能性</strong>がある。</li>
+<li>修正版は <strong>Tera Term 5.7.2</strong>（同梱 TTSSH2 v3.7.2、TTProxy v1.0.0.28）。Tera Term 4系統に修正予定はなく、5系への移行が推奨される。</li>
+</ul>
+
+<h3>日医標準レセプトソフト WebORCA オンプレ版に複数の脆弱性 — 認証済みユーザーがコマンド実行・管理権限取得のおそれ（CVE-2026-137167 ほか、JVN#41107759）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv3.0 8.8／v4.0 8.7）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-137167（入力値検証不備、8.8）／CVE-2026-140859（認可回避）／CVE-2026-141676（無害化処理不備、8.7）</td></tr>
+<tr><th>影響</th><td>日医標準レセプトソフト WebORCA オンプレ版（11月25日版より前）</td></tr>
+<tr><th>出典</th><td>JVN#41107759（2026-12-08 公開）／日本医師会ORCA管理機構</td></tr>
+</table>
+<ul>
+<li>認証されたユーザーが任意のコマンドやスクリプトを実行し、任意のファイルを書き込めるおそれ。<strong>認証済みユーザーが管理ユーザー相当の権限を得る</strong>可能性も指摘されている。修正は <strong>11月25日版</strong>で提供済み。医療機関では早急な更新が求められる。</li>
+</ul>
+
+<h3>開発ツールの動向（Claude Code／OpenClaw／Hermes Agent）</h3>
+<table class="cve-table">
+<tr><th>ツール</th><td>状況</td></tr>
+<tr><th>Claude Code</th><td><strong>v2.1.341</strong> を公開（2026-12-09）。カスタムHTTPヘッダ付与設定 <code>customHeadersHelper</code> を追加。サンドボックスが既定で保存済みのSSH・クラウド等のログイン情報を読まなくなった（<code>sandbox.filesystem.allowRead</code> で許可、<code>sandbox.credentials.preset="none"</code> で全許可）。管理設定（MDM・<code>managed-settings.json</code>）の不具合や、バックグラウンドセッションの権限・再起動まわりなど多数を修正。セキュリティ特化ではないが権限・監査まわりの修正を含む。</td></tr>
+<tr><th>OpenClaw</th><td><strong>2026.12.6</strong>（安定版）を公開（2026-12-09）。3,422 PRを取り込み、安定性・効率の改善とセキュリティ強化を継続。設定ポリシーの強制、認可まわりの修正を含む。前日の beta.3 から正式リリースへ。</td></tr>
+<tr><th>Hermes Agent</th><td><strong>v1.0.0+canary.20261209T065445Z</strong> を公開（2026-12-09、pre-release）。コンテキスト圧縮・プラグイン選択・cron/ゲートウェイの安定性に関する修正が中心。ドキュメント用アプリの <code>dompurify</code> を 3.4.17 → 3.5.0 へ更新し、GHSA-hrxw-jjj6-2g2j（High）に対応した。</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">上記のほか、対象期間内に該当スタック（Next.js／Java／Python／Django／Hono／GCP／AWS／Azure／React／SpringBoot）に直接関連する重大な新規セキュリティ情報は確認されませんでした。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>GMOペパボ「ロリポップ！レンタルサーバー」への不正アクセス — 顧客情報51万6,564件が漏えい、約11万件のパスワードを平文保存（2026-11-27 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>GMOペパボ（ロリポップ！レンタルサーバー、デプロイナウ、AIホームページ、AIエージェントクラウド）</td></tr>
+<tr><th>発生</th><td>2026-11-24 に内部システムへの不正アクセスを検知（データ分析基盤の監査ログで不審なダウンロードを確認）</td></tr>
+<tr><th>規模</th><td>顧客情報 516,564件（うち平文パスワード 約11万8,100件）</td></tr>
+</table>
+<ul>
+<li>第三者が認証情報を使って内部システムへ侵入し、<strong>データ分析基盤を経由して顧客情報を持ち出した</strong>。漏えい項目は氏名、郵便番号、都道府県、メールアドレス、一部の生年月日。利用者のWebサイトが原因ではないとしている。</li>
+<li>漏えいしたパスワードの内訳は、利用者が設定したBasic認証のID・パスワードが10万5,608件、同社が仮設定したFTP・WebDAVのパスワードが8,322件、ムームードメイン経由で仮設定した初期ログインパスワードが4,170件で、<strong>いずれも平文で保存</strong>されていた。カード情報・口座情報は含まれない。11-24に経路遮断、11-25に強制リセットを完了。11-27に対象顧客へ個別連絡し公表した。<strong>パスワードの使い回しがある場合は変更が急務</strong>。</li>
+</ul>
+
+<h3>印鑑通販「ハンコヤドットコム」への不正アクセス — 最大約291万件、決済画面改ざんでカード情報8,220件（2026-12-07 第3報）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ハンコヤドットコム（印鑑通販サイト）</td></tr>
+<tr><th>発生</th><td>2026-11-12 に不正アクセスを確認、11-13に警察へ相談</td></tr>
+<tr><th>規模</th><td>個人情報 最大約291万件（2008年〜2026年、退会者・ゲスト購入者含む）＋カード情報8,220件</td></tr>
+</table>
+<ul>
+<li>第三者によるサーバへの不正アクセスで、DB内の顧客情報が取り出されたおそれ。<strong>約18年分・退会者・ゲスト購入者まで含む</strong>広範な範囲。項目は氏名・住所・電話/FAX・メール・性別・生年月日・会社名・注文内容・ログインID・ハッシュ化パスワード等。</li>
+<li>カード情報は<strong>決済画面の改ざん</strong>により、10-13〜11-12にPCから決済した顧客のカード番号・セキュリティコード・名義・有効期限が外部送信される状態だった（別枠の被害）。同社はカード情報を保持していない。サービスは停止中。</li>
+</ul>
+
+<h3>西武グループ会員サービス「SEIBU PRINCE CLUB」で会員約286万人分が漏えい — PASMO ID流出でパスモがAndroid移行機能を停止（2026-12-08 第2報）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>西武ホールディングス／西武・プリンスホテルズワールドワイド（SEIBU PRINCE CLUB）</td></tr>
+<tr><th>発生</th><td>2026-11-19〜12-01 に会員情報照会の仕組みへ第三者が直接アクセス</td></tr>
+<tr><th>規模</th><td>会員 約286万人分（会員番号・氏名・生年月日・住所・連絡先・ポイント・PASMO ID番号・菊華会情報・カード枚数等）</td></tr>
+</table>
+<ul>
+<li>漏えい情報に <strong>PASMO ID番号</strong>が含まれていたことが確認され、パスモは2026-12-07、<strong>PASMOカードからAndroid版モバイルPASMOへの移行機能を停止</strong>した。パスモ自身のシステムへの不正アクセスは発生しておらず、予防措置。他社の漏えいが自社サービスの機能停止に波及した事例。</li>
+<li>西武側はWebサイト内マイページの「興味・関心事」への不審なアクセスを確認し、照会機能を停止。ログインパスワード・クレジットカード番号は含まれない。登録内容の改ざんの有無は調査中。</li>
+</ul>
+
+<h3>NHNテコラスのデータセンター管理サーバーへの不正アクセス — 第1報と異なる侵入経路を確認、Cygames など顧客サービスに影響（2026-12-08 第2報）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>NHNテコラス（データセンター内の管理サーバー）</td></tr>
+<tr><th>発生</th><td>2026-12-06 18:05 に不正アクセス、12-07 13:19 に対応開始</td></tr>
+<tr><th>規模</th><td>一部顧客環境（影響範囲・漏えい件数は調査中）</td></tr>
+</table>
+<ul>
+<li>第1報で特定・遮断した侵入経路とは<strong>別の経路による不正アクセス</strong>が一部の顧客環境で確認されたとして封じ込め対応を継続。監視サービスの一部とメール配信システム「MMDS」が停止している。</li>
+<li>影響は顧客サービスに波及し、Cygames の「ウマ娘 プリティーダービー」「グランブルーファンタジー」「プリンセスコネクト！Re:Dive」など5タイトルが影響調査のためメンテナンス。北海道日本ハムファイターズも MMDS 利用の一部サービスを停止。利用者情報や課金情報の漏えいは確認されていない。</li>
+</ul>
+
+<h3>キッセイ商事（キッセイ薬品グループ）への不正アクセス — 1万6,706件が漏えい、マイナンバー・運転免許証番号を含む（2026-12-07 第2報）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>キッセイ商事（キッセイ薬品工業のグループ会社）</td></tr>
+<tr><th>発生</th><td>2026-10-07 に「データを窃取した」旨の連絡、10-08 に安全措置</td></tr>
+<tr><th>規模</th><td>1万6,706件（重複除く）。一部にマイナンバー・運転免許証番号を含む</td></tr>
+</table>
+<ul>
+<li>項目は氏名・住所・生年月日・電話番号・顔写真・メールアドレス等。10月時点でランサムウェア・データ恐喝グループ「Everest」が約323.58GBのデータ保有を主張していたが、帰属や容量についての確認結果は示されていない。</li>
+<li>業務への重大な影響はなく通常どおり運営。カード情報・口座情報の漏えいは確認されていない。対象者へ個別連絡を実施。</li>
+</ul>
+
+<h3>モンベル - Webサイト「montbell.jp」への不正アクセスで会員情報 延べ約439万件が漏えい（2026-12-08 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>モンベル（公式Webサイト montbell.jp）</td></tr>
+<tr><th>発生</th><td>2026-12-03 に第三者が個人情報を不正取得、12-07 に不正アクセスを把握</td></tr>
+<tr><th>規模</th><td>延べ約439万件（重複を含む、実人数は調査中）</td></tr>
+</table>
+<ul>
+<li>対象は2015-10-01〜2026-12-02のモンベルクラブ会員および各種申込者（ふるさと納税含む）。氏名・住所・電話番号・性別・生年月日・メールアドレス・お客さま番号・ログインID・暗号化されたログインパスワード・保有ポイント数等。決済画面でカード登録した人はカード番号の一部と有効期限も。</li>
+<li>サイトは一時停止中、個人情報保護委員会へ報告済み。過去の海外向けグローバルサイト事案（最大15名）とは別事案。</li>
+</ul>
+
+<h3>パルグループ「パルクローゼット」への不正アクセス — 会員情報 約960万件（退会者含む）が流出と確定（2026-12-08 第2報）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>パルグループホールディングス／パル（通販サイト「パルクローゼット」）</td></tr>
+<tr><th>発生</th><td>2026-12-01 に不正アクセスが判明、12-02 に第一報</td></tr>
+<tr><th>規模</th><td>会員情報 約960万件（アカウント数、うち注文情報 約408万件）</td></tr>
+</table>
+<ul>
+<li>退会者の情報も含む。流出項目は会員番号・氏名・メールアドレス・ハッシュ化パスワード・性別・生年月日・会員ランク・累計購入金額・届け先情報・注文データ等。<strong>カード情報は非保持</strong>。原因はシステムの一部の脆弱性悪用。二次被害は未確認。</li>
+</ul>
+
+<h3>日刊スポーツ新聞東京本社でランサムウェア被害の疑い — テレビ欄配信システムが障害、全国の新聞に影響（2026-12-08 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>日刊スポーツホールディングス／日刊スポーツ新聞東京本社</td></tr>
+<tr><th>発生</th><td>2026-12-08 午前から組版・番組表システム等が起動しない障害</td></tr>
+<tr><th>規模</th><td>テレビ欄コンテンツの配信業務が停止（全国数十紙に影響）</td></tr>
+</table>
+<ul>
+<li>第三者の不正アクセスによる<strong>ランサムウェア被害を受けた疑い</strong>があると12-08夜に公表。全国の多くの新聞社へテレビ欄を提供しており、配信停止で琉球新報など全国数十紙に影響、緊急用の番組表を配布した。再発防止のため外部接続を遮断し警察に相談。漏えいの有無・件数は未公表。</li>
+</ul>
+
+<h3>アステリア - 契約管理システムへの不正アクセスで顧客・販売代理店情報 最大20,635件が漏えいの可能性（2026-12-08 第2報）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>アステリア</td></tr>
+<tr><th>発生</th><td>2026-11-24〜12-01 に自社システムと契約管理システムへの不正アクセスを確認</td></tr>
+<tr><th>規模</th><td>最大20,635件（企業名・氏名・メール・電話・契約情報等）ほか</td></tr>
+</table>
+<ul>
+<li>ほか問い合わせ内容の一部 最大2,543件、Platio開発者情報の開発者アカウント185件。パスワード・カード情報は含まれない。契約管理システムとADNで共通のパスワードを12-01にリセット、12-02に個人情報保護委員会へ速報提出。ADNのパスワード強制再設定とサブスクリプション利用企業への契約アカウント情報更新を要請している。</li>
+</ul>
+
+<h3>MM総研 - 2026年の国内情報漏えいが11月末時点で約6億6,600万件、前年通年の約13.4倍（2026-12-08 発表）</h3>
+<table class="cve-table">
+<tr><th>種別</th><td>国内のサイバー攻撃による情報漏えいの集計調査（2022-01-01〜2026-11-30 初報分）</td></tr>
+<tr><th>規模</th><td>2026年 約6億6,600万件（事案数 902件、いずれも過去5年で最多）</td></tr>
+</table>
+<ul>
+<li>2025年通年は4,953万件・428件で、件数は約13.4倍、事案数は約2.1倍。<strong>約半分は共同利用サービスの提供元への攻撃に起因</strong>し、クラウド・メール配信などの提供元経由の事案が2026年は11月末時点で139件（15.4％）に急増した。連絡先が約6億2,200万件、氏名が約4億2,400万件。パスワード・ログインID等の認証情報は延べ約1億8,500万件（前年の約36倍）、カード情報は延べ554万件（同約46倍）。</li>
+<li>卸売・小売業が約1億8,800万件（28％）、情報通信業が約1億6,900万件（25％）で全体の5割強を占める。委託先・預け先を含めた管理と、認証情報・カード情報の悪用への警戒が求められる。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
