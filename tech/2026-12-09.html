@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-09 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-09 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.340</h2>
+<p>対象期間内に1件のリリースが公開されました。2026-12-09 07:10 JST に v2.1.340 が公開されています。管理設定のロック、Vertex AI 組織向け Google サインイン、accept edits モードの安全性強化などが含まれます。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>組織の effort レベルをロック</strong>: 管理設定に <code>lockedEffortLevel</code> が追加され、管理者が組織全体の effort レベルを固定できるようになりました。</li>
+  <li><strong>Vertex AI 組織向け Google サインイン</strong>: Anthropic の Enterprise Admin Console で管理される Vertex AI 組織向けに、<code>/login</code> で Google サインインが利用可能になりました（自前の gcloud 認証情報の代わりに使用）。</li>
+  <li><strong>インストール失敗・トランスクリプト保存の警告</strong>: 組織が設定したプラグインをインストールできない場合、および <code>claude -p</code> がトランスクリプトを保存できない場合に警告が表示されます。</li>
+  <li><strong>Gateway の管理設定</strong>: <code>managed.require_loaded_settings</code> が追加され、組織設定を読み込んでいないユーザーからのリクエストを拒否できるようになりました。監査イベントにはサインインとリクエスト元の IP アドレス・ユーザーエージェントが記録されます。</li>
+  <li><strong>Gateway 起動時の警告</strong>: Claude Desktop が 2026-12-17 に受け付けを停止する4つの設定（<code>chatTabEnabled</code> など）について、起動時に警告が表示されます。</li>
+  <li><strong>[Claude Code on the web]</strong>: 一部のクラウドセッションで、より多くのコマンドのライブ出力を実行中に追えるようになりました。</li>
+  <li><strong>[Claude Tag]</strong>: Enterprise プランかつ Slack ID 利用時、Claude が Slack チャンネルに初めて追加・使用された際の記録が Compliance API に追加されました。</li>
+</ul>
+<h3>🐛 主な変更・修正</h3>
+<ul>
+  <li><strong>accept edits モードの安全性</strong>: すべての <code>mv</code> の前に確認するようになり、ヘッドレス／バックグラウンド／スケジュール実行では <code>Bash(mv *)</code> などの許可ルールが必要になりました。</li>
+  <li><strong>auto モードのブロック強化</strong>: Playwright のクリックなど MCP サーバー由来のブラウザ・シミュレータ操作を、安全チェックが警告した場合にルールがあってもブロックします。</li>
+  <li><strong>macOS 15 以降の computer use</strong>: バックグラウンドで動作するようになり、Mac を並行して使えます（<code>/config</code> で従来動作に戻せます）。</li>
+  <li><strong>ログイン失効時の挙動</strong>: Team／Enterprise のログインが失効した際、保存済み Console サインインで継続せず通常は停止するようになりました。</li>
+  <li><strong>スキル・コマンド・エージェントの読み込み制限</strong>: ファイル先頭の frontmatter が 64 KB を超える場合に読み込まれなくなり、<code>/status</code> が対象ファイルを示します。</li>
+  <li><strong>Windows のバックスラッシュ処理</strong>: Bash コマンドのバックスラッシュ処理が Git Bash に合わせて変更されました（連続する2つのバックスラッシュを含むコマンドは要確認）。</li>
+  <li><strong>セルフホストランナー（破壊的変更）</strong>: セッションが <code>managed-settings.json</code> のクラウドプロバイダーとサインインコマンドを使用するよう変更。更新前に不要な設定を削除してください。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-340">Claude Code changelog v2.1.340</a></p>
+
+<h2>🤖 Hermes Agent — v1.0.0「The Olympus Release」</h2>
+<p>対象期間内に1件のメジャーリリースが公開されました。2026-12-08 21:23 JST に v1.0.0 が公開されています。v0.23.0 以来、約22,110コミット・約5,345 PRを取り込んだ節目のリリースです。</p>
+<h3>🔧 主なハイライト</h3>
+<ul>
+  <li><strong>Desktop と Webapp の全面刷新</strong>: 単一のナビゲーションレール（Chats／Agents／Connections／Capabilities／Library／Routines／Settings）、マシン・エージェント・プロジェクト別にグループ化したサイドバー、エージェント概要ページ、任意ページの分割表示に対応。従来レイアウトへは設定で切り替え可能です。</li>
+  <li><strong>Hermes Cloud マシンの自動検出</strong>: Nous にサインインすると、アカウント上のすべての Hermes Cloud マシンが Machines ページに自動表示されます。設定の Backup &amp; Transfer で全エージェントを1ファイルに保存／クラウドへ移行できます。</li>
+  <li><strong>常時稼働の強化</strong>: 新規インストールではログイン時にバックグラウンド起動し、稼働中でもボットトークンやチャンネルを再起動なしで追加できます。更新で再起動が必要な場合も、作業完了を待ってから再起動します。</li>
+  <li><strong>自己管理型プロンプトキャッシュ</strong>: キャッシュ維持が再送より安価な間だけ温め続け、アイドルチャットはキャッシュ失効前に圧縮します。ステータスバーと <code>/usage</code> に残り時間を表示（既定で <code>prompt_caching.cache_ttl: auto</code>）。</li>
+  <li><strong>クラッシュに耐えるサブエージェント</strong>: 再起動・クラッシュ・利用上限で停止したバックグラウンド補助エージェントを、同じ会話とフォルダで継続可能に（<code>delegation.auto_resume: true</code>）。</li>
+  <li><strong>MCP を一画面で管理</strong>: <code>/mcp</code>（または <code>hermes mcp</code>）で全 MCP サーバーを一覧し、ツールの有効・無効、再接続、サインイン／アウトを実行できます。Google・Microsoft Entra・monday.com のサインインにも対応。</li>
+  <li><strong>コンピュータを横断するグループチャットと Inbox</strong>: グループチャットが Gateway 上で動作し、他マシンのボットも参加可能に。Desktop／Webapp からスケジュールしたジョブの結果は新しい Inbox に届きます。</li>
+  <li><strong>セットアップの簡素化</strong>: <code>hermes setup</code> が1問だけになり、無料モデルを選べばアカウント・API キー不要で開始できます。</li>
+  <li><strong>プラグインエコシステムの拡大</strong>: カタログが 1,051 から 2,918 エントリへ増加、ベンダー製プラグインの Verified ティアは 9 から 20 に拡大しました。</li>
+  <li><strong>モデル追加</strong>: Gemini 4 Neon／Hydrogen／Carbon、GPT-6.2 Astra／Sol（Pro 含む）、Claude Mythos 5.2（<code>/fast</code> モードと 1M コンテキスト）などが既定のモデルピッカーに追加されました。</li>
+</ul>
+<h3>⚠️ アップグレード時の注意</h3>
+<ul>
+  <li><strong>Webhook 署名</strong>: 旧ボディのみの <code>X-Webhook-Signature</code> ヘッダーは 401 で拒否されます。<code>X-Webhook-Signature-V2</code>＋<code>X-Webhook-Timestamp</code> へ移行が必要です。</li>
+  <li><strong>コアから分離されたメッセージング</strong>: Feishu/Lark・Weixin・QQ Bot・DingTalk・WeCom・Yuanbao はプラグイン化されました。ByteRover・RetainDB のメモリもプラグインへ移動しています。</li>
+  <li><strong>スラッシュコマンド統合</strong>: <code>/reload-mcp</code> → <code>/reload mcp</code>、<code>/verbose</code> に詳細コマンドを統合、<code>/loop</code> が <code>/heartbeat</code> を吸収するなど。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0">Hermes Agent v1.0.0 — The Olympus Release</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.5</h2>
+<p>対象期間内に安定版 v2026.12.5 が公開されました（2026-12-08 19:31 JST）。同日、プレリリース v2026.12.6-beta.2／beta.3（それぞれ 14:37／16:59 JST）も公開されています。</p>
+<h3>🔧 主なハイライト</h3>
+<ul>
+  <li><strong>Gateway 証明書の更新でクライアント接続を維持</strong>: 代替チェーンがまだ有効でない・期限切れ・サーバー認証に不適な場合でも、最後に使用可能な証明書を提供し続けます。</li>
+  <li><strong>ツール権限がセッションに追随</strong>: Gateway への直接リクエスト、MCP Apps、ACP エージェント、電話ツールが、利用元セッション／エージェントのポリシーに従います。サンドボックス必須のセッションはペアリング端末で無効化されます。</li>
+  <li><strong>WhatsApp の会話・送信者制限を強化</strong>: キュー済みメッセージが送信者の削除を尊重し、メッセージ操作とグループメディアが会話ルールに従います。エージェントのリアクションでリクエストを承認できなくなりました。</li>
+  <li><strong>セッションリセットで公開共有を終了</strong>: リセットしたセッションの既存公開リンクは共有を停止します。</li>
+  <li><strong>Claude CLI タイムアウト時の重複実行を防止</strong>: ツールを起動済みのタイムアウトしたターンが、別モデルへフォールバックしてコマンドを再実行しなくなりました。</li>
+  <li><strong>コンテキスト管理の改善</strong>: 長時間セッションのコンテキストエンジンがアクティブなターンを保持し、ツール呼び出しの合間に圧縮を要求できるようになりました。</li>
+  <li><strong>macOS／Linux の安定性</strong>: macOS は Gateway 停止が固まった場合の再起動に対応、Linux は別の npm プレフィックスからの再インストールでも稼働中の Gateway を停止しなくなりました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.5">openclaw v2026.12.5</a></p>
+
+<h2>🐋 Orca — v1.4.299 / v1.4.298 / v1.4.297</h2>
+<p>対象期間内に3件の安定版が公開されました。2026-12-08 11:34 JST に v1.4.297、続いて 15:49 JST に v1.4.298、19:23 JST に v1.4.299 です。</p>
+<h3>v1.4.299（2026-12-08 19:23 JST）— アカウント使用量の可視化と WSL・Antigravity の改善</h3>
+<ul>
+  <li><strong>Settings でのアカウント使用量</strong>: 保存済みの Claude／Codex アカウントカードに使用量ゲージを表示し、古い場合は Refresh ボタンを出します。インラインでのリネームや「Use reset」も全エージェント・全サーフェスで同様に動作します。</li>
+  <li><strong>自動アカウント切替の信頼性向上</strong>: 切替前に保存済みログインが有効か確認し、再サインインまでサインアウトを保持します。</li>
+  <li><strong>WSL プロジェクトの移行</strong>: ディストロの <code>\\wsl.localhost</code> プロジェクトを WSL ホストへ移行する提案を行い、移行を妨げていた worktree リンクを修復できます。</li>
+  <li><strong>Antigravity チャットの追従</strong>: 返信中に送ったメッセージが即座に反映され、チャットを開き直しても保持されます。ステップ一覧は Claude／Codex と同様の Tasks カードで表示されます。</li>
+  <li><strong>ボットの後片付け</strong>: 完了したサイドチャットがアイドルかつ画面外になると自動で閉じます。既定の待機は 30 日から 7 日に短縮されました。</li>
+  <li><strong>フローティングワークスペースのタブ・分割</strong>: 通常のワークスペースと同じタブ行・分割ペインを使い、各ペインが独自のタブとアクションを持ちます。</li>
+  <li><strong>ファイルエクスプローラの Cmd+F 検索</strong>や、リモートホストでのフルエージェントピッカー、Project Settings からの <code>orca.yaml</code> スクリプト承認も追加されました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.299">Orca v1.4.299</a> · <a href="https://github.com/stablyai/orca/releases/tag/v1.4.298">v1.4.298</a> · <a href="https://github.com/stablyai/orca/releases/tag/v1.4.297">v1.4.297</a></p>
+
+<h2>🔧 その他のトピック</h2>
+<p><strong>Hono — v5.0.0</strong>: 2026-12-08 11:22 JST にメジャーリリース v5.0.0 が公開されました。ESM のみとなり、ランタイムアダプタは <code>@hono/*</code> の個別パッケージへ移動、CommonJS ビルドを削除してパッケージサイズが約半分に（インストール 1.32 MB → 0.71 MB）。<code>hono/handler</code> と <code>defineHandler()</code>、Hono JSX の Signals、エージェントファーストな Hono CLI 1.0 が追加されました。破壊的変更を含むため移行ガイドの確認が必要です（同日に v4.13.24 も公開）。</p>
+<p><strong>Next.js</strong>: 対象期間内にカナリア v16.6.0-canary.10（2026-12-09 08:48 JST 公開）が確認されました。安定版の新規リリースは確認されませんでした。</p>
+<p><strong>AWS</strong>: Account Resolution Center が AWS Support で利用可能に（アカウント検証・復旧を統合、2026-12-09 08:00 JST）、Amazon Aurora PostgreSQL 19.0 が RDS Database Preview Environment で提供開始（BM25 全文検索の <code>pg_textsearch</code> 拡張とデータグループ対応、2026-12-09 02:00 JST）、Amazon RDS for MySQL の Extended Support マイナーバージョン、Amazon Connect Customer のメール情報抽出、AWS Direct Connect のパリ近郊 100G 拡張、AWS Organizations の招待承諾におけるワンタイムパスコード検証などが確認されました。</p>
+<p><strong>GCP</strong>: 2026-12-08 のリリースノートで、新規プロジェクトの AlloyDB for PostgreSQL クラスタ作成時に Private Service Connect が既定のプライベート IP 接続方式になりました。Apigee Emulator v2.0.4 は内蔵 Apache Cassandra を 4.0.19 から 5.0.7 へ更新し、Go 標準ライブラリ・Jackson・SnakeYAML・Logback・Guava にわたる31件のコンテナ脆弱性（CVE）に対処しています。</p>
+<p class="empty-notice"><strong>React</strong>（最新は v19.3.1、2026-10-14 公開）、<strong>Python</strong>、<strong>Django</strong>（最新は 6.1.4、2026-12-02 公開）、<strong>Java</strong>、<strong>Spring Boot</strong>（最新は v4.2.0、2026-11-20 公開）、<strong>Claude API／SDK</strong>（最新は Python SDK v2.18.0／TypeScript SDK v1.18.0、いずれも 2026-12-08 03:36〜03:38 公開）、<strong>Azure</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
