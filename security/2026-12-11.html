@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-11 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-11 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>Microsoft「.NET Framework（ASP.NET）」と「IIS（HTTP.sys）」に深刻な脆弱性「NemesIIS」「iis2bleed」— すでに悪用確認、CISA KEV 追加（CVE-2026-142748／CVE-2026-145705）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（CVSSv3.1 9.8）</span> ／ CVSSv3.1 7.5（メーカー評価）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-142748（.NET Framework／ASP.NET、コードインジェクション）／CVE-2026-145705（HTTP.sys、域外メモリ読み取り）</td></tr>
+<tr><th>影響</th><td>.NET Framework の ASP.NET が有効な環境、および Windows の HTTP 通信ドライバ「HTTP.sys」を用いる IIS の標準構成</td></tr>
+<tr><th>出典</th><td>CERT-EU Security Advisory 2026-024（2026-12-09）／米 CISA（2026-12-09）／イギリス NCSC／Security NEXT 2026/12/10</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-142748</strong> は ASP.NET の動的コード生成処理に起因するコードインジェクション。認証不要でリモートから任意のコードを実行でき、別名「<strong>NemesIIS</strong>」と呼ばれる。発見した Searchlight Cyber は、独自アプリを動かしていない標準構成の IIS でも ASP.NET が有効なら悪用可能と指摘する。CVSS 基本値は 9.8。</li>
+<li>マイクロソフトのアドバイザリ公開時点で悪用は未確認だったが、その後 PoC が公開され、GreyNoise が実悪用を観測。NCSC も悪用を把握しているとし、CISA は 12-09 に <strong>KEV（悪用が確認された脆弱性カタログ）</strong>へ追加した。</li>
+<li><strong>CVE-2026-145705</strong> は HTTP.sys の域外メモリ読み取りで、<strong>「iis2bleed」</strong>とも呼ばれる。認証なしにメモリ上の情報を取得されるおそれがある。メーカーは CVSS 7.5 と評価するが、研究者は特定構成でマシンキーを窃取してコード実行に至るとして運用環境のスコアを 9.8 と評価している。</li>
+<li>対策は 12 月の月例セキュリティ更新（<strong>.NET Framework と Windows の双方</strong>）の適用。インターネット公開の IIS を優先。未適用で公開していたサーバは、更新後に侵害の有無を確認し、あわせて暗号鍵やパスワードの更新を実施することが推奨される。</li>
+</ul>
+
+<h3>Apache HTTP Server 2.4.72 公開 — 14件の脆弱性に対処、mod_http2 のヒープ破壊で任意コード実行（CVE-2026-137827、CVSSv3.1 9.8 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical 1件</span> ／ <span class="badge-high">Important 4件</span> ／ 中 4件 ／ 低 5件（計14件）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-137827（mod_http2 同期処理不備）ほか CVE-2026-130807（mod_ssl UAF）／CVE-2026-121991／CVE-2026-138782・141404（DoS）／CVE-2026-106165・128881（競合状態）</td></tr>
+<tr><th>影響</th><td>Apache HTTP Server 2.4.72 より前の 2.4 系</td></tr>
+<tr><th>出典</th><td>Apache Software Foundation（2026-12-09）／Security NEXT 2026/12/10</td></tr>
+</table>
+<ul>
+<li>最重要の <strong>CVE-2026-137827</strong> は、HTTP/2 を処理するモジュール「mod_http2」の同期処理不備。複数リクエストを並行処理する際にヒープメモリが破壊され、異常終了や<strong>任意のコード実行</strong>につながるおそれがある。HTTP/2 を有効化し、クライアント IP に対し DNS 逆引きを行う構成が影響を受ける。</li>
+<li><strong>CVE-2026-130807</strong> は mod_ssl の Use After Free。HTTP/2 接続でリクエスト処理中に TLS のプロトコルエラーが生じた場合、<strong>認証なしに任意のコード実行</strong>のおそれがある。<strong>CVE-2026-121991</strong> は未検証のクライアント証明書が受理されアクセス制御を回避されるおそれ。<strong>CVE-2026-106165／128881</strong> は競合状態によりクライアント証明書認証・Basic 認証・Digest 認証を回避されるおそれ。</li>
+</ul>
+
+<h3>Cisco「Secure Email Gateway」にコードインジェクション — 細工メールで root 権限のコマンド実行、すでに悪用確認（CVE-2026-131530）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（アドバイザリ重要度。CVSSv3.1 ベーススコアは 6.5）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-131530（AsyncOS スパム対策エンジンのコードインジェクション）</td></tr>
+<tr><th>影響</th><td>Cisco Secure Email Gateway の AsyncOS、スパム対策エンジン 3.13.3-118 より前</td></tr>
+<tr><th>出典</th><td>Cisco セキュリティアドバイザリ（2026-12-09）／米 CISA KEV／Security NEXT 2026/12/10</td></tr>
+</table>
+<ul>
+<li>メールヘッダの解析処理に不備があり、<strong>設定に関わらず細工したメールでコードを注入し、OS 上で root 権限により任意のコマンドを実行</strong>できる。個々の脆弱性の重要度は最大でも「中」とされるが、組み合わせることで root 権限を取得されるおそれがあるとして、アドバイザリの重要度は最高位「クリティカル」とされた。</li>
+<li>12 月以降に悪用が確認されており、CISA の KEV にも追加。対策は 3.13.3-118 以降への更新で、同バージョンで一連の攻撃経路を遮断したとしている。</li>
+</ul>
+
+<h3>SAP 2026年12月の月例更新 — 新規アドバイザリ34件、Critical 7件。Commerce Cloud・BTP Kyma の認可不備は CVSS 10.0（CVE-2026-120171／CVE-2026-120164）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical 7件</span>（うち CVSSv3.1 10.0 が2件）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-120171（SAP Commerce Cloud yForms 認可不備、10.0）／CVE-2026-120164（SAP BTP Kyma Runtime API ゲートウェイの認可回避、10.0）／CVE-2026-120166（Cloud SDK for JS）／CVE-2026-120172・120161（HANA／Web Dispatcher のメモリ破壊）</td></tr>
+<tr><th>影響</th><td>SAP Commerce Cloud、SAP BTP Kyma Runtime、SAP Cloud SDK for JavaScript、SAP HANA、SAP Web Dispatcher ほか</td></tr>
+<tr><th>出典</th><td>SAP Security Patch Day - December 2026（2026-12-08）／Security NEXT 2026/12/10</td></tr>
+</table>
+<ul>
+<li>新規セキュリティアドバイザリ 32 件と GitHub セキュリティアドバイザリ 2 件の計 34 件を公開。うち 7 件を最高位「クリティカル」と評価した。</li>
+<li><strong>CVE-2026-120171</strong>（フォーム作成機能 yForms の認可チェック不備）と <strong>CVE-2026-120164</strong>（BTP Kyma Runtime の API ゲートウェイで認可を回避）はいずれも CVSS 基本値 <strong>10.0</strong>。ほかにも Cloud SDK for JavaScript のコードインジェクションや、HANA・Web Dispatcher のメモリ破壊などが修正されている。パッチ適用が強く推奨される。</li>
+</ul>
+
+<h3>Node.js にセキュリティ更新 — 脆弱性17件を修正、HTTP/2 の UAF や TLS の証明書検証不備（CVE-2026-143941〜143943・143948）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High 4件</span> ／ 中 12件 ／ 低 1件（Critical なし）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-143941（HTTP/2 UAF）／CVE-2026-143942（TLS 1.2 再ネゴシエーション）／CVE-2026-143943（IPv6 と証明書の照合不備）／CVE-2026-143948（暗号処理）</td></tr>
+<tr><th>影響</th><td>Node.js 26.15.0／24.24.0／22.24.0 より前の各系列</td></tr>
+<tr><th>出典</th><td>Node.js December 2026 Security Releases（2026-12-09）／Security NEXT 2026/12/10</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-143941</strong> は HTTP/2 でファイルを応答送信する機能における Use After Free で、認証不要でリモートからサービス拒否が可能。<strong>CVE-2026-143942</strong> は TLS 1.2 の再ネゴシエーションにおけるクライアント証明書検証の不備で、特定構成では正規クライアントになりすまされるおそれ。<strong>CVE-2026-143943</strong> は IPv6 アドレスと証明書の照合不備で、サーバ偽装・盗聴・改ざんにつながる。</li>
+<li>あわせて依存コンポーネント（OpenSSL／llhttp／undici／zstd）も更新されている。修正版は 26.15.0／24.24.0／22.24.0。</li>
+</ul>
+
+<h3>SailPoint「IdentityIQ」に認可回避の脆弱性 — パストラバーサルで保護機構を回避（CVE-2026-85253、CVSSv3.1 8.8 High）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（8.8）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-85253（認可処理を回避できるパストラバーサル）</td></tr>
+<tr><th>影響</th><td>SailPoint IdentityIQ 8.5p2／8.4p4／8.3p5／8.2p7 まで、およびそれ以前の系列</td></tr>
+<tr><th>出典</th><td>SailPoint セキュリティアドバイザリ（2026-12-02）／Security NEXT 2026/12/10</td></tr>
+</table>
+<ul>
+<li>アイデンティティ管理製品 IdentityIQ に、認可処理を回避できるパストラバーサルの脆弱性。サポート対象バージョン向けに修正プログラム「IIQSR-991」が提供され、今後のアップデートにも修正が取り込まれる予定。</li>
+</ul>
+
+<h3>米 CISA、悪用確認済みの脆弱性6件を KEV に追加 — Linux カーネル（BPF）や F5、Meta の SNS アプリなど</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">悪用確認済み（KEV）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-142748（.NET）／CVE-2026-52910（Linux カーネル BPF）／CVE-2026-131530（Cisco Secure Email Gateway）ほか計6件</td></tr>
+<tr><th>影響</th><td>.NET Framework、Linux カーネル、Cisco、F5 のネットワーク機器、Meta の SNS アプリなど</td></tr>
+<tr><th>出典</th><td>米 CISA KEV（2026-12-09）／Security NEXT 2026/12/10</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-52910</strong> は Linux カーネルの BPF 処理における競合状態で、解放後のメモリを使用してローカルで権限を昇格されるおそれ。ほかにも F5 のネットワーク機器や Meta の SNS アプリに関する脆弱性が追加されている。該当製品は優先的に対応が求められる。</li>
+<li>あわせて JVN は 12-09、<strong>orjson の複数のヒープベースバッファオーバーフロー</strong>（JVNVU#94173034、CERT/CC VU#691395）を公開した。細工した入力で境界外書き込みに至るおそれがある。</li>
+</ul>
+
+<h3>開発ツールの動向（Claude Code／OpenClaw／Hermes Agent）</h3>
+<table class="cve-table">
+<tr><th>ツール</th><td>状況</td></tr>
+<tr><th>Claude Code</th><td><strong>v2.1.345</strong> を公開（2026-12-10）。サンドボックスの管理設定 <code>sandbox.allowManagedExcludedCommandsOnly</code> を追加し、コマンド除外を管理者のみに限定可能とした。ほか、<code>permissions.webFetchAllowRulesSkipAsk</code>、自動モードがスキル・コマンド・エージェントのフックによる承認を無視する変更、モデル選択・権限まわりの多数の修正を含む。セキュリティ特化ではないが、権限・サンドボックス管理の修正を含む。</td></tr>
+<tr><th>OpenClaw</th><td><strong>2026.12.9-beta.3</strong>（pre-release、2026-12-10）を公開。デバイスセットアップコードを管理者のみが作成可能に、保存済み自動化・CLI スクリプトが実行者本来の権限・サンドボックスロールを保持するよう修正。安定版の最新は 2026.12.6。認可・サンドボックスまわりの強化を含む。</td></tr>
+<tr><th>Hermes Agent</th><td><strong>v1.0.0+canary.20261210T065530Z</strong>（pre-release、2026-12-10）を公開。プラグインの明示的なインストール能力に対する同意を有効化前に検証するよう変更（セキュリティ関連）。アップデートチャネル選択やバンドル移行、ゲートウェイ所有権チェックの堅牢化を中心に多数を修正。</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">上記のほか、対象期間内に該当スタック（Next.js／Java／Python／Django／Hono／GCP／AWS／Azure／React／SpringBoot）に直接関連する重大な新規セキュリティ情報は確認されませんでした。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>大創産業（DAISO）商品取寄システムへの不正アクセス — 顧客情報 26万6,080件が流出、管理者権限を取得（2026-12-09 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>大創産業（100円ショップ「DAISO」）</td></tr>
+<tr><th>発生</th><td>2026-11-30 に店舗取り寄せ受付システムで一時的なアクセス障害、調査で不正アクセスが判明</td></tr>
+<tr><th>規模</th><td>顧客情報 26万6,080件（2021-02-18〜2026-11-30 の取寄せ申込者。氏名・電話番号・注文内容、一部にメールアドレス）</td></tr>
+</table>
+<ul>
+<li>第三者がシステムの<strong>管理者権限を取得</strong>し、顧客の個人情報を閲覧・取得した。被害拡大を防ぐため 12-01 に同システムを停止し、12-03 に個人情報保護委員会へ報告。対象顧客へ順次連絡する。</li>
+<li>店舗の営業や通信販売サイト「ダイソーネットストア」「ダイソーオンラインショップ」への影響は否定している。</li>
+</ul>
+
+<h3>広南病院（仙台市）看護部サイトの問い合わせフォーム侵害 — 利用者 約124人の個人情報が流出（2026-12-10 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>広南病院（宮城県仙台市）</td></tr>
+<tr><th>発生</th><td>2026-10-30 に不審な問い合わせメールの集中を確認、調査で第三者アクセスの形跡が判明</td></tr>
+<tr><th>規模</th><td>約124人（氏名・住所・電話番号・生年月日・性別・メールアドレス・卒業校名・問い合わせ内容など）</td></tr>
+</table>
+<ul>
+<li>看護部サイトの問い合わせフォーム利用者に関する個人情報が流出。アクセス経路を遮断し、攻撃元からの通信もブロックした。警察・個人情報保護委員会・厚生労働省へ報告済み。</li>
+<li>医療情報システムなどへの影響は確認されておらず、病院業務は平常どおり。対象者へ順次メールで連絡する。</li>
+</ul>
+
+<h3>千葉県立高校7校でメールアカウントに不正アクセス — 教職員・生徒のアカウントから約48万通の迷惑メール送信（2026-12-09 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>千葉県（県立高校7校）</td></tr>
+<tr><th>発生</th><td>2026-10-16 に生徒アカウントの送信不具合を確認、同月19日に追加の不正利用を確認</td></tr>
+<tr><th>規模</th><td>教職員1人・生徒6人の計7アカウント。28万7,251件の宛先へ48万5,446件の迷惑メールを送信</td></tr>
+</table>
+<ul>
+<li>海外からの生徒アカウントへのアクセスを遮断し、侵害されたアカウントの利用を停止。迷惑メールの送信先を特定して個別に注意喚起を実施した。</li>
+<li>調査の結果、<strong>個人情報の流出は確認されていない</strong>としている。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
