@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-10 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-10 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは <strong>v2.1.340</strong>（2026-12-09 07:10 JST 公開）です。同日公開の v2.1.340 では、管理設定に <code>lockedEffortLevel</code> が追加され、組織単位でエフォートレベルを固定できるようになりました。ほかに Vertex AI を利用する組織向けの <code>/login</code> での Google サインイン、accept edits モードでの <code>mv</code> 実行前確認、macOS 15 以降での computer use のバックグラウンド動作、self-hosted runner の設定読み込みに関する破壊的変更などが含まれています。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog</a></p>
+
+<h2>🤖 Hermes Agent — canary.20261209T065445Z-v1.0.0</h2>
+<p>2026-12-09 17:08 JST 公開。ドキュメント基盤の刷新と、エージェントのリプライ境界・コンパクション処理に関する修正が中心のカナリアリリースです。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>ドキュメント基盤の刷新</strong>: Docusaurus を廃止し、Fumadocs と Next.js による構成へ移行。</li>
+  <li><strong>アップデート処理の改善</strong>: <code>__pycache__</code> の掃除後にチェックアウト済みバイトコードを事前コンパイルするように。</li>
+  <li><strong>プラグイン選択の厳密化</strong>: 完全一致キーでの選択、有効化時の同意取得、プロバイダ読み込みの fail-closed 化。</li>
+  <li><strong>Gateway</strong>: Codex app-server 経由のディスパッチでバックグラウンドコンパクションのトリガーを転送。別エンドポイント起動時にプロファイルの認証情報ピンを解除。</li>
+</ul>
+<h3>🐛 主な修正</h3>
+<ul>
+  <li>マルチ行リプライをコンパクション後も全行保持し、返信アンカーの照合を最新リプライ領域に限定（#166356）。</li>
+  <li>全サマリ経路が HTTP 5xx で失敗した場合にコンテキスト圧縮を中断するように。</li>
+  <li>STT: API キーが環境変数由来のとき <code>stt.openai.base_url</code> を尊重。</li>
+  <li>Slack: コマンド引数内のユーザーグループハンドルを不活性なまま保持。</li>
+  <li>セキュリティ: ドキュメントアプリの <code>dompurify</code> を 3.4.17 から 3.5.0 へ更新（GHSA-hrxw-jjj6-2g2j, high）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261209T065445Z-v1.0.0">リリースノート</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.7</h2>
+<p>対象期間内に3件のリリースが公開されました。<strong>v2026.12.6</strong>（2026-12-09 14:44 JST 公開、5,134 コミット・3,422 PR・217 コントリビュータの大型リリース）、<strong>v2026.12.9-beta.2</strong>（2026-12-10 08:49 JST 公開、プレリリース）、そして最新の <strong>v2026.12.7</strong>（2026-12-10 08:57 JST 公開）です。</p>
+<h3>🔧 新機能・改善（v2026.12.7）</h3>
+<ul>
+  <li><strong>SQLite 3.55 対応</strong>: 新しい SQLite ランタイム上で FTS5 インデックス付きデータベースの起動が再び可能に（#216358）。</li>
+  <li><strong>システムサービス更新の復旧</strong>: 更新後にサービスが起動しない場合、以前のパッケージへ自動で戻す（#215144）。</li>
+  <li><strong>バックアップ</strong>: コミット済みの Codex データをバックアップに保持（#216213）。</li>
+  <li><strong>プラグインリロード中のターン継続</strong>: リロードが Gateway の受理済みターンを中断しなくなりました（#213470）。</li>
+  <li><strong>Automation の再開</strong>: データベースロック解除後の再開、再起動を跨ぐワンショット再試行、未配信アラートのキュー保持。</li>
+  <li><strong>モバイル</strong>: iOS／Android アプリで、Gateway が別マシン上にあってもコールバック URL を貼らずに Google AI Ultra へサインイン可能に（#210556）。</li>
+</ul>
+<h3>🐛 主な修正（v2026.12.7 / beta.2）</h3>
+<ul>
+  <li>Slack の Agent View 会話がバッチで混ざらないよう分離。WhatsApp グループの承認が送信者制限に従うように。</li>
+  <li>拒否された書き込みツールが暗黙に <code>apply_patch</code> を許可しないよう修正（beta.2）。</li>
+  <li>ブランチからの Git 再インストール時に未 push コミットを保持（beta.2, #216574）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">OpenClaw Releases</a></p>
+
+<h2>🐋 Orca — v1.4.302</h2>
+<p>対象期間内にデスクトップ版3件が公開されました。<strong>v1.4.300</strong>（2026-12-09 12:59 JST 公開）、<strong>v1.4.301</strong>（2026-12-09 19:01 JST 公開）、最新の <strong>v1.4.302</strong>（2026-12-10 05:08 JST 公開）です。モバイルの <strong>android-v0.0.76</strong> も 2026-12-09 16:10 JST に公開されています（プレリリース）。</p>
+<h3>🔧 新機能・改善（v1.4.302）</h3>
+<ul>
+  <li><strong>チャット途中でのエージェント切替</strong>: コンポーザーのエージェントピッカーで会話を別エージェントへ移行。返信中の切替は順番待ちとなり、承認設定も引き継がれます。</li>
+  <li><strong>ターミナルの自動アカウント切替</strong>: Claude のターミナル／ターミナルワーカーが利用上限に達すると数秒で切替を開始し、続きから再開。</li>
+  <li><strong>ボットの side chat 整理</strong>: 7日間アイドルの side chat を自動クローズ（履歴は保持）。ボット削除時にチャット・グループホーム・worktree も掃除。</li>
+  <li><strong>リモートホストの MCP サインイン</strong>: ブラウザで完結するように。</li>
+  <li><strong>チャット履歴サイズの可視化</strong>: Settings &gt; Agents で保存チャットの使用容量を表示し、5GB 超過で整理設定を提案。</li>
+  <li><strong>UX</strong>: WSL 移動プロンプトの明確化、タブ名のインライン変更、Workspace Cleanup が squash／rebase マージ済み PR のローカルブランチも削除。</li>
+</ul>
+<h3>🐛 主な修正（v1.4.300 / v1.4.301）</h3>
+<ul>
+  <li>ブラウザからの履歴・Cookie・拡張・保存ログインを一括インポートするダイアログを追加（v1.4.300）。</li>
+  <li>iOS でタッチスクロールが再び動作、アプリ復帰時の再接続バナー点滅を解消（v1.4.300）。</li>
+  <li>ボット切替時に、開いていた side chat／スレッドへ戻るように（v1.4.301）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases">Orca Releases</a></p>
+
+<h2>⚡ Next.js</h2>
+<p><strong>v16.6.0-canary.11</strong> が 2026-12-10 08:44 JST に公開されました（プレリリース）。安定版の新規リリースは対象期間内には確認されていません。</p>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases">Next.js Releases</a></p>
+
+<h2>☁️ AWS</h2>
+<ul>
+  <li><strong>AWS Quick（プレビュー）</strong>: 音声で対話できる新機能が公開（2026-12-10 03:44 JST）。</li>
+  <li><strong>Amazon Redshift</strong>: 複数ウェアハウスにまたがるフェデレーテッド権限設定を簡素化（2026-12-10 03:06 JST）。</li>
+  <li><strong>AWS Transform</strong>: モダナイズ済み .NET アプリケーションの検証機能を追加（プレビュー、2026-12-10 02:00 JST）。</li>
+  <li><strong>AWS Workload Credentials Provider</strong>: AWS Secrets Manager のリージョンフェイルオーバーに対応（2026-12-09 17:00 JST）。</li>
+  <li><strong>Amazon RDS for SQL Server</strong>: BYOM のメジャーバージョンアップグレードと Developer Edition スナップショット復元に対応（2026-12-09 17:00 JST）。</li>
+</ul>
+<p>🔗 <a href="https://aws.amazon.com/about-aws/whats-new/recent/">AWS What's New</a></p>
+
+<p class="empty-notice"><strong>Azure / GCP</strong>（Azure の更新フィードが取得できず、GCP は対象期間内の公式アップデートを確認できませんでした）、<strong>React</strong>（最新は v19.3.1、2026-10-15 公開）、<strong>Python / Django / Java / Spring Boot / Hono / Claude API・SDK</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
