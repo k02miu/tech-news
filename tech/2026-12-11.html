@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-11 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-11 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.345 / v2.1.341</h2>
+<p>対象期間内に <strong>v2.1.345</strong>（2026-12-11 07:11 JST 公開）と <strong>v2.1.341</strong>（2026-12-10 09:09 JST 公開）の2件がリリースされました。v2.1.345 はワークフロー再開、企業向けサインイン、OpenTelemetry の拡充が中心です。</p>
+
+<h3>🔧 新機能・改善（v2.1.345）</h3>
+<ul>
+  <li><strong>ワークフローの再開</strong>: 失敗・中断したワークフローを <code>/workflows</code> で <code>p</code> キーから再開可能に。完了済みのエージェントは再実行されません。</li>
+  <li><strong>全画面でのテキスト選択</strong>: 開始位置をクリックし終点を Shift+クリックで範囲選択（Shift クリックを端末が引き渡す場合）。</li>
+  <li><strong>購読者向けの Fast モード通知</strong>: Fast モードが利用クレジットを消費する旨を起動時と <code>/fast</code> で表示。</li>
+  <li><strong>モデル自動切替</strong>: 暗号解析目的と判定されたメッセージでは Fable 5.2 → Fable 5.1、Opus 5.5 → Opus 5 へ自動で切り替え。</li>
+  <li><strong>企業向けサインイン</strong>: <code>/login</code> に Workforce Identity（Vertex AI）と Microsoft Entra ID（Foundry）を追加し、gcloud／az の手順を置き換え。</li>
+  <li><strong>管理設定の追加</strong>: <code>permissions.webFetchAllowRulesSkipAsk</code>（許可済みサイトを確認なしで取得）と <code>sandbox.allowManagedExcludedCommandsOnly</code>（サンドボックス除外コマンドを管理者のみに限定）。</li>
+  <li><strong>フック／テレメトリ</strong>: tool・permission・Stop フックへ <code>model</code> と <code>context_window.context_window_size</code> を渡すように。OpenTelemetry にはプロバイダ非依存の <code>canonical_model</code>、リクエスト単位のコストとコンテキスト長、プラグイン読み込み失敗イベントを追加。</li>
+  <li><strong>Bedrock / Vertex</strong>: リージョン設定とモデルの不整合、<code>[1m]</code> 指定の一部欠落について警告を表示。</li>
+  <li><strong>VSCode 連携</strong>: 直近のターミナルコマンドと出力の参照、開いているタブの一覧取得ツールを追加（権限ルールで毎回確認もしくは無効化可能）。</li>
+</ul>
+
+<h3>🔄 主な変更（v2.1.345）</h3>
+<ul>
+  <li>プランモードは Explore／Plan エージェントの利用を Claude 自身が判断し、方針が不明瞭なときだけ提案するように。</li>
+  <li>質問への回答後、同じ返信で予定していた他のアクションは実行せず、回答を踏まえて再判断。</li>
+  <li><code>/release-notes</code> を <code>/changelog</code> に改称（旧名も有効）。前回更新以降の差分表示と検索に対応。</li>
+  <li><code>claude login</code> / <code>claude logout</code> は <code>claude auth login</code> / <code>claude auth logout</code> を案内するように。</li>
+  <li>auto モードはスキル・コマンド・エージェントのフックによる承認を無視。サンドボックス化された Bash も通常コマンドと同じ審査対象に。</li>
+  <li>破壊的変更: 無効な値を持つ管理 <code>sandbox</code> 設定は無視されず、コマンド制限や起動停止を引き起こす可能性（<code>claude doctor</code> で大半を検出）。</li>
+  <li>[Claude Tag] Slack 上の Claude Tag が Team／Enterprise プランで一般提供（GA）に。</li>
+</ul>
+
+<h3>🔧 新機能・改善（v2.1.341）</h3>
+<ul>
+  <li><strong><code>customHeadersHelper</code></strong>: 短命トークンを要求するゲートウェイ向けに、モデルリクエストへ HTTP ヘッダを付与するコマンドを設定可能に。</li>
+  <li><strong>self-hosted runner</strong>: <code>--health-host 127.0.0.1</code>、オーケストレータの <code>/readyz</code>、モデルリクエスト拒否とセッション解放のメトリクスを追加。</li>
+  <li><strong>Remote Control</strong>: claude.ai/code の Changes ペインに「Compare against」を追加し、push 済みコミットを別ブランチと比較可能に。</li>
+  <li><strong>サンドボックスの既定値変更</strong>: サンドボックス化コマンドは保存済みの SSH・クラウド認証情報を既定で読まなくなりました（<code>sandbox.filesystem.allowRead</code> で個別許可）。</li>
+  <li><strong>フォルダ信頼</strong>: デモモードとバックグラウンドセッションでもフォルダ信頼を確認。未信頼のサブモジュール等の worktree 利用時も確認。</li>
+  <li><strong><code>claude -p</code></strong>: 別アカウント／API キーのセッションを引き継ぐ前に停止（<code>--allow-account-switch</code> で許可）。</li>
+</ul>
+
+<h3>🐛 主な修正（v2.1.341）</h3>
+<ul>
+  <li>Windows: <code>PreToolUse</code> フックがバックスラッシュを二重化したコマンドを Bash が拒否するように（<code>rm</code> の誤削除を防止）。</li>
+  <li>Windows: <code>.lnk</code> ショートカットやシステムファイルの書き込み・移動・削除前に確認。</li>
+  <li>VSCode: 権限プロンプト表示中もキーボードフォーカスがメッセージボックスに残るように。</li>
+  <li>ダイアログのキーヒントを小文字（<code>enter to confirm</code>）へ統一。旧表記を参照するスクリプトは要修正。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog</a></p>
+
+<h2>🤖 Hermes Agent — canary.20261210T065530Z-v1.0.0</h2>
+<p>対象期間内にカナリアリリースが2件公開されました。最新は <strong>canary.20261210T065530Z-v1.0.0</strong>（2026-12-10 16:49 JST 公開）、もう1件は <strong>canary.20261210T022429Z-v1.0.0</strong>（2026-12-10 12:21 JST 公開）です。安定版の最新は v1.0.0（2026-12-08 21:23 JST 公開）のままです。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>アップデートチャネル選択</strong>: Desktop で Webapp とリモートホスト向けに Stable／Canary／Main を選択可能に。</li>
+  <li><strong>ソースインストールからの移行</strong>: Desktop がソースインストールから離脱し、Stable バンドルをその場でアップグレード（HACORE-860）。</li>
+  <li><strong>プラグインの同意検証</strong>: プラグイン有効化前に、明示的なインストール能力への同意を検証するように。</li>
+  <li><strong>認証画面のブランディング</strong>: OAuth コールバックページを Nous Girl Portal Card デザインに。</li>
+  <li><strong>設定画面の整理</strong>: Portal の品質改善と、Settings › Machines／Hermes Market のツールバー整理（HADESK-624, HADESK-627）。</li>
+</ul>
+<h3>🐛 主な修正・内部改善</h3>
+<ul>
+  <li>one-home リゾルバ周りの環境変数ローダを整理。</li>
+  <li>リリース手順のハンドオフを並列化し、重複するマルチパート SHA-256 計算をスキップ。</li>
+  <li>Windows バンドルジョブで Defender の除外パス設定と MSIX バンドルの並列化によりビルド時間を短縮。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261210T065530Z-v1.0.0">リリースノート</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.8</h2>
+<p>対象期間内に2件のリリースが公開されました。最新は <strong>v2026.12.8</strong>（2026-12-11 06:49 JST 公開、115 PR・37 コントリビュータ）、プレリリースの <strong>v2026.12.9-beta.3</strong>（2026-12-11 03:01 JST 公開）です。v2026.12.8 はネイティブアプリ、アップデート、モデル、Web UI の信頼性改善を中心としたパッチリリースです。</p>
+<h3>🔧 新機能・改善（v2026.12.9-beta.3）</h3>
+<ul>
+  <li><strong>メモリ使用量の削減</strong>: 長いストリーミング応答、完了したエージェント実行、完了した Codex ターンが Gateway 上で多くのメモリを保持しなくなりました。</li>
+  <li><strong>大規模セッション一覧の応答性</strong>: セッション一覧とセッション探索が Gateway 上で快適に動作。</li>
+  <li><strong>アプリプレビューの分離</strong>: アプリケーションプレビューが Gateway から独立。</li>
+  <li><strong>セキュリティ</strong>: デバイスセットアップコードを作成できるのは管理者のみに。</li>
+  <li><strong>サブエージェント</strong>: バッチが完全な回答を返し、子が実行中でも親チャットを継続可能。MCP ツールが追加情報を求めた際に入力フォームを表示。</li>
+</ul>
+<h3>🐛 主な修正（v2026.12.8）</h3>
+<ul>
+  <li><strong>Web UI</strong>: Solid 2.0.5 への更新で Control UI のチャットタブが CPU 100% で凍結し Gateway 接続が切れる問題を修正（#215200）。添付保存中の再接続でメッセージが欠落・停滞する問題も修正（#207495）。</li>
+  <li><strong>アップデート</strong>: systemd 管理の Gateway 再起動直後に始めた更新が、起動時の DB マイグレーションで即失敗する問題を修正（#216504）。Linux の npm シェル更新が Doctor で停止する問題も解消（#215340）。</li>
+  <li><strong>バックアップ</strong>: Codex ランタイム稼働中に Windows のバックアップが <code>EBUSY</code> で失敗する問題を修正（#215985）。</li>
+  <li><strong>Control UI アクセス</strong>: トークン欠落時に実行すべきコマンドを正しく案内し、シークレット変更後にブラウザがロックアウトされないように（#215028, #216050）。</li>
+  <li><strong>チャット履歴</strong>: Involving me フィルタでピン留め子チャットの検索が失敗した場合に復旧するように（#216583）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">OpenClaw Releases</a></p>
+
+<h2>🐋 Orca — v1.4.304</h2>
+<p><strong>v1.4.304</strong>（2026-12-10 14:35 JST 公開）が対象期間内の最新リリースです。Codex と Antigravity のターミナルでのアカウント自動切替、ボット単位のモデル指定、worktree の既定ホスト設定が中心です。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Codex／Antigravity の自動アカウント切替</strong>: 利用上限に達したターミナルとターミナルワーカーが自動で次のアカウントへ移行。待機中は即座に、実行中はターン終了時に切り替え、途中から再開します。</li>
+  <li><strong>ボットごとのモデル・エフォート指定</strong>: Bot Settings でチャットと同じピッカーから設定可能に。<code>orca bot set</code> でも変更でき、ボットが新しいボットを提案する際にモデルとエフォートを推奨できます。</li>
+  <li><strong>worktree の既定ホスト</strong>: Settings › General › Workspaces に「Default host for new worktrees」を追加し、ペアリング済み Orca サーバー／SSH ホスト／ローカルを既定に指定可能。</li>
+  <li><strong>ページのフィット表示</strong>: ブラウザメニューのトグルで、狭い分割ペインにページを縮小表示。リサイズ時も維持され、サイトごとに記憶されます。</li>
+  <li><strong>利用状況の拡充</strong>: Grok Build 2.0、Z.ai、BigModel Team Coding Plans、Cursor の統合 2.x CLI に対応。Kimi はトークン更新を跨いで利用量を保持し、アカウント一覧にリセット時刻を表示。</li>
+  <li><strong>モバイル</strong>: リモート／ヘッドレス Orca のペアリング QR コードを発行し、追加済み端末をそこで管理可能に。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.304">リリースノート</a></p>
+
+<h2>🔧 その他のトピック</h2>
+<h3>⚡ Next.js — v16.5.1</h3>
+<ul>
+  <li><strong>v16.5.1</strong>（2026-12-10 23:06 JST 公開）: バックポートのみのパッチリリース。Go ルート診断とプロキシパッケージングの修正、Ubuntu 26.04 での node-file-trace 依存インストール修正、同梱 Next.js SDK の Go モジュール検証修正、v16.5.0 以降のドキュメント修正を含みます。</li>
+  <li>canary は v16.6.0-canary.11（2026-12-10 08:44 JST 公開）が最新で、ナビゲーション時のスクロールターゲット化や Turbopack のキャッシュシード改善などが進行中です。</li>
+</ul>
+<h3>🔥 Hono — v5.0.1</h3>
+<ul>
+  <li>2026-12-10 16:18 JST 公開。<code>LinearRouter</code> で正規表現パラメータの後にリテラル接尾辞を置く形（<code>/:id{[0-9]+}.json</code>）や、<code>RegExpRouter</code>／<code>PatternRouter</code> で <code>^</code> 始まりの正規表現パラメータなど、従来は黙って受理されていた不正なルート形状が <code>UnsupportedPathError</code> を投げるように。既定の <code>hono</code>／<code>hono/quick</code> は <code>TrieRouter</code> にフォールバックするため影響なし。<code>hono/tiny</code> や各ルーター直接利用時は起動時に例外となります。</li>
+</ul>
+<h3>☁️ AWS</h3>
+<ul>
+  <li><strong>Amazon Neptune が NeptuneMemory を発表</strong>（2026-12-11 02:07 JST）: AI エージェント向けのオープンソース永続メモリ。</li>
+  <li><strong>AWS Advanced Rust Driver Wrapper が GA</strong>（2026-12-11 04:00 JST）。</li>
+  <li><strong>Amazon SES の Autonomous Replies</strong>（2026-12-10 17:00 JST）: AI によるメール会話を実現。CloudFront の VPC origins は TLS リスナー付き NLB に対応（2026-12-10 14:30 JST）。</li>
+</ul>
+<h3>☁️ Google Cloud</h3>
+<ul>
+  <li>2026-12-10 のリリースノートで、AlloyDB for PostgreSQL の「Stable recall」が PostgreSQL 17 以降でプレビュー提供開始。Scann の AUTO モードと SQ8／FLAT 量子化の MANUAL モードに対応し、目標リカバリ率でスキャンを早期終了します。Apigee Edge for Public Cloud の Edge UI 更新も同日開始。</li>
+</ul>
+<p class="empty-notice"><strong>Azure</strong>（公式更新フィードを取得できず確認不可）、<strong>React</strong>（最新は v19.3.1、2026-10-14 公開）、<strong>Python / Django / Spring Boot</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
