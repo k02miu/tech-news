@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-12 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-12 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>Microsoft「IIS」に新たな脆弱性 — 定例外パッチを公開、ASP.NET フォーム認証環境で未認証のリモートコード実行、悪用確認済み（CVE-2026-105519）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（MS評価・CVSSv3.1 8.1）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-105519（パス処理の不備によるリモートコード実行）</td></tr>
+<tr><th>影響</th><td>Windows Server 2025／2022／2019／2016、Windows 11／Windows 10。ASP.NET のフォーム認証を利用し、設定によりアクセスを制限している IIS アプリケーション</td></tr>
+<tr><th>出典</th><td>Microsoft MSRC（2026-12-10）／米 CISA KEV（2026-12-09）／Security NEXT 2026/12/11</td></tr>
+</table>
+<ul>
+<li>マイクロソフトは現地時間2026年12月10日、<strong>定例外</strong>で IIS の脆弱性 <strong>CVE-2026-105519</strong> に対処するセキュリティアドバイザリを公開した。パスの処理における不備に起因し、ASP.NET のフォーム認証を利用し設定でアクセスを制限しているアプリケーションで、<strong>認証を要することなくリモートからコードを実行</strong>されるおそれがある。</li>
+<li>CVSSv3.1 基本値は 8.1 だが、同社は重要度を4段階中もっとも高い「<strong>緊急（Critical）</strong>」とレーティング。12月8日の月例セキュリティ更新を適用済みでも別途対応が必要で、情報公開と<strong>悪用が確認</strong>されている。</li>
+<li>米 CISA は KEV に登録し、連邦機関に対し脆弱性対応に加えて <strong>12月13日</strong>までの侵害状況の確認などを求めた。インターネット公開の IIS は優先的に対応が推奨される。</li>
+</ul>
+
+<h3>Fortinet「FortiManager」「FortiAnalyzer」に複数脆弱性 — 管理インタフェースの認証回避など Critical 3件、うち1件は悪用確認（CVE-2026-147577／CVE-2026-149137／CVE-2026-149136）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical 3件</span>（CVSSv3.1 9.8／9.8／9.1）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-147577（管理インタフェースの認証処理不備、9.8・悪用確認）／CVE-2026-149137（クラスタリングのパストラバーサル、9.8）／CVE-2026-149136（OFTP の認証処理不備、9.1）</td></tr>
+<tr><th>影響</th><td>FortiManager／FortiAnalyzer</td></tr>
+<tr><th>出典</th><td>Fortinet PSIRT（2026-12-09、FG-IR-26-290／292〜295）／米 CISA KEV／Security NEXT 2026/12/11</td></tr>
+</table>
+<ul>
+<li>Fortinet は現地時間2026年12月9日、両製品に関するセキュリティアドバイザリ5件を公開し、うち3件が「クリティカル」相当とされた。</li>
+<li><strong>CVE-2026-147577</strong> は管理インタフェースの認証処理の不備で、細工した HTTP リクエストにより認証を回避しコード・コマンドを実行されるおそれ（CVSSv3.1 9.8、<strong>悪用確認済み</strong>で米 CISA KEV に登録）。</li>
+<li><strong>CVE-2026-149137</strong> はクラスタリング機能のパストラバーサルで、認証を必要とせずコード・コマンドを実行されるおそれ（9.8）。<strong>CVE-2026-149136</strong> は通信プロトコル「OFTP」の認証処理の不備で、OFTP ポートに対する認証を回避される（9.1）。</li>
+</ul>
+
+<h3>F5「BIG-IP APM」に深刻な脆弱性 — 未認証でリモートコード実行、悪用を確認（CVE-2026-145717）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（CVSSv3.1 9.8／CVSSv4.0 9.3）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-145717（VDI プロファイルに関連する脆弱性）</td></tr>
+<tr><th>影響</th><td>BIG-IP APM が有効かつ「VDI プロファイル」が設定された構成（BIG-IP 21／17 ブランチ）</td></tr>
+<tr><th>出典</th><td>F5 セキュリティアドバイザリ K000163963（2026-12-09）／Security NEXT 2026/12/11</td></tr>
+</table>
+<ul>
+<li>F5 は現地時間2026年12月9日、アクセス管理製品「BIG-IP Access Policy Manager（APM）」の脆弱性 <strong>CVE-2026-145717</strong> に対処するアドバイザリを公開した。APM が有効で VDI プロファイルが設定されている場合に影響し、<strong>認証を必要とせずリモートから攻撃者の用意したコードを実行</strong>されるおそれがある。</li>
+<li>同社は <strong>悪用を確認</strong>しており、侵害を受けた機器の情報をもとに侵害指標（IoC）を公開。ただし攻撃者が痕跡を消去している可能性があるとして、IoC がすべての侵害機器で見つかるとは限らないと注意を呼びかけている。BIG-IP 21／17 ブランチ向けにホットフィックスが提供された。</li>
+</ul>
+
+<h3>F5 の AI セキュリティ製品「AI Guardrails」「AI Red Team」に SSRF — 悪用確認、CISA KEV 追加（CVE-2026-144435）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv4.0 8.5／CVSSv3.1 6.5）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-144435（ウェブインタフェースのサーバサイドリクエストフォージェリ）</td></tr>
+<tr><th>影響</th><td>F5 AI Guardrails／F5 AI Red Team（10.160.5.1 で修正）</td></tr>
+<tr><th>出典</th><td>F5 セキュリティアドバイザリ K000163962（2026-12-09）／米 CISA KEV／Security NEXT 2026/12/11</td></tr>
+</table>
+<ul>
+<li>F5 は現地時間2026年12月9日、定例外で AI セキュリティ製品2製品のウェブインタフェースにおける「サーバサイドリクエストフォージェリ（SSRF）」<strong>CVE-2026-144435</strong> を明らかにした。高い管理権限を持つ攻撃者が、同製品を経由してローカルネットワーク上の HTTP サービスへアクセスできるおそれがある。</li>
+<li>すでに<strong>悪用が確認</strong>されており、米 CISA は同日、同脆弱性を KEV に追加した。信頼できないユーザーのアクセス権限を取り消す以外に有効な緩和策はないとし、修正版への更新が求められる。</li>
+</ul>
+
+<h3>Palo Alto Networks「PAN-OS」に複数の脆弱性 — SAML 署名検証不備で未認証 DoS、悪用を観測（CVE-2026-0342／CVE-2026-0343）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv4.0 8.3）</span>（対応緊急度は最高）／認証後 RCE</td></tr>
+<tr><th>CVE</th><td>CVE-2026-0342（SAML 署名検証不備によるサービス拒否）／CVE-2026-0343（認証後のリモートコード実行）</td></tr>
+<tr><th>影響</th><td>PA シリーズ／VM シリーズのファイアウォール、一元管理製品 Panorama</td></tr>
+<tr><th>出典</th><td>Palo Alto Networks セキュリティアドバイザリ（2026-12-09）／Security NEXT 2026/12/11</td></tr>
+</table>
+<ul>
+<li><strong>CVE-2026-0342</strong> は SSO 等に用いる SAML 認証機能の署名検証不備で、GlobalProtect や管理インタフェースで SAML 認証を利用している場合に、細工した SAML レスポンスにより<strong>認証不要でサービス拒否（DoS）</strong>を生じさせる。ファイアウォールから内部サービスへ不正なリクエストを送信させられ、繰り返し悪用されると再起動しメンテナンスモードへ移行するおそれがある。CVSSv4.0 8.3、同社は対応の緊急度を4段階中最高として早急な対応を求めている。</li>
+<li><strong>CVE-2026-0343</strong> は認証後のリモートコード実行。<strong>悪用を試みる攻撃</strong>も観測されており、修正版が順次提供されている。</li>
+</ul>
+
+<h3>GitLab に脆弱性30件 — パイプラインの認可不備など High 2件、19.6.3／19.5.10／19.4.12 で修正（CVE-2026-109113／CVE-2026-137111）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High 2件</span>（8.5／7.6）／ 中 22件 ／ 低 6件（Critical なし）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-109113（マージリクエストのパイプライン認可不備、8.5）／CVE-2026-137111（保護ブランチ・タグでのパイプライン実行、7.6）</td></tr>
+<tr><th>影響</th><td>GitLab Community Edition（CE）／Enterprise Edition（EE）の 19.6.3／19.5.10／19.4.12 より前</td></tr>
+<tr><th>出典</th><td>GitLab Patch Release（2026-12-09）／Security NEXT 2026/12/11</td></tr>
+</table>
+<ul>
+<li>GitLab は2026年12月9日、<strong>19.6.3／19.5.10／19.4.12</strong> をリリースし、30件の脆弱性に対処した。<strong>CVE-2026-109113</strong> はマージリクエストのパイプラインにおける認可処理の不備で、特定条件下では保護ブランチ向けのシークレットや Runner にアクセスできる状態のコードを実行できる。<strong>CVE-2026-137111</strong> は複合 ID のトークンを持つ認証済み攻撃者が、サービスアカウントに許可されない保護ブランチ・タグでパイプラインを実行できる。</li>
+<li>ほか、セキュリティスキャンの強制実行の回避、ポリシー強制ジョブの改変、クライアント証明書認証の回避、AI 支援機能「GitLab Duo」の認可処理の不備など中22件・低6件を修正。早急なアップデートが求められる。</li>
+</ul>
+
+<h3>開発ツールの動向（Claude Code／OpenClaw／Hermes Agent）</h3>
+<table class="cve-table">
+<tr><th>ツール</th><td>状況</td></tr>
+<tr><th>Claude Code</th><td><strong>v2.1.346</strong> を公開。macOS 向けに <code>sandbox.allowNewRepositories</code> を追加（サンドボックス内コマンドでプロジェクト内に git リポジトリを複製・作成可能に）。<code>claude mcp get</code> がシークレットヘッダや環境変数の値を <code>[REDACTED]</code> で隠すよう変更、自動モードが <code>PreToolUse</code>／<code>PermissionRequest</code> フックが実行するスクリプトへの編集を確認するよう変更、Linux サンドボックスの書き込み挙動の修正など多数を修正。</td></tr>
+<tr><th>OpenClaw</th><td><strong>2026.12.9</strong>（安定版、2026-12-11 公開）をリリース。2,752 コミット・1,745 PR を含む大型リリース。プレリリースの <strong>2026.12.9-beta.3</strong> で、デバイスセットアップコードを管理者のみが作成可能に、保存済み自動化・CLI スクリプトが実行者本来の権限・サンドボックスロールを保持するよう修正（認可・サンドボックスまわりの強化）。</td></tr>
+<tr><th>Hermes Agent</th><td><strong>v1.0.2</strong>（安定版、2026-12-11 公開）をリリース。全プラットフォームのデスクトップビルド（macOS／Windows／Linux AppImage、Microsoft Store、Docker、CLI）を同梱。v1.0.1 には <code>hermes import</code> の復元パス制限やバックアップ・インポートの堅牢化を含む。ドキュメントサイトの <code>dompurify</code> セキュリティ更新（GHSA-hrxw-jjj6-2g2j）もこの系列に含まれる。</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">上記のほか、対象期間内に該当スタック（Next.js／Java／Python／Django／Hono／GCP／AWS／Azure／React／SpringBoot）に直接関連する重大な新規セキュリティ情報は確認されませんでした。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>テレビ朝日 — 業務システムが第三者による侵害、個人情報を含む情報が外部流出の可能性（2026-12-08 判明）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>テレビ朝日</td></tr>
+<tr><th>発生</th><td>2026-12-08 に第三者が業務システムへアクセスしたことを確認</td></tr>
+<tr><th>状況</th><td>個人情報を含む一部情報が外部に流出した可能性。放送への影響は 12-10 時点で確認されず</td></tr>
+</table>
+<ul>
+<li>同社によれば、2026年12月8日に第三者が業務システムにアクセスしたことを確認し、外部からの通信を遮断して関係するシステムを停止した。外部協力のもと調査を進めるなかで、<strong>個人情報を含む一部情報が外部に流出した可能性</strong>があることが判明した。</li>
+<li>個人情報保護委員会などの関係機関へ報告済み。同社を装った連絡などへの注意を呼びかけている。放送への影響については12月10日の時点で確認されていないとしている。Security NEXT 2026/12/11。</li>
+</ul>
+
+<h3>全国銀行協会「全国銀行個人信用情報センター」— サイバー攻撃、約12万4,000人の個人情報が流出の可能性（2026-12-09 検知）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>全国銀行協会（全国銀行個人信用情報センター）</td></tr>
+<tr><th>発生</th><td>2026-12-09 にインターネット経由の「本人申告」「本人開示」受付システムで侵害を検知</td></tr>
+<tr><th>規模</th><td>約12万4,000人（本人申告 約11万2,000人＋本人開示 約1万2,000人）</td></tr>
+</table>
+<ul>
+<li>全国銀行協会は、全国銀行個人信用情報センターの関連システムがサイバー攻撃を受け、個人情報が外部に流出した可能性があると明らかにした。2026年9月14日以降にインターネット経由で「本人申告」を申し込んだ約11万2,000人、および「本人開示」を申し込んだ約1万2,000人、あわせて<strong>約12万4,000人</strong>の個人情報が流出したおそれがある。</li>
+<li>氏名・住所・生年月日・電話番号・メールアドレス、一部利用者の勤務先名や勤務先電話番号などが対象。「本人開示」の申込者のうち<strong>約8,000人</strong>については、借入情報などを含む「登録情報開示報告書」も対象としている。Security NEXT 2026/12/11。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
