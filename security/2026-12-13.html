@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-13 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-13 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>OpenClaw 2026.12.12-beta.2（2026-12-12 公開、pre-release）— 権限・サンドボックス・ペアリング・コマンド承認まわりを強化</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td>情報（CVE なし・セキュリティ関連の修正を含む）</td></tr>
+<tr><th>影響</th><td>OpenClaw（セルフホスト型 AI アシスタント）</td></tr>
+<tr><th>出典</th><td>GitHub Releases <code>v2026.12.12-beta.2</code>（commit a8d0e08、2026-12-12 18:34 UTC 公開）</td></tr>
+</table>
+<ul>
+<li>2026-12-12 に公開されたプレリリース。安定版の最新は 2026.12.9 ですわ。</li>
+<li><strong>エージェント権限</strong>：MCP クライアントを付与済みツールに限定、Claude／Cursor にスキル許可リストを適用、Codex 再開やネイティブモデル選択時にデバイス・チャット権限を尊重、利用不可のツールを CLI グラントから除外。</li>
+<li><strong>サンドボックス権限</strong>：ホストアクセスを持つ新規 Podman サンドボックスに同意を要求、OpenShell 作成ポリシーをオペレータ管理下に、Doctor 修復済みの安全バイナリを stdin 専用に。</li>
+<li><strong>サインイン・ペアリング</strong>：ペアリング済みデバイス削除時にブートストラップ資格情報を失効、明示的なオーナーペアリングを要求、Gmail webhook のセットアップトークンをマスク、オンボーディング時に参照 API キーを検証。</li>
+<li><strong>コマンド承認</strong>：パッケージマネージャのコマンドを安全バイナリと見なさず、承認を要求するよう変更。<strong>セキュリティチェック</strong>では、モデルのツールアクセス・HTTP ツール・Gateway 認証制限・インラインサンドボックス資格情報・公開 Funnel 露出に関する警告を強化。</li>
+</ul>
+
+<h3>Hermes Agent v1.0.3（2026-12-12 公開）— v1.0.2 以降の約372 PR をまとめたパッチリリース、セキュリティ特化の記載なし</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td>情報（セキュリティ特化の記載・CVE なし）</td></tr>
+<tr><th>影響</th><td>Hermes Agent（デスクトップ／CLI／Docker／Hermes Cloud）</td></tr>
+<tr><th>出典</th><td>GitHub Releases <code>v1.0.3</code>（commit 0d11464、2026-12-12 20:35 UTC 公開）</td></tr>
+</table>
+<ul>
+<li>2026-12-12 20:35 UTC（JST 12-13 05:35）公開の安定版。v1.0.2 以降の約372 PR・1,660 non-merge コミットをまとめたパッチリリースで、各チャネル（デスクトップ・Microsoft Store・CLI・Docker・Hermes Cloud）向けに提供。網羅的なリリースノートは v1.1.0 で公開予定。</li>
+<li>Windows アプリ（v1.0.0〜v1.0.2）で、バックグラウンド Gateway 稼働中に in-app 更新が失敗する問題（エラー 0x80073D02）を修正。本リリース以降、in-app 更新が Gateway 自身を排出するようになりました。</li>
+<li>CVE 付番やセキュリティ特化の記載はありません。更新は CLI なら <code>hermes update</code>、Docker／Hermes Cloud は <code>nousresearch/hermes-agent:stable</code>。</li>
+</ul>
+
+<hr>
+<p class="empty-notice">Next.js／Java／Python／Django／Hono／GCP／AWS／Azure／React／SpringBoot に直接関連する新規セキュリティ情報は、本対象期間では確認されませんでした。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>楽天証券 — 委託先「KARTE」への不正アクセスで最大約163万2,000件の情報漏えい（2026-12-10 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>楽天証券</td></tr>
+<tr><th>内容</th><td>外部委託先プレイドが提供するマーケティングツール「KARTE」への第三者による不正アクセス（2026-11-13 発生）に伴い、ハッシュ化された部店・お客様コードが最大約6.4万件、年代・年齢・性別・生年月・登録情報の最終変更日が最大約156.8万件漏えい。報道では合算で最大約163万2,000件。</td></tr>
+<tr><th>補足</th><td>住所・メールアドレス・電話番号・ログインID・パスワード・取引に必要な情報は対象外。11-17 に公表された楽天証券自身への不正アクセスとは別事案。プレイドの調査では KARTE 連携で影響を受けた企業は570社。個人情報保護委員会へ報告済み。</td></tr>
+<tr><th>出典</th><td>楽天証券（2026-12-10）／プレイド（2026-11-20）／サイバーセキュリティ.com（2026-12-11）</td></tr>
+</table>
+
+<h3>学研ホールディングス「Gakken ID」— 不正アクセスで最大262万5,279件の個人情報漏えい（2026-12-10 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>学研ホールディングス（運営：学研プロダクツサポート）</td></tr>
+<tr><th>内容</th><td>2026-12-09、グループ共通 ID「Gakken ID」のポータルサイトがシステムの脆弱性を突かれ不正アクセスを受領。未成年を含む最大262万5,279件の氏名・生年月日・性別・住所・電話番号・メールアドレスが漏えい。パスワードは漏えいしていないとしています。</td></tr>
+<tr><th>補足</th><td>ポータルサイトと Gakken ID を使うグループ各社のサービスサイトを停止。グループ9社の関連サービスに影響。個人情報保護委員会へ報告済み。パスワード変更と不審な連絡への注意を呼びかけ。</td></tr>
+<tr><th>出典</th><td>学研ホールディングス（2026-12-10）／サイバーセキュリティ.com（2026-12-10）</td></tr>
+</table>
+
+<h3>東京電力エナジーパートナー — 社外サービスへの不正アクセス、最大約91万5,976件の漏えい可能性（2026-12-09 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>東京電力エナジーパートナー</td></tr>
+<tr><th>内容</th><td>「くらしサポートサイト」で利用する社外サービスが第三者による不正アクセスを受領。漏えいを確認したのは顧客ID・サービスID・設置機器情報・設置先住所の1,257件で、漏えいの可能性は最大91万5,976件に上ります。</td></tr>
+<tr><th>補足</th><td>2026-12-06 未明に異常を検知しサーバを隔離、関連 Web サービスを一部停止。12-08 に個人情報保護委員会へ報告し、12-09 に公表。クレジットカード情報・口座情報は保持しておらず漏えいの可能性はないとしています。サイトは停止中で再開時期は未定。</td></tr>
+<tr><th>出典</th><td>東京電力エナジーパートナー（2026-12-09）／サイバーセキュリティ.com（2026-12-10）</td></tr>
+</table>
+
+<h3>東急パワーサプライ — 料金計算システムへの不正アクセスとみられる通信を検知し11サービスを停止（2026-12-09 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>東急パワーサプライ</td></tr>
+<tr><th>内容</th><td>料金計算システムで不正アクセスとみられる通信を検知し、家庭向け・法人向けの計11のサービス・窓口区分を停止。顧客情報への影響は調査中です。</td></tr>
+<tr><th>補足</th><td>同日、東京電力エナジーパートナー・北陸電力送配電も顧客向け IT システムのセキュリティ事案を公表。12-03 には中部電力ミライズ・大阪ガスも不正アクセス事案を公表しており、エネルギー分野で同種の事案が相次いでいます。</td></tr>
+<tr><th>出典</th><td>東急パワーサプライ（2026-12-09）／サイバーセキュリティ.com（2026-12-11）</td></tr>
+</table>
+
+<h3>東建コーポレーション — ランサムウェア被害で中間決算の発表を延期、日程未定（2026-12-10 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>東建コーポレーション（東証プライム）</td></tr>
+<tr><th>内容</th><td>2026-10-27 に受けたランサムウェア攻撃により、社内 PC 端末・アカウント管理基盤・仮想化環境・基幹データベースが暗号化され稼働停止。バックアップデータの一部も破壊。2027年4月期第2四半期の決算発表を延期（延期後の日程は未定）。</td></tr>
+<tr><th>補足</th><td>11-12 の続報で個人情報（氏名・住所・電話番号・生年月日）の外部流出の形跡を確認。カード情報の流出や二次被害は確認されていません。半期報告書の提出期限延長申請も準備。</td></tr>
+<tr><th>出典</th><td>東建コーポレーション（2026-12-10）／サイバーセキュリティ.com（2026-12-11）</td></tr>
+</table>
+
+<h3>カーブスホールディングス — 委託先「i-entry」の不正アクセスで最大32万8,453件の漏えいのおそれ（2026-12-09 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>カーブスホールディングス（子会社カーブスジャパン）</td></tr>
+<tr><th>内容</th><td>広告問い合わせ情報の管理を委託するスカラコミュニケーションズのフォームシステム「i-entry」への不正アクセスにより、広告に問い合わせた人のカタカナ氏名・電話番号・郵便番号・住所・性別・メールアドレス、最大32万8,453件が漏えいしたおそれ。</td></tr>
+<tr><th>補足</th><td>同じ「i-entry」の被害は利用企業8社に波及し、シグマ 79,798件、ジャックスが最大48,521件を公表。スカラコミュニケーションズは10月にも「i-ask」への不正アクセスを公表しており、再発防止に取り組むなかでの再度の事案。同社は12-04 に不正アクセスを遮断し、i-entry の全環境を停止。</td></tr>
+<tr><th>出典</th><td>カーブスホールディングス（2026-12-09）／スカラコミュニケーションズ（2026-12-08）／サイバーセキュリティ.com（2026-12-10）</td></tr>
+</table>
+
+<h3>カインズ — 「CAINZ Reform」への不正アクセスで1万7,127件の漏えいの可能性（2026-12-10 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>カインズ</td></tr>
+<tr><th>内容</th><td>リフォーム情報サイト「CAINZ Reform」が 12-05〜12-07 に第三者による不正アクセスを受領。施工事例の紹介を承諾した顧客1万7,127件のメールアドレス・会員番号・郵便番号・実施店舗コード・工事種別・施工事例の写真・工事予定日・受注金額が漏えいした可能性（メールアドレスは7,174件）。</td></tr>
+<tr><th>補足</th><td>氏名・住所・電話番号・クレジットカード情報・施工図面の漏えいは確認されていません。12-07 から当該システムを緊急停止し、個人情報保護委員会へ報告。便乗したフィッシングへの注意を呼びかけています。</td></tr>
+<tr><th>出典</th><td>カインズ（2026-12-10）／サイバーセキュリティ.com（2026-12-11）</td></tr>
+</table>
+
+<h3>出光興産 — カーシェア「idemitsuオートシェア」への不正アクセスで2,997件（2026-12-09 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>出光興産</td></tr>
+<tr><th>内容</th><td>カーシェアサービス「idemitsuオートシェア」が不正アクセスを受領。会員情報1,523件と、会員が緊急連絡先として登録した人の情報1,474件、あわせて2,997件が漏えい。氏名（ふりがな）・生年月日・性別・住所・電話番号・メールアドレス・運転免許証番号・緊急連絡先情報が対象で、一部はクレジットカードのブランド名とカード番号の下4桁も含まれます。</td></tr>
+<tr><th>補足</th><td>2026-11-29 に不審なアクセスを検知し、12-03 からサービスを一時停止。11月には「idemitsu カーメンテ予約」でも不正アクセス（2,517件）が公表されています。</td></tr>
+<tr><th>出典</th><td>出光興産（2026-12-09）／NHK（2026-12-10）／サイバーセキュリティ.com（2026-12-11）</td></tr>
+</table>
+
+<h3>日本サッカー協会「JFA Passport」— 約250万件の個人情報が漏えいのおそれ（2026-12-09 第4報）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>日本サッカー協会（JFA）</td></tr>
+<tr><th>内容</th><td>2026-10-17 に確認された第三者による攻撃について第4報を公表。窃取された認証情報等により、一定条件下で JFA ID 会員の情報を閲覧・取得できる状態にあったとし、約250万件の個人情報について漏えいの可能性を否定できないと判断しました。</td></tr>
+<tr><th>補足</th><td>対象は氏名・生年月日・都道府県・KICKOFF システムの資格・登録情報。アプリ利用者は会員証の顔写真や利用履歴、登録選手は選手登録情報・顔写真も対象。クレジットカード情報・メールアドレス・ログインパスワードは含まれず、実際の取得・漏えいは未確認。個人情報保護委員会へ速報済み。</td></tr>
+<tr><th>出典</th><td>日本サッカー協会（2026-12-09）／サイバーセキュリティ.com（2026-12-09）</td></tr>
+</table>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
