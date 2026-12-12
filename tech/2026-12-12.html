@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-12 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-12 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 対象期間内の新規リリースなし</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは <strong>v2.1.345</strong>（2026-12-11 07:11 JST 公開）です。v2.1.345 はワークフロー再開、企業向けサインイン（Workforce Identity／Microsoft Entra ID）、OpenTelemetry の拡充を中心とした更新です。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog</a></p>
+
+<h2>🤖 Hermes Agent — v1.0.2 / v1.0.1</h2>
+<p>対象期間内に安定版が2件公開されました。<strong>v1.0.2</strong>（2026-12-11 17:05 JST 公開）と <strong>v1.0.1</strong>（2026-12-11 09:41 JST 公開）です。v1.0.2 は v1.0.1 で漏れていたデスクトップビルドを補完するパッチリリースで、CLI・Store・Docker と同じバージョンで各プラットフォームのデスクトップ版が揃いました。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>全プラットフォームのデスクトップビルド</strong>: macOS（.dmg／.zip）、Windows（x64・arm64・ユニバーサル）、Linux AppImage（x64・arm64）、Microsoft Store 版、Docker、CLI が同一バージョンで提供。<code>.dmg</code>／<code>.exe</code> から導入したデスクトップ版は v1.0.2 へ自己更新します。</li>
+  <li><strong>MCP インストールの統一</strong>: ステータス表示・無効化・削除を Desktop／TUI／従来 CLI で共通の操作体系に（v1.0.1）。</li>
+  <li><strong>更新チャネル選択</strong>: Webapp とリモートホスト向けに Stable／Canary／Main のピッカーを追加（v1.0.1）。</li>
+  <li><strong>バックアップとインポート</strong>: <code>hermes import</code> はメモリプロバイダがプロファイル外に保持するファイルを、そのプロバイダが宣言したパスのみ復元。2回実行が必要な理由の表示と、<code>--keep-host</code> が置換したファイルの正確な undo ポイントを保持します。</li>
+  <li><strong>Nix</strong>: NixOS モジュールがコンテナモード設定の root 所有コピー経由で home を解決し、起動時の <code>HERMES_HOME</code> が起動条件どおりに判定されるように。</li>
+  <li><strong>ゲートウェイ</strong>: <code>gateway.api_port</code> でプライベートリスナーのポートを固定可能に（v1.0.1）。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>Desktop</strong>: チャット切替時のちらつき・コンポーザのアンマウント・スクロール位置の飛びを解消。</li>
+  <li><strong>Desktop</strong>: ライブ音声入力の書き起こしを波形の上に表示。Portal の Simple コントロールが再び操作可能に。サインアウト状態の Webapp タブでサインイン画面の下にメッセージボックスが残る問題を修正。</li>
+  <li><strong>ドキュメントサイト</strong>: Fumadocs と Next.js で再構築し、dompurify のセキュリティ更新（GHSA-hrxw-jjj6-2g2j）を適用。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases">Hermes Agent Releases</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.9</h2>
+<p><strong>v2026.12.9</strong>（2026-12-12 06:59 JST 公開）がリリースされました。信頼性・セットアップ・更新・セキュリティ修正を中心に、Control UI とエージェントランタイムへ4つの実用的な改善を加えたフルリリースです。対象範囲は 2,752 コミット、貢献記録上は 1,745 プルリクエスト、201 アカウントがクレジットされています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>ローカルアプリページと常設ポータル</strong>: 既存のローカル Web ツールやダッシュボードを OpenClaw のフルページとして開き、サイドバーに固定リンクを置けるように。Gateway 再起動後の自動再オープンも任意で指定できます（アプリ自体の起動や状態保持は行いません）。</li>
+  <li><strong>コマンド待機中のステアリング</strong>: ローカル／サンドボックスのコマンド、子タスク、computer wait の待機中に、実行中のコマンドを止めずに新しい指示を送信可能に。リモートノードなど中断不可の呼び出しは対象外です。</li>
+  <li><strong>プラグイン設定後のリクエスト継続</strong>: Control UI のレコメンドカードからプラグイン導入や MCP サインインを完了すると、領収書で止まらず元のリクエストをそのチャットで継続します（Settings／CLI からの導入は対象外）。</li>
+  <li><strong>委譲ワーカーへの質問</strong>: 委譲先のワーカーが回答や手作業を必要としたとき、要求元チャットのコンポーザ上にプロンプトを表示し、チャットを切り替えずに回答・再開できます。</li>
+  <li><strong>Web UI</strong>: 数式の組版表示、ナビゲーション・検索・Usage 表示の整理、Apps ディレクトリのカードレイアウト改善。</li>
+  <li><strong>ローカルモデル設定</strong>: バンドルされた <code>llmman</code> 接続に対するガイド付きセットアップとモデル検出を追加。手動設定のモデルは優先順位を維持し、Ollama のモデル別サーバー指定にも対応。</li>
+</ul>
+
+<h3>🔄 主な変更（要マイグレーション）</h3>
+<ul>
+  <li><strong>コンパクションの挙動変更</strong>: 組み込みのセッションコンパクションが、以前の要約を繰り返し短縮する方式から、境界付きの正確な引用と履歴ポインタを持つ9セクションのタスク状態チェックポイントを更新する方式に変更されました。モデル生成の状態は保持履歴と許可ツールに依存するベストエフォートです。</li>
+  <li>既定およびエージェント単位のコンパクション設定、<code>contextLimits.postCompactionMaxChars</code>、組み込みプロバイダ側コンパクション引数、旧プラグインのコンパクション export／登録ヘルパーが廃止されました。<code>openclaw doctor --fix</code> で移行できますが、Doctor による設定変更はコードを戻しても自動では元に戻りません。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>Linux インストーラ</strong>: 意図的に停止した systemd Gateway の再起動、カスタムサービスポートの破棄、<code>OPENCLAW_PROFILE</code> のみで指定されたプロファイルでのアップグレード確認漏れを修正。検証時は CLI ヘルスチェックで Gateway の ready を確認してから RPC チェックを実行します。</li>
+  <li><strong>初回セットアップ／サインイン</strong>: 検証済みプロバイダ認証情報が未適用のままになる問題、Host Desktop 無効時に空のピッカーが出る問題、ペアリングのオフライン表示、<code>openclaw status --json</code> の設定欠落理由などを修正。</li>
+  <li><strong>ブラウザサインイン</strong>: Gateway シークレット変更後にブラウザがロックアウトされる問題を回避し、Cookie を使わない MCP／モデルプロバイダのコールバックを復旧。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.9">OpenClaw v2026.12.9</a></p>
+
+<h2>🐋 Orca — v1.4.306 / v1.4.305</h2>
+<p>対象期間内に2件リリースされました。最新は <strong>v1.4.306</strong>（2026-12-12 06:29 JST 公開）、前日には <strong>v1.4.305</strong>（2026-12-11 19:03 JST 公開）が公開されています。</p>
+
+<h3>🔧 新機能・改善（v1.4.306）</h3>
+<ul>
+  <li><strong>新モデルの自動反映</strong>: 従来は 6.3-Astra のような新モデルの表示に最大6時間かかっていましたが、モデルピッカーを開いた際に15分ごとに Codex のモデル一覧を再取得するようになり、新規リリースのモデルが数分で表示されます（#64564）。</li>
+  <li><strong>OpenCode のモデル一覧</strong>: 15分より古い一覧はオンデマンドで再取得し、設定変更なしにプロバイダ追加モデルが反映されます（#64135）。</li>
+</ul>
+
+<h3>🔧 新機能・改善（v1.4.305）</h3>
+<ul>
+  <li><strong>予測入力</strong>: 低速な SSH・リモートホスト上のターミナル向けに予測入力を追加。</li>
+  <li><strong>動画フレームへの注記</strong>: チャット返信内の動画フレームに注記でき、各時点の画像としてエージェントへ送信されます。</li>
+  <li><strong>GitLab マージリクエスト</strong>: スマートフォンアプリの PR パネルで GitLab MR を扱えるように。</li>
+</ul>
+
+<h3>🐛 主な修正（v1.4.306）</h3>
+<ul>
+  <li>Windows ARM64 は本リリースでも 1.4.305 のまま据え置きです。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases">Orca Releases</a></p>
+
+<h2>☁️ AWS — Bedrock で GPT-6.3 Astra が一般提供開始</h2>
+<p>対象期間内の主な発表です。</p>
+<ul>
+  <li><strong>Amazon Bedrock</strong>: OpenAI GPT-6.3 Astra が一般提供（GA）に。2026-12-12 03:54 JST 発表。</li>
+  <li><strong>Amazon S3 Vectors</strong>: サーバーアクセスログに対応（2026-12-11 23:00 JST）。</li>
+  <li><strong>Amazon Aurora DSQL</strong>: CDC ストリーム向け AWS CloudFormation をサポート（2026-12-12 01:56 JST）。</li>
+  <li><strong>Amazon RDS for SQL Server / Oracle</strong>: 追加ストレージボリュームでクロスリージョン自動バックアップに対応（2026-12-12 00:58 JST）。</li>
+  <li><strong>AWS Network Load Balancer</strong>: QUIC Connection ID Encryption をサポート（2026-12-11 17:00 JST）。</li>
+  <li><strong>AWS IAM</strong>: ロールマネージャを無効化した全アカウントへ、無料の未使用アクセスアナライザを拡大（2026-12-11 17:00 JST）。</li>
+</ul>
+<p>🔗 <a href="https://aws.amazon.com/about-aws/whats-new/recent/">AWS What's New</a></p>
+
+<h2>☁️ Google Cloud — Bigtable のインメモリ層が GA</h2>
+<p>2026-12-11 付のリリースノートより。</p>
+<ul>
+  <li><strong>Bigtable</strong>: インメモリ層が一般提供（GA）に。ハイブリッドストレージ構成の一部として、サブミリ秒の読み取りレイテンシと高スループットを提供し、トラフィック急増に備えた独立した垂直スケーリングが可能です。Enterprise Plus エディション限定。</li>
+  <li><strong>Cloud Build</strong>: 認可脆弱性 CVE-2026-126056 を修正。</li>
+  <li><strong>Gemini Enterprise Agent Platform</strong>: Agent Gateway for cross-cloud 0.1.2-preview（限定プレビュー）にセキュリティ更新（glibc 系 CVE 群を解決）。</li>
+  <li><strong>Apigee Edge for Public Cloud</strong>: 2026-12-11 21:00〜22:00 PT（2026-12-12 14:00〜15:00 JST）に管理／コントロールプレーンの緊急メンテナンスを予定。管理 UI・管理 API・新規プロキシ配備などが一時利用不可となります（稼働中プロキシへのランタイム呼び出しは影響なし）。</li>
+</ul>
+<p>🔗 <a href="https://cloud.google.com/release-notes">Google Cloud Release Notes</a></p>
+
+<h2>⚡ Next.js — 16.6 系は canary 継続</h2>
+<p>対象期間内に安定版のリリースは確認されませんでした。最新安定版は <strong>v16.5.1</strong>（2026-12-10 23:06 JST 公開）です。16.6 系は <code>v16.6.0-canary.12</code>（2026-12-11 09:22 JST）から <code>v16.6.0-canary.15</code>（2026-12-11 22:30 JST）まで canary が進行しています。</p>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases">Next.js Releases</a></p>
+
+<p class="empty-notice"><strong>React</strong>（最新は v19.3.1、2026-10-14 公開）、<strong>Django</strong>（最新は 6.1.4／6.0.11／5.2.20、いずれも 2026-12-02 公開）、<strong>Python</strong>、<strong>Java / Spring Boot</strong>、<strong>Hono</strong>（最新は v5.0.1、2026-12-10 公開）、<strong>Azure</strong>（最新の更新は 2026-12-09 付）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
