@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-14 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-14 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>Hono v5.0.2／v4.13.26 — AWS Lambda アダプタが Host ヘッダを検証せずリクエスト URL に取り込む問題を修正（2026-12-12 公開）</h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Web フレームワーク「Hono」の AWS Lambda 連携アダプタ。対象は applications で <code>@hono/aws-lambda</code>／<code>@hono/lambda-edge</code> を利用する構成。v4.13.26 および v5.0.2 で修正（アダプタは 1.0.3）。</td></tr>
+<tr><th>内容</th><td>AWS Lambda アダプタが受信した <code>Host</code> ヘッダを検証せずにそのままリクエスト URL へ取り込んでいた。信頼できない値の Host ヘッダにより、ホスト偽装や生成 URL の誤り、ホストヘッダ攻撃につながるおそれがある。</td></tr>
+<tr><th>対応</th><td>Hono v4.13.26／v5.0.2 または <code>@hono/aws-lambda</code> 1.0.3 以降へ更新する。</td></tr>
+<tr><th>出典</th><td>Hono GitHub Releases（2026-12-12）</td></tr>
+</table>
+
+<h3>Python — NVD 2026-12-13 登録分より Celery・pypiserver の脆弱性 <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151068" target="_blank" rel="noopener noreferrer">CVE-2026-151068</a>（CVSSv3.1 8.2 High）— 分散タスクキュー Celery の 5.7.0 まで。<code>celery/backends/couchdb.py</code> の <code>CouchBackend.__init__()</code> で設定を破棄して平文で送信する問題。</td></tr>
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151067" target="_blank" rel="noopener noreferrer">CVE-2026-151067</a>（CVSSv3.1 8.7 High）— Python パッケージリポジトリ pypiserver 2.4.3 まで。<code>handle_rpc()</code> で資源消費に上限がなく、未認証でリソースを枯渇させられる（DoS）。</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-13 登録）</td></tr>
+</table>
+
+<h3>Hermes Agent canary.20261213T065224Z-v1.0.3（2026-12-13 公開）— 改善のみ、セキュリティ特化の記載なし</h3>
+<table class="cve-table">
+<tr><th>内容</th><td>デスクトップ版のウィンドウ名表示の改善などが中心。セキュリティに関連する修正の記載はない。安定版は v1.0.3（2026-12-12）のまま。</td></tr>
+<tr><th>出典</th><td>NousResearch/hermes-agent GitHub Releases</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">Claude Code（最新 v2.1.346）および OpenClaw（最新 v2026.12.12-beta.2）は、本対象期間内にセキュリティに関連する新規リリースは確認されませんでした。また、本対象期間内に JVN・JPCERT/CC の新規脆弱性アドバイザリの公表はありませんでした（休日のため）。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>国税庁 —「不審な通信」を検知し6サイトを一時停止、3日ぶりに再開。「電子入札システム」は停止継続（2026-12-09 停止・12-12 再開）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>国税庁</td></tr>
+<tr><th>概要</th><td>国税庁は「不審な通信」を検知し、2026-12-09 23:00ごろから「国税庁ホームページ」「e-Taxホームページ」など6サイトの公開を一時停止。「路線価」「公売」「審判所」「税大」の各ホームページを含む6サイトについて、緊急点検の完了と安全性の確認を受け、同年12-12 19:00ごろに運用を再開した。一方で「公売ホームページ」内の「電子入札システム」は引き続き停止中。</td></tr>
+<tr><th>漏えい</th><td>報道によれば、同システムから5人の氏名・住所、227人分のメールアドレスが漏えいしたという。</td></tr>
+<tr><th>出典</th><td>ITmedia NEWS（2026-12-14 07:01）、国税庁告知</td></tr>
+</table>
+
+<h3>全日本空輸（ANA）—「不正アクセスの試み」を検知し ANA マイレージクラブ会員サービスを一時停止、航空貨物の受付も停止（2026-12-13 発表）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>全日本空輸（ANA／ANAホールディングス）</td></tr>
+<tr><th>概要</th><td>ANA は2026-12-13、一部システムで「不正アクセスの試み」を確認したとして、「ANA マイレージクラブ」会員向けサービスの利用を一時停止した。会員情報の保護を最優先とする予防的措置とし、復旧のめどは未定。オンラインチェックインや航空券の予約は会員サイト・ANA アプリからログアウトした状態で操作するよう求めている。特典航空券やアップグレードなどの新規予約・変更・払戻は不可。国内貨物便も荷物の受付を一時停止し、日本郵便・ヤマト運輸・佐川急便などに影響が及んだ。</td></tr>
+<tr><th>出典</th><td>ITmedia NEWS（2026-12-14 06:47）、NHK、朝日新聞</td></tr>
+</table>
+
+<h3>ウォンテッドリー（Wantedly）— 不正アクセスで全サービスを一時停止（2026-12-13 確認・発表）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>ウォンテッドリー（東証グロース上場）</td></tr>
+<tr><th>概要</th><td>2026-12-13 10:32ごろに不正アクセスを確認し、14:08に被害拡大防止のため全サービスを停止した。停止したのは求人マッチング「Wantedly」のほか、名刺管理アプリ「Wantedly People」、採用管理システム「Wantedly Hire」、企業向けツール群「Engagement Suite」、転職AIエージェント「Mendy」。個人情報・機密情報への影響は調査中で、安全を確認できるまでサービスを停止するとしている。</td></tr>
+<tr><th>出典</th><td>ITmedia NEWS（2026-12-14 07:24）、CNET Japan</td></tr>
+</table>
+
+<h3>西松屋 — サイバー攻撃で最大約214万件の個人情報漏えいのおそれ（2026-12-11 公表・12-13 続報）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>西松屋チェーン</td></tr>
+<tr><th>概要</th><td>会員情報 最大約214万件が漏えいしたおそれがあることが明らかになった。子どもの性別・生年月、出産予定月などの情報も含まれ、退会者にも影響が及ぶ。クレジットカード情報は含まれないとしている。</td></tr>
+<tr><th>出典</th><td>日本経済新聞（2026-12-11）、セキュリティ対策Lab（2026-12-13）</td></tr>
+</table>
+
+<h3>ソースネクスト — 不正アクセスで最終報告、情報流出は約2,251万9,986件（2026-12-13 公表）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>ソースネクスト</td></tr>
+<tr><th>概要</th><td>会員情報を管理するシステムへの不正アクセスについて最終報告を行い、情報流出件数は2,251万9,986件であることを明らかにした。2023年から会員情報が取得可能な状態となっていたという。パスワードが平文で流出した件については、委託先による無断の変更が原因であるとしている。</td></tr>
+<tr><th>出典</th><td>INTERNET Watch（2026-12-13）、CNET Japan</td></tr>
+</table>
+
+<h3>ローツェ — 中国子会社がランサムウェア攻撃を受け業務システムを停止、同日中に復旧（2026-12-13 判明）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>ローツェ（半導体・FPD 関連の製造装置メーカー）</td></tr>
+<tr><th>概要</th><td>中国子会社がランサムウェア攻撃を受けた。バックアップを用いて、発覚した当日に業務システムを復旧した。情報流出の有無については調査中としている。</td></tr>
+<tr><th>出典</th><td>セキュリティ対策Lab（サイバーセキュリティ.com、2026-12-13）</td></tr>
+</table>
+
+<h3>HashiCorp — 社内の開発システムとクラウドサービスへの不正アクセスを検知、HCP Terraform に影響（2026-12-13 発表）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>HashiCorp（HCP Terraform を提供）</td></tr>
+<tr><th>概要</th><td>社内の開発システムおよびクラウドサービスへの不正アクセスを検知したと発表した。マネージドサービス「HCP Terraform」が影響を受け、サービスは停止が継続。顧客の一部に影響が及んでいることを確認している。同社は利用者に対し、設定や監視の強化を呼びかけている。</td></tr>
+<tr><th>出典</th><td>Publickey（2026-12-13）</td></tr>
+</table>
+
+<h3>欧州LCC — 英決済会社への不正アクセスで乗客57万人超の情報が流出（2026-12-13 報道）</h3>
+<table class="cve-table">
+<tr><th>概要</th><td>英国の決済会社が不正アクセスを受け、欧州の格安航空会社（LCC）の乗客57万人超の情報が流出したことが明らかになった。</td></tr>
+<tr><th>出典</th><td>ロイター（2026-12-13）</td></tr>
+</table>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
