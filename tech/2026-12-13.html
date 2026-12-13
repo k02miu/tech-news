@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-13 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-13 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.346</h2>
+<p><strong>v2.1.346</strong>（2026-12-12 09:09 JST 公開）がリリースされました。今回はサンドボックスの取り扱い拡張、OpenTelemetry の可観測性強化、セルフホストランナーの運用性改善が中心です。あわせて、機密値を出力しない方向への変更や、サンドボックス内での Claude Code 本体の読み取り専用化といった「安全側に倒す」変更が複数含まれます。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>sandbox.allowNewRepositories（macOS）</strong>: 有効にすると、サンドボックス内のコマンドがプロジェクト内で git リポジトリを clone または新規作成できるようになります。</li>
+  <li><strong>プラグイン削除時の警告</strong>: <code>claude plugin uninstall</code> と <code>/plugin</code> で、プラグインの保存済みオプションやシークレットが削除されていない可能性がある場合に警告と対処手順を表示。</li>
+  <li><strong>OTEL_LOG_SYSTEM_PROMPTS</strong>: カスタム／追記システムプロンプトを OpenTelemetry のトレーススパンに載せる環境変数（既定は無効）。</li>
+  <li><strong>OpenTelemetry スパンの拡充</strong>: <code>error.type</code>、リクエスト設定、ツール名をスパンに追加。失敗したターンはステータスが error になるため、<code>error</code> を数えているダッシュボードやアラートは見直しが必要です。</li>
+  <li><strong>cc_entrypoint</strong>: LLM ゲートウェイ経由のリクエストで <code>metadata.user_id</code> に使用中の Claude Code アプリ名を付与。<code>CLAUDE_CODE_ATTRIBUTION_HEADER=0</code> で除外できます。</li>
+  <li><strong>セルフホストランナー</strong>: 環境シークレット失効の30日前からの日次ログ警告と失効時刻メトリクス、セッション待ち時間メトリクス <code>claude_code_self_hosted_runner_session_queue_wait_seconds</code>、git 認証情報不足でセッションが起動できない場合の対処ログを追加。</li>
+  <li><strong>[VSCode]</strong> サインインページのようなリンクを開くよう求める MCP サーバーと、そのフォームに旧レイアウトのパネルで対応。</li>
+</ul>
+
+<h3>🔄 主な変更</h3>
+<ul>
+  <li><strong>auto モードの監査範囲拡大</strong>: <code>PreToolUse</code>／<code>PermissionRequest</code> フックが実行するスクリプトへの Claude の編集もチェック対象に。</li>
+  <li><strong><code>claude -p</code> の終了コード</strong>: スキルやカスタムコマンドのプロンプト構築に失敗した場合（シェルコマンド失敗など）、テキスト／JSON 出力でも終了ステータス 1 を返すようになりました。</li>
+  <li><strong>機密値のマスク</strong>: <code>claude mcp get</code> が <code>Authorization</code> トークンなどのシークレットヘッダー・環境変数を表示せず、読み取ろうとしたスクリプトには <code>[REDACTED]</code> を返します。</li>
+  <li><strong>大きな MCP 結果の退避</strong>: バックグラウンド MCP ツールの 50,000 文字超の結果はファイルに保存され、コンテキスト消費を抑制。<code>anthropic/maxResultSizeChars</code> で上限を引き上げ可能。</li>
+  <li><strong>サンドボックスの自己保護</strong>: macOS／Linux のサンドボックスが Claude Code 自身のプログラムを読み取り専用に保持。プロジェクト側で Claude Code や Agent SDK をインストールしている場合は、サンドボックス外で <code>npm ci</code> 等を実行する必要があります。</li>
+  <li><strong>Linux（破壊的変更）</strong>: サンドボックスは <code>PATH</code> 上で他のバイナリが先にあっても、システムの <code>bwrap</code> と <code>socat</code> を起動するよう変更。別の実体を使う場合は管理設定の <code>sandbox.bwrapPath</code>／<code>sandbox.socatPath</code> で指定します。</li>
+  <li><strong>[VSCode]</strong> ウィンドウリロードで中断されたターンは Manual ではなく送信時のモードで継続。使用量バーの警告しきい値を claude.ai と同じ割合に統一。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-346">Claude Code Changelog — 2.1.346</a></p>
+
+<h2>🤖 Hermes Agent — v1.0.3</h2>
+<p><strong>v1.0.3</strong>（2026-12-13 05:35 JST 公開）が安定版としてリリースされました。v1.0.2 以降にマージされた約372本の PR を各チャネル向けにまとめたパッチリリースで、対象はデスクトップアプリ（macOS の .dmg／.zip、Windows インストーラ、Linux AppImage）、Microsoft Store 版、CLI、Docker、Hermes Cloud です。計測コミット <code>0d1146454c</code> 時点で、1,660 非マージコミット・2,366 ファイル変更（+133,324／−28,734）・372 PR・145 Issue クローズという規模になります。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>配布チャネルの同時更新</strong>: デスクトップ、Store、CLI、Docker、Cloud が同一バージョンで揃い、<code>hermes update</code> またはインストーラの再実行で更新できます。Docker は <code>nousresearch/hermes-agent:stable</code>（または <code>:latest</code>）。</li>
+  <li><strong>Windows のアプリ内更新</strong>: Store 形式アプリでバックグラウンド Gateway が動作中だと更新が失敗する問題（0x80073D02）に対し、本リリース以降はアプリ内更新が Gateway を自前で排出（drain）するようになりました。v1.0.0〜v1.0.2 から上げる場合は、更新失敗後に「Update Hermes Agent?」ウィンドウを開いたままタスクマネージャで <code>python.exe</code> を終了してから Update を押す手順が必要です。</li>
+  <li><strong>リリースノートの方針</strong>: 今回のウィンドウの詳細なキュレーション版は v1.1.0 で提供予定で、v1.0.0 以降の内容をハイライト・機能領域・貢献者クレジットまで含めて収録するとされています。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>音声</strong>: ナッジの背後でスキップされた進捗行が指示を送らない問題、TTS の MEDIA タグ再出力で音声バブル指示が失われる問題、音声プローブが PortAudio 安全な sounddevice インポータを共有しない問題を修正。</li>
+  <li><strong>Desktop</strong>: 未変更のサイドバー保存が「最近使用」扱いになる問題、コンポーザのステータスドロワーの位置基準、サイドバーのセッションクリック操作、言語パックが新版シェルの文言を翻訳しない問題、ロスター画像の再取得・キャッシュ更新などを修正。</li>
+  <li><strong>Gateway／更新系</strong>: AppImage の FUSE マウントパスが systemd unit に混入する問題、Linux のアップグレード後に unit が同梱ランチャーを指さない問題、macOS DMG のアップグレード案内が旧アプリの背後に回る問題、Windows のソース切替後の <code>Hermes.lnk</code> 引き継ぎを修正。</li>
+</ul>
+<p>なお同日 06:13 JST には canary <code>canary.20261212T203744Z-v1.0.3</code> も公開されています（プレリリース）。</p>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3">Hermes Agent v1.0.3</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.10 / v2026.12.12-beta.2</h2>
+<p>対象期間内に安定版 <strong>v2026.12.10</strong>（2026-12-12 12:48 JST 公開、12 コミット・9 PR・6 貢献者）と、プレリリース <strong>v2026.12.12-beta.2</strong>（2026-12-13 06:04 JST 公開）の2件が確認されました。安定版は GPT-6.3 Astra の Persistent reasoning 対応（#218671）を先行して取り込んだ小規模リリース、beta.2 が本命の機能追加を含みます。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>GPT-6.3 Astra 対応</strong>: 同梱の Codex ランタイムで GPT-6.3 Astra を利用し、対応ルートでは Persistent reasoning を選択可能に（#218671、#218618、#218616、#218626 ほか）。音声の文字起こしでも明示選択時に GPT-6.3 Astra を使用します。</li>
+  <li><strong>OpenClaw ID リモートセッション</strong>: ブラウザとデスクトップのライブビューを表示し、チャット内で Mermaid 図をレンダリング（#218061、#218239、#218025）。</li>
+  <li><strong>チャット復旧</strong>: グレースフルリスタート中に Gateway がビジーでも、部分確認済みの返信を保留のまま維持し、確認済みフォローアップを再開。子タスクの結果到着でチャットを止めない挙動に（#216540、#218084、#218720 ほか）。</li>
+  <li><strong>アクセス互換性</strong>: 保存済み Access 設定が非互換なチャット／エージェントは、権限を自動昇格させず、誤解を招く選択を保存せずに互換な Access で継続（#218368、#218551、#218565）。</li>
+  <li><strong>Linux デスクトップ</strong>: NVIDIA GPU 搭載 Linux での起動信頼性を改善（#216837）。</li>
+  <li><strong>Plugin SDK</strong>: ホスト型モデルプロバイダが上流モデルのメタデータを参照可能に。Microsoft Foundry と Vercel AI Gateway がカタログ項目で利用（#217967、#217977、#217982）。</li>
+</ul>
+
+<h3>🔒 セキュリティ関連の修正</h3>
+<ul>
+  <li><strong>サンドボックス権限</strong>: ホストアクセスを持つ新規 Podman サンドボックスに同意を必須化し、OpenShell の作成ポリシーはオペレータ管理下に維持。Doctor が修復した安全バイナリは stdin のみに制限（#217319、#215736、#216942）。</li>
+  <li><strong>サインイン／ペアリング</strong>: ペアリング済みデバイス削除時にブートストラップ認証情報を失効、オーナーペアリングの明示要求、Gmail Webhook 設定トークンのマスク、参照 API キーの検証、遅延した認証失敗後のアカウント保持を修正（#215717、#214849、#214867、#215580 ほか）。</li>
+  <li><strong>コマンド承認</strong>: パッケージマネージャのコマンドは「安全なバイナリ」ではなく承認必須に変更（#218681）。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>コンパクション</strong>: ユーザーの言語・ペルソナ・目標・決定・メッセージを保持し、リセット後もコンパクション前のメモリフラッシュが機能。コンテキスト窓の狭いモデルでは要約用の余白を確保。</li>
+  <li><strong>Slack／Discord</strong>: Slack は確認応答後に元の DM へ最終回答を送信し、短時間の連続返信でも文脈を保持。Discord は転送画像の返信への反映、Codex のデタッチ／リバインド維持、アーカイブ済みスレッドでの挨拶抑止などを修正。</li>
+  <li><strong>オートメーション</strong>: スケジュール済みプラグインコマンドがあっても遅延 Webhook を配信し、SQLite ビジー時のリトライ、プロバイダ確認応答による失敗アラートの確定、結果保存失敗時の定期ジョブ復旧を修正。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2">OpenClaw v2026.12.12-beta.2</a> · <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.10">v2026.12.10</a></p>
+
+<h2>🐋 Orca — v1.4.307 / v1.4.308</h2>
+<p>対象期間内に <strong>v1.4.307</strong>（2026-12-12 17:24 JST 公開）と <strong>v1.4.308</strong>（2026-12-12 19:07 JST 公開）の2件がリリースされました。v1.4.308 は v1.4.307 の内容に Windows のタイトルバー修正を加えた差分リリースです。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>モバイルチャットの刷新</strong>: チャット本文を単一の読みやすい文字サイズに統一し、アイコンを1列に整列。定型的なバックグラウンド更新は1つのサマリに集約し、「Needs you」項目は質問と画像を含む個別カードに。回答済みの質問や古いアクティビティは折りたたまれ、スクロール中も項目タイトルが上部に固定されます。スマホ側は OTA 配信のため、アプリを開き直すだけで反映されます。</li>
+  <li><strong>Linux デスクトップの改善</strong>: 設定 → Appearance で「閉じるときにトレイへ最小化」を有効化可能。Ubuntu Dock と KDE Plasma のドックに未読件数バッジを表示し、ウィンドウボタンはデスクトップの配置に追従。AppImage 更新後もデスクトップランチャーが維持され、Markdown 等の既定アプリとしての誤登録を停止。Wayland のフォーカスウィンドウ経由のコピーにも対応。</li>
+  <li><strong>チャット内 MCP Apps</strong>: Claude と Codex のチャット内で MCP Apps を直接開けるように。</li>
+  <li><strong>ブラウザのログイン引き継ぎ</strong>: Orca のブラウザで、他ブラウザから単一サイトのログイン情報を取り込み可能に。</li>
+  <li><strong>その他</strong>: プロンプト付きの <code>/plan</code>、API キーログイン時の当日使用額表示、ディスク掃除の簡易化を追加。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>Windows</strong>: タイトルバーの不具合を修正（v1.4.308）。</li>
+  <li><strong>ターミナル／チャット／ボット／WSL</strong>: 複数領域にわたる修正を収録。Windows ARM64 は v1.4.307 時点で 1.4.305 のまま据え置かれています。</li>
+  <li><strong>モデルカタログ更新</strong>: v1.4.306 で、新規 Codex／OpenCode モデルが最大6時間反映されなかった問題を解消。ピッカーを開いた際に15分間隔で更新されます（v1.4.306 は 2026-12-12 06:29 JST 公開）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.308">Orca v1.4.308</a></p>
+
+<h2>⚡ Hono — v5.0.2 / v4.13.26（セキュリティ修正）</h2>
+<p><strong>v5.0.2</strong>（2026-12-12 22:29 JST 公開）と <strong>v4.13.26</strong>（2026-12-12 22:23 JST 公開）が同時にリリースされました。v5.0.2 はルータの入力検証強化、v4.13.26 は AWS Lambda アダプタのセキュリティ修正です。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>不正なルート形状の拒否</strong>: <code>RegExpRouter</code> と <code>PatternRouter</code> が名前付きグループを含む正規表現パラメータ（例 <code>/:id{(?&lt;n&gt;[0-9]+)}</code>）を、<code>PatternRouter</code> は後方参照（例 <code>/:id{(a)\1}</code>）も拒否し、<code>UnsupportedPathError</code> を投げます。</li>
+  <li><strong><code>__proto__</code> パラメータの全面拒否</strong>: 全ルータで <code>/:__proto__</code> のようなパラメータ名を拒否。<code>c.req.param()</code> で取得できなかったためです。</li>
+  <li><strong>影響範囲</strong>: 既定の <code>hono</code> と <code>hono/quick</code> では名前付きグループのルートが <code>TrieRouter</code> にフォールバックするため既存動作は壊れませんが、<code>hono/tiny</code> では従来動作していたルートが起動時に例外となります。名前付きグループと後方参照を使わない形に書き換えてください。<code>__proto__</code> は全プリセットで拒否されるため、パラメータ名の変更が必要です。</li>
+  <li><strong>JWK</strong>: <code>ContextVariableMap</code> に <code>jwtPayload</code> を追加。</li>
+</ul>
+
+<h3>🔒 セキュリティ（v4.13.26）</h3>
+<ul>
+  <li><strong>GHSA-fchq-xxfc-3c5m</strong>: <code>hono/aws-lambda</code> と <code>hono/lambda-edge</code> が <code>Host</code> ヘッダーを検証なしでリクエスト URL に組み込んでいました。<code>requestContext.domainName</code> を設定しないイベントソース（Application Load Balancer など）で、<code>x/admin#</code> のような <code>Host</code> 値が Hono のルーティング対象パスを変化させます。修正版ではホスト名でも IP アドレスでもない <code>Host</code> に対して 400 を返します。</li>
+  <li><code>hono/aws-lambda</code> を ALB の背後で使っている場合は v4.13.26 へのアップグレードが推奨されています。</li>
+</ul>
+<p>🔗 <a href="https://github.com/honojs/hono/releases/tag/v5.0.2">Hono v5.0.2</a> · <a href="https://github.com/honojs/hono/releases/tag/v4.13.26">v4.13.26</a></p>
+
+<h2>⚡ Next.js / ⚛️ React</h2>
+<ul>
+  <li><strong>Next.js</strong>: 安定版の新規リリースは確認されませんでした。プレリリースとして <strong>v16.6.0-canary.17</strong>（2026-12-13 08:53 JST 公開）が公開されています。</li>
+  <li><strong>React</strong>: 対象期間内の新規リリースは確認されませんでした。最新版は <strong>v19.3.1</strong>（2026-10-14 02:06 JST 公開）です。</li>
+</ul>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+<ul>
+  <li><strong>AWS</strong>: 対象期間内の新着アナウンスは確認されませんでした。直近の注目は <strong>OpenAI GPT-6.3 Astra の Amazon Bedrock での一般提供</strong>（2026-12-12 03:54 JST、対象期間開始の直前）です。GPT-6.2 Astra の後継で、コード・視覚デザイン・専門業務向けのフラッグシップモデルと位置づけられ、改訂をまたぐ文脈保持とトークン効率の改善が謳われています。</li>
+  <li><strong>GCP</strong>: 対象期間内の新規リリースノートは確認されませんでした。最新は 2026-12-11 付のエントリで、<strong>Bigtable の in-memory tier が GA</strong>（Enterprise Plus エディション限定、サブミリ秒の読み取りレイテンシ）、Gemini Enterprise Agent Platform の Provisioned Throughput でコンテキストキャッシュ対応、Cloud Build の CVE-2026-126056 修正などが含まれます。</li>
+  <li><strong>Azure</strong>: 対象期間内の新着アップデートは確認できませんでした。</li>
+</ul>
+
+<h2>🐍 Python / Django / Java / Spring Boot</h2>
+<ul>
+  <li><strong>Spring Boot</strong>: 対象期間内の新規リリースは確認されませんでした。最新は 4.2.0／4.1.3／4.0.10（いずれも 2026-11-20 07:00 JST 公開）。</li>
+  <li><strong>Python / Django</strong>: 対象期間内の新規リリースは確認されませんでした。</li>
+</ul>
+
+<h2>📌 本日のまとめ</h2>
+<p>エージェント系ツールが揃って GPT-6.3 Astra 対応を進めた一日でした。Hermes Agent は v1.0.3 で約372 PR をまとめて各配布チャネルを同期し、OpenClaw は安定版 v2026.12.10 で Persistent reasoning を先行投入したうえで beta.2 に大型の機能追加を載せています。Claude Code の v2.1.346 は機能追加よりも、サンドボックスの自己保護・シークレットのマスク・MCP 結果の退避といった「守り」の変更が目立ち、運用側で確認すべき差分（終了コード、OTEL の error ステータス、Linux の bwrap／socat パス）が含まれます。Web 側では Hono の v4.13.26 が ALB 背後の構成に対するセキュリティ修正のため、該当構成では早めの更新が望まれます。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
