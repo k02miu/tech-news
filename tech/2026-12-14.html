@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-14 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-14 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.346（対象期間内の新規リリースなし）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは <strong>v2.1.346</strong>（2026-12-12 09:09 JST 公開）です。RSS フィードの最終更新は 2026-12-13 04:34 JST で、それ以降のエントリ追加はありません。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-346">Claude Code Changelog — 2.1.346</a></p>
+
+<h2>🤖 Hermes Agent — canary.20261213T065224Z-v1.0.3</h2>
+<p>対象期間内にはプレリリース <strong>canary.20261213T065224Z-v1.0.3</strong>（2026-12-13 16:29 JST 公開）が1件確認されました。安定版の新規リリースはなく、最新の安定版は v1.0.3（2026-12-13 05:35 JST 公開）です。今回の canary は音声ハンドオフとプラグイン自動更新の挙動を整える小規模な修正が中心です。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Desktop</strong>: About 画面のマシン名を共有フックから取得するよう変更。</li>
+  <li><strong>Voice</strong>: 発話の所有権とハンドオフの管理情報を同じ場所にまとめ、復旧処理の整合性を改善。</li>
+  <li><strong>Gateway</strong>: <code>TYPE_CHECKING</code> 宣言で <code>SessionStore</code>／<code>SessionEntry</code> を具体的な型として使用し、<code>release_superseded_bot_chat</code> では <code>SessionStore.peek_session_id</code> を再利用するよう整理。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>認証</strong>: Windows のサインイン手順がパスを PowerShell リテラルとして引用するよう修正。CLI プロバイダプラグインが自身のインストール手順とサインイン手順を提示するようになりました。</li>
+  <li><strong>Agent</strong>: 初期化時のフォールバックが切り替えを正しく通知し、構築できない段（rung）は次の段へ委ねるよう修正。</li>
+  <li><strong>Plugins</strong>: 自動更新のレビュー指摘に対応し、壊れた設定でもオプトアウトが維持され、mtime を信頼したダウングレードが起きず、通知が実態どおりになるよう修正。</li>
+  <li><strong>Voice</strong>: GPT-Live の委譲が約束されたまま開かれない場合でも Hermes に到達すること、遅延した委譲が復旧済みハンドオフに合流すること、Gemini Live が回答全体を読み上げること、既に読み上げ不要になった回答を先に読み上げないことを修正。</li>
+  <li><strong>Gateway</strong>: フォールバックのみの読み込みをインデックス全体のスイープ直後に整合させる修正。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3">Hermes Agent canary.20261213T065224Z-v1.0.3</a></p>
+
+<h2>🐙 OpenClaw — 対象期間内の新規リリースなし</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は <strong>v2026.12.12-beta.2</strong>（2026-12-13 06:04 JST 公開、プレリリース）で、最新の安定版は <strong>v2026.12.10</strong>（2026-12-12 12:48 JST 公開）です。</p>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">OpenClaw Releases</a></p>
+
+<h2>🐋 Orca — v1.4.309 / android-v0.0.78</h2>
+<p>対象期間内に <strong>v1.4.309</strong>（2026-12-13 19:09 JST 公開）と、モバイル向け <strong>android-v0.0.78</strong>（2026-12-13 19:57 JST 公開、プレリリース）がリリースされました。エディタのコードナビゲーションと Vim モード、モバイルチャットの可読性向上、Feishu／Lark コネクタが主な内容です。なお Windows ARM64 は本リリースでも v1.4.308 のまま据え置かれています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Antigravity のサインイン（agy 1.5）</strong>: ターミナルで agy 1.5.30 以降にログインしていれば macOS 上でそのサインインを認識。Google アカウントのチャットが起動し、設定画面にアカウント切替の案内が表示されます。</li>
+  <li><strong>Antigravity の課金表示</strong>: Gemini API キーや gcloud を使うチャットでは、ステータスバー・使用量ポップオーバー・アカウントカードが「従量課金」であることを明示。</li>
+  <li><strong>エディタのコードナビゲーション</strong>: Go to Definition、Find References、ホバー情報、ファイルアウトライン、戻る／進むを追加設定なしで利用可能に。<code>tsconfig</code> の paths、パッケージの <code>#imports</code>、バレル再エクスポートを解決し、Python／Java／C++／Go／Rust／PHP のインポートも解決。フォルダワークスペースやリモートホストでも動作します。</li>
+  <li><strong>Vim モード</strong>: ファイルと差分の⋯メニュー、または設定 → General → Editor keybindings から有効化。解除しても未保存の編集と undo 履歴は保持されます。</li>
+  <li><strong>JSON スキーマ検証</strong>: <code>$schema</code> または SchemaStore のスキーマに対して検証し、補完・ホバー説明・問題一覧を表示。</li>
+  <li><strong>シンタックスハイライト拡張</strong>: Makefile、Jinja テンプレート、ArkTS／HarmonyOS、Odin、Snakemake、Xcode／Fastlane／Flutter のプロジェクトファイルに対応。</li>
+  <li><strong>モバイルチャット</strong>: 返信と自分のメッセージをやや大きめの文字サイズに統一し、見出し・コード・表のサイズを揃え、返信アクションは1ターンに1回だけ表示。自分のメッセージ長押しでコピー・編集・テキスト選択が可能になりました。デスクトップ版を更新してモバイルアプリを開き直すと反映されます。</li>
+  <li><strong>リンクの開き方</strong>: ブラウザ設定で、リンクをスプリットで開くか新しいタブで開くかを選択可能。</li>
+  <li><strong>プロキシ対応</strong>: 更新確認、フィードバック、クラッシュレポート、Telegram／Lark ボット、モバイルプッシュ、エミュレータやランタイムのダウンロードがプロキシ設定を経由（ユーザー名・パスワード認証付きプロキシを含む）。</li>
+  <li><strong>Feishu／Lark コネクタ</strong>: Orca Cloud へのサインインなしで、Feishu／Lark のグループチャットやスレッドでボットが会話可能に。Feishu は QR スキャン、Lark はカスタムアプリの作成手順に沿って設定します。</li>
+  <li><strong>更新の一元化</strong>: Orca 本体とエージェント CLI の更新がワークスペースサイドバー下部の1つのピルに統合され、モデルピッカーにも必要な CLI 更新が短く表示されます。</li>
+  <li><strong>使用量の参照元切替</strong>: リモートワークスペースで、使用量ポップオーバーがどのマシンの数値を表示するかを選択可能。チャットにはトークン数と並んでコンテキスト使用率も表示されます。</li>
+  <li><strong>Linux</strong>: マウスのサイドボタンで戻る／進む、GNOME 向けの Ctrl+Alt+-／Ctrl+Alt+= ショートカット、Omarchy・Stylix・pywal などのパレットファイルへのライブ追従に対応。</li>
+  <li><strong>軽量化</strong>: 起動時の処理を削減し、ストリーミング中の再描画を抑制。ターミナルとデータベース処理も軽くなり、パックファイルの多いアイドルリポジトリはバックグラウンドで整理されます。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>Windows</strong>: cmd.exe ペインでの Ctrl+Backspace による単語削除、AltGr の括弧キーがタブ切替になる問題、Format on Save が <code>.cmd</code>／<code>.bat</code> を見つけられない問題、チャットのコード表示の等幅／CJK フォント、ドライブ全体をワークスペースに指定できない問題などを修正。</li>
+  <li><strong>WSL／リモートホスト</strong>: <code>awk</code> や <code>ps</code> のないディストリビューションでの動作、ペアリング済みマシンの WSL ワークスペースでのブラウザタブ、再接続したマシンのみからホスト一覧を読むこと、SSH ホスト上のオートメーションの誤表示を修正。</li>
+  <li><strong>チャット</strong>: 日本語・中国語・韓国語入力後に <code>@</code> 候補が開くこと、フェンス付きコード内で Enter が改行になること、完了したタスクリストが次ターンで消えること、<code>/usage</code> などダイアログ専用コマンドの動作、push 後の PR カード更新を修正。</li>
+  <li><strong>ソース管理</strong>: ステージ済み変更を全破棄しても未ステージの編集が残ること、ローカル追跡ブランチなしで PR ワークツリーを開くこと、未 push のサブモジュールしか持たないワークツリーの掃除を修正。</li>
+  <li><strong>モバイル（0.0.78）</strong>: Android ターミナルの入力順序と即時反映、タップ応答、画像サムネイルの挙動を改善し、チャットの可読性を向上。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.309">Orca v1.4.309</a> · <a href="https://github.com/stablyai/orca/releases/tag/android-v0.0.78">android-v0.0.78</a></p>
+
+<h2>⚡ Next.js / ⚛️ React / Hono</h2>
+<ul>
+  <li><strong>Next.js</strong>: 安定版の新規リリースは確認されませんでした。プレリリースとして <strong>v16.6.0-canary.18</strong>（2026-12-14 08:48 JST 公開）が公開されています。内容は静的生成のエクスポートワーカー初期化の簡素化（#103282）、Storm における Jest テストファイルのトレースと Haste インデックスの事前ウォーム（#103273）、turbo-tasks-backend の CellData ID エンコード変更（#103271）です。</li>
+  <li><strong>React</strong>: 対象期間内の新規リリースは確認されませんでした。最新版は <strong>v19.3.1</strong>（2026-10-14 02:06 JST 公開）です。</li>
+  <li><strong>Hono</strong>: 対象期間内の新規リリースは確認されませんでした。最新版は <strong>v5.0.2</strong>（2026-12-12 22:29 JST 公開）で、AWS Lambda アダプタのセキュリティ修正を含む v4.13.26 も同日公開されています。</li>
+</ul>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+<ul>
+  <li><strong>AWS</strong>: 対象期間内の新着アナウンスは確認されませんでした。フィード上の最新項目は 2026-12-12 03:54 JST の <strong>OpenAI GPT-6.3 Astra の Amazon Bedrock での一般提供</strong>です。</li>
+  <li><strong>GCP</strong>: 2026-12-13 付（米国太平洋時間）のリリースノートが公開されました。<strong>Google SecOps</strong> で、SOAR カスタム統合のカスタム API 呼び出しを Chronicle API へセルフサービスで移行する機能が追加されています。レガシー SOAR API は 2027-03-31 に廃止予定で、移行により詳細な IAM 制御下でカスタムコードを継続運用できます。</li>
+  <li><strong>Azure</strong>: 対象期間内の新着アップデートは確認できませんでした。</li>
+</ul>
+
+<h2>🐍 Python / Django / Java / Spring Boot / Claude API・SDK</h2>
+<ul>
+  <li><strong>Python</strong>: 対象期間内の新規リリースは確認されませんでした。最新は <strong>3.15.3</strong>（2026-12-08 公開）です。</li>
+  <li><strong>Django / Java / Spring Boot</strong>: 対象期間内の新規リリースは確認されませんでした。Spring Boot の最新は 4.2.0／4.1.3／4.0.10（いずれも 2026-11-20 07:00 JST 公開）です。</li>
+  <li><strong>Claude API/SDK</strong>: 対象期間内の新規リリースは確認されませんでした。Anthropic Python SDK の最新は <strong>v2.20.0</strong>（2026-12-11 03:10 JST 公開）です。</li>
+</ul>
+
+<h2>📌 本日のまとめ</h2>
+<p>週明けの月曜は、エージェント系ツールの大型リリースが一服した一日でした。Claude Code と OpenClaw は対象期間内の新規リリースがなく、Hermes Agent は canary で音声ハンドオフとプラグイン自動更新の整合性を固める作業が中心です。一方で Orca の v1.4.309 は、エディタのコードナビゲーションと Vim モード、Feishu／Lark コネクタ、モバイルチャットの可読性改善と、実利用に効く機能をまとめて投入してきました。Web 側は Next.js の canary が静かに進み、クラウドは GCP の SecOps API 移行期限（2027-03-31）が実務上のチェックポイントとして残ります。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
