@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-15 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-15 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>Vite 開発サーバの脆弱性「CVE-2026-140097」を悪用する攻撃 - マルウェア展開を確認 <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097" target="_blank" rel="noopener noreferrer">CVE-2026-140097</a>（CVSSv4.0 9.1 Critical）</td></tr>
+<tr><th>対象</th><td>フロントエンドのビルドツール「Vite」の開発サーバ。仮想モジュールの識別子を JavaScript コードへ組み込む際のエスケープ処理の不備に起因し、ネットワークに公開された開発サーバでは認証なしに任意ファイルの読み取りやコード実行が可能となる。</td></tr>
+<tr><th>状況</th><td>Palo Alto Networks の Unit 42 が2026-12-10、インターネット公開された Vite 開発サーバを狙う攻撃を確認。バッテリの化学データを格納したテーブル内に不正コードを隠蔽し、Rust でコンパイルしたマルウェアローダを展開、メモリ上で攻撃フレームワーク「Havoc」のインプラントを実行、Kubernetes の API 通信を装って外部と通信していた。米 CISA は現地12月11日、悪用が確認された脆弱性カタログ（KEV）に追加し、対応期限を同月14日とした。</td></tr>
+<tr><th>対応</th><td>Vite 8.3.7／8.2.5／8.1.7／7.3.8／6.4.6、Vite+ 1.5.1 で修正済み。開発サーバを不用意に外部公開しないこと。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/14）</td></tr>
+</table>
+
+<h3>nginx 1.31.11／1.30.9 - 6件の脆弱性を修正（CVE-2026-141128 ほか） <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>ウェブサーバ「nginx」および商用版「NGINX Plus」。2026-12-09 公開の nginx 1.31.11／1.30.9 で6件を修正。</td></tr>
+<tr><th>内容</th><td>TLS 1.3 の持続接続処理の不備「CVE-2026-141128」（ワーカープロセスの異常終了）、リクエストボディ破棄処理と HTTP/3 の OCSP 構成における解放後メモリ使用「CVE-2026-137663」「CVE-2026-141135」、HTTP ヘッダ処理の特定構成でのバッファオーバーフロー「CVE-2026-141132」、ドキュメントルート関連変数の処理不備による未初期化メモリの情報漏えい「CVE-2026-141133」、mp4 モジュールのバッファオーバーフロー「CVE-2026-141138」。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/14）、nginx security advisories</td></tr>
+</table>
+
+<h3>pgAdmin 4 9.20 - Kerberos 認証回避ほか14件の脆弱性を修正 <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145783" target="_blank" rel="noopener noreferrer">CVE-2026-145783</a>（CVSSv4.0 9.3 Critical）</td></tr>
+<tr><th>対象</th><td>PostgreSQL 向けデータベース管理ツール「pgAdmin 4」。サーバモードで Kerberos 認証を有効にしている場合、正当な認証チケットやパスワードを提示することなく既存ユーザー（管理者を含む）になりすましてログインできる。4.30 以降が影響し、9.19 では Kerberos 認証で作成したアカウントに限られる。</td></tr>
+<tr><th>対応</th><td>2026-12-10 公開の pgAdmin 4 9.20 で CVE ベース計14件を修正済み。速やかなアップデートが必要。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/14）</td></tr>
+</table>
+
+<h3>Samba 4.25.3／4.24.10／4.23.14 - SMB 再認証の不備で他利用者になりすまし <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://www.samba.org/" target="_blank" rel="noopener noreferrer">CVE-2026-120972</a>（CVSSv3.1 9.8 Critical）／CVE-2026-110538</td></tr>
+<tr><th>内容</th><td>ファイルサーバ機能の SMB セッション再認証処理の不備により、別の利用者の通信に対する中間者攻撃でなりすましが可能となる（CVE-2026-120972）。また Active Directory のドメインコントローラ機能におけるアクセス制御の不備（CVE-2026-110538）では、一定の書き込み権限を持つ認証済み利用者が LDAP 経由で内部データベースの特殊なレコードを操作してアクセス制御を回避し、ドメインを乗っ取れる。</td></tr>
+<tr><th>対応</th><td>2026-12-10 公開の Samba 4.25.3／4.24.10／4.23.14 で修正済み。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/14）</td></tr>
+</table>
+
+<h3>サイボウズ リモートサービス 4.1.0〜4.1.5 - 認証欠如でサービス停止（JVN#73724633） <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://jvn.jp/jp/JVN73724633/" target="_blank" rel="noopener noreferrer">CVE-2026-138572</a>（CVSSv4.0 8.7／CVSSv3.0 7.5 High）</td></tr>
+<tr><th>内容</th><td>重要な機能に対する認証の欠如（CWE-306）。当該製品が稼働するサーバに接続可能な攻撃者によってサービスを停止させられるおそれ。影響はサイボウズ リモートサービス 4.1.0〜4.1.5。開発者が JPCERT/CC に報告し、調整のうえ 2026/12/14 に公開。</td></tr>
+<tr><th>出典</th><td>JVN（2026/12/14）</td></tr>
+</table>
+
+<h3>みずほファクター「決済ナビEC-CUBE決済モジュール」- 複数の脆弱性（JVN#40700717） <span class="badge-medium">MEDIUM</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://jvn.jp/jp/JVN40700717/" target="_blank" rel="noopener noreferrer">CVE-2026-133573</a>（CVSSv4.0 6.3）／CVE-2026-142370（CVSSv4.0 6.9）</td></tr>
+<tr><th>内容</th><td>不適切な所有権の割り当て（CWE-708）により正規ユーザーの情報が取得・改ざんされるおそれ、および重要な情報の平文保存（CWE-312）により正規ユーザーの機密情報が取得されるおそれ。影響は決済ナビEC-CUBE決済モジュール 3版、3.1版で修正。IPA への報告に基づき JPCERT/CC が調整し 2026/12/14 公開。</td></tr>
+<tr><th>出典</th><td>JVN（2026/12/14）</td></tr>
+</table>
+
+<h3>Hermes Agent v1.0.4（2026-12-14 公開）- v1.0.3 以降の約146 PR をまとめたパッチ、複数の堅牢化を含む</h3>
+<table class="cve-table">
+<tr><th>内容</th><td>v1.0.3 以降の約146 PR（非マージコミット480件）をまとめた安定版パッチ。セキュリティ特化のリリースではないが、npm ミラーへの平文 HTTP ダウンロードを抑制する <code>security.require_https_downloads</code>、設定書き込みのプロセス間ロックと compare-and-set、プレビューゲストに対する既定拒否の権限ポリシー、コミット読み取り前にホームを 0555 でロックする処理、プロジェクトインタプリタのプローブからの資格情報排除といった堅牢化が含まれる。</td></tr>
+<tr><th>出典</th><td>NousResearch/hermes-agent GitHub Releases（v1.0.4）</td></tr>
+</table>
+
+<h3>OpenClaw 2026.12.12-beta.3（2026-12-14 公開）- 権限・監査まわりの修正を含むプレリリース</h3>
+<table class="cve-table">
+<tr><th>内容</th><td>読み取りを拒否するルームにワークスペースファイルが混入しないよう修正し、チャネル作成の自動化を実行者本来の権限で実行、権限が恒久的に拒否された場合は定期コマンドを停止するなど権限まわりを強化。監査・ログでは、見逃された資格情報・サンドボックス検査の報告、ループバック限定バインドの認識、可変な送信者鍵の検出、認証失敗の会計保持、ハンドオフ資格情報や CLI 承認詳細のファイルログへの排除を追加。安定版の最新は 2026.12.9。</td></tr>
+<tr><th>出典</th><td>openclaw/openclaw GitHub Releases</td></tr>
+</table>
+
+<h3>Claude Code v2.1.347（公開）- ホームディレクトリ等の削除拒否、TLS・Bash 許可ルールの破壊的変更</h3>
+<table class="cve-table">
+<tr><th>内容</th><td>macOS・Linux・WSL でホームフォルダやディスク全体、トップレベルのシステムフォルダに対する <code>rm</code> をスクリプト内でも拒否する検査を追加。TLS は CA でない、あるいは別用途に限定された信頼済みルート／中間証明書を拒否するよう破壊的変更。Bash 許可ルール（<code>Bash(rm *)</code> 等）が <code>xargs</code> 経由の実行を対象外とする破壊的変更も含む。セキュリティ特化のリリースではない。</td></tr>
+<tr><th>出典</th><td>anthropics/claude-code CHANGELOG</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">Next.js／Django／Hono／Java／SpringBoot／GCP／AWS／Azure／React に直接関連する新規セキュリティ情報は、本対象期間では確認されませんでした。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>NTT西日本 - 大学向け「証明書発行サービス」が第三者に侵害、証明書が流出か（2026-12-14 公表）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>NTT西日本</td></tr>
+<tr><th>概要</th><td>大学などに提供するオンラインの「証明書発行サービス」が第三者によって侵害された可能性が高いと明らかにした。学生や卒業生が在籍証明書・卒業証明書をコンビニなどで受け取れるサービスで、2026年12月10日に不審なアクセスログを発見しサービスを停止。調査の結果、一部の大学で学生らの証明書が不正にダウンロードされている可能性が判明した。影響範囲の特定を進め、判明次第、導入大学へ報告するとともにウェブサイトで情報提供する。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/14）、NTT西日本</td></tr>
+</table>
+
+<h3>ニッセン - 通販サイト「ニッセンオンライン」に不正アクセス、顧客の個人情報が流出（2026-12-14 公表）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>ニッセン</td></tr>
+<tr><th>概要</th><td>通信販売サイト「ニッセンオンライン」が不正アクセスを受け、顧客の個人情報が流出した。サイト内の一部機能を悪用されたことが原因。2026年11月26日〜12月8日にログイン状態で閲覧した一部顧客の氏名・住所・電話番号・生年月日・メールアドレス、クレジットカード番号の一部と有効期限・名義、訪問者ID、スマホアプリの一部認証トークンなどが流出。12月7〜8日には、Q&A の自動通知メール等を受信した一部顧客へ不審なメールやプッシュ通知が配信された。アクセス遮断と不正データ削除を実施し、影響範囲・件数を調査中。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/14）、ニッセン</td></tr>
+</table>
+
+<h3>はてな - 「はてなブログ」の脆弱性を悪用した不正アクセス、最大約1万8,835名に影響・128名がなりすまし被害（2026-12-11 公表、12-14 まとめ）</h3>
+<table class="cve-table">
+<tr><th>事業者</th><td>はてな</td></tr>
+<tr><th>概要</th><td>「はてなブログ」の外部 URL 取得機能（ブログカード等）の SSRF 脆弱性を悪用され、2026年12月6日23時33分ごろから内部サーバへ到達された。内部の稼働状況ページが認証なしで閲覧でき、セッション情報を含む URL が通信に現れていたため、第三者が最大18,835名のログインセッション等を読み取り、うち128名のアカウントになりすまして利用。3名のブログ記事書き換え、最大52名の記事データ全体の持ち出しなどが確認された。従業員アカウント1つが乗っ取られ、従業員向け管理画面も閲覧された。はてなは12月7日に不審操作を検知して対応、12月8日までに延べ79,574名を予防的にログアウトし、脆弱性を修正。12月11日に公表し、対象利用者へメールで連絡した。</td></tr>
+<tr><th>出典</th><td>piyolog（2026-12-14）、はてな</td></tr>
+</table>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
