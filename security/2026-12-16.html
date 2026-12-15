@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-16 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-16 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>Oracle Critical Security Patch Update（2026年12月）- 305件の新規セキュリティパッチを公開 <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-127430（Oracle Fusion Middleware の Service Delivery Platform、CVSSv3.1 9.9）／CVE-2026-127506（Oracle Text、9.9）／CVE-2026-127507（XML Database、9.8）／CVE-2026-127448・127451・127454・127463（Oracle Internet Directory の OID LDAP Server、各 9.8）ほか多数</td></tr>
+<tr><th>対象</th><td>Oracle Database Server（19.3-19.33／21.3-21.24／23.4.0-23.26.4）、Oracle Fusion Middleware（WebLogic、Access Manager、Forms、BPM Suite、HTTP Server ほか）、Oracle E-Business Suite、Oracle Virtualization（VM VirtualBox 7.2.22）、Oracle Communications、Oracle Enterprise Manager、Oracle Analytics など広範囲。</td></tr>
+<tr><th>内容</th><td>四半期 Critical Patch Update（CPU）を補完する緊急度の高い修正をまとめた Critical Security Patch Update（CSPU）。2026年12月版は305件の新規セキュリティパッチを収録し、非認証リモートから悪用可能な 9.8〜9.9 相当の脆弱性を複数含む。Oracle は「既に修正済みの脆弱性への悪用が報告されている」として早急な適用を強く推奨している。</td></tr>
+<tr><th>対応</th><td>My Oracle Support の CPU462 エグゼクティブサマリおよび各製品の Patch Availability Document に従い適用する。</td></tr>
+<tr><th>出典</th><td>Oracle Security Alerts（2026-12-15）、NVD</td></tr>
+</table>
+
+<h3>Trellix HX Console - 深刻な脆弱性3件、うち1件は CVSSv4.0 10.0 の未認証 RCE <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403" target="_blank" rel="noopener noreferrer">CVE-2026-13403</a>（CVSSv4.0 10.0）／CVE-2026-107101（9.2）／CVE-2026-107105（9.2）</td></tr>
+<tr><th>対象</th><td>エンドポイントセキュリティ製品の管理コンソール「Trellix HX Console」10.0.5 およびそれ以前。</td></tr>
+<tr><th>内容</th><td>CVE-2026-13403 は PDF 生成機能のサーバサイドリクエストフォージェリ（SSRF）で、認証を必要とせず任意のコマンドを実行されるおそれ。CVE-2026-107101 は HTTP の Host ヘッダ処理の不備による認証回避、CVE-2026-107105 はアプリケーションの認可制御を回避し、セキュリティコンテンツ更新用ディレクトリへ任意ファイルをアップロードされるおそれ。いずれも「クリティカル」。</td></tr>
+<tr><th>対応</th><td>CVE 情報は現地12月14日に公開。修正プログラムの提供状況は不明のため、ベンダーの告知を継続確認し、管理ポートを不用意に公開しないこと。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/15）</td></tr>
+</table>
+
+<h3>WatchGuard「Fireware OS」「WSM」- CVE ベース46件、9件が「クリティカル」 <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-93887（CVSSv3.1 相当で高）／CVE-2026-133164／CVE-2026-129184／CVE-2026-103596／CVE-2026-129093／CVE-2026-129112／CVE-2026-129183／CVE-2026-129189／CVE-2026-142511 ほか計46件（Fireware OS 43件、WSM 3件）</td></tr>
+<tr><th>対象</th><td>WatchGuard のファイアウォール製品「Firebox」で使用される「Fireware OS」および機器管理ソフトウェア「WatchGuard System Manager（WSM）」。影響の有無は機種・構成により異なる。</td></tr>
+<tr><th>内容</th><td>CVE-2026-93887 は EAP-MSCHAPv2 を用いる IKEv2 認証処理のヒープベースのバッファオーバーフローで、モバイル VPN 機能が有効な場合に認証なしでリモートコードを実行されるおそれ。ほか IKEv2 の域外メモリ読み取り（CVE-2026-133164）、IKEv1 暗号署名検証（CVE-2026-129184）、DSA 証明書の VPN での認証回避など。重要度は「クリティカル」9件、「高」20件、「中」17件で、公表時点で悪用は未確認。</td></tr>
+<tr><th>対応</th><td>現地12月8日公開のセキュリティアドバイザリに従い修正版へ更新する。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/15）、WatchGuard PSIRT</td></tr>
+</table>
+
+<h3>Apache CXF 4.2.5／4.1.10／3.6.14 - JMS の StreamMessage 経由でオブジェクト復元ほか11件を修正 <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-135912" target="_blank" rel="noopener noreferrer">CVE-2026-135912</a>（重要／Java デシリアライズ）／CVE-2026-145151（重要／OAuth 2.0 のシリアル化エスケープ不備）</td></tr>
+<tr><th>対象</th><td>オープンソースのサービスフレームワーク「Apache CXF」。影響を受ける構成は 4.2.5／4.1.10／3.6.14 で修正。</td></tr>
+<tr><th>内容</th><td>CVE-2026-135912 は JMS の受信処理で、ObjectMessage の受信を拒否していても別形式の StreamMessage を受信すると Java オブジェクトが復元されるもの。RabbitMQ JMS クライアントを既定のまま利用するなど特定構成で、第三者が受信先へメッセージを送信できる場合に、実行環境のクラス次第で任意コード実行につながる。CVE-2026-145151 は OAuth 2.0 関連機能でアクセストークンや認可コードをシリアル化する際のエスケープ不備。</td></tr>
+<tr><th>対応</th><td>2026-12-10 公開の Apache CXF 4.2.5／4.1.10／3.6.14 へアップデートする。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/15）、Apache CXF セキュリティ情報</td></tr>
+</table>
+
+<h3>GitLab 19.6.4／19.5.11／19.4.13 - 同梱 ExifTool の脆弱性で緊急アップデート（CVE-2026-151084、Critical） <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151084" target="_blank" rel="noopener noreferrer">CVE-2026-151084</a>（Critical）</td></tr>
+<tr><th>対象</th><td>GitLab Community Edition（CE）／Enterprise Edition（EE）。同梱ライブラリ「ExifTool 13.20 以上 13.68 未満」に存在。</td></tr>
+<tr><th>内容</th><td>画像メタデータに細工された JSON 形式のデータが含まれていると、タグをコピーする際にデータの一部を Perl コードとして実行してしまうおそれ。GitLab は重要度を「クリティカル（Critical）」と評価し、できるだけ早い更新を強く推奨している。</td></tr>
+<tr><th>対応</th><td>現地12月15日公開の 19.6.4／19.5.11／19.4.13 で ExifTool を更新し、呼び出し引数も見直し済み。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/15）、GitLab Patch Release</td></tr>
+</table>
+
+<h3>FortiOS - 4件の脆弱性を修正、一部は修正版待ち（CVE-2026-149133 ほか） <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-149133（CVSSv3 7.5 High）／CVE-2026-142391（SSL VPN Web モードのセッションハイジャック）ほか2件</td></tr>
+<tr><th>対象</th><td>Fortinet の OS「FortiOS」。CVE-2026-149133 は 8.0.0〜8.0.3 が影響。</td></tr>
+<tr><th>内容</th><td>CVE-2026-149133 は IKE デーモンのメモリリークで、IKE-over-TLS を有効にしている場合に認証なしで TCP リクエストによる DoS が可能。CVE-2026-142391 は SSL VPN の Web モードで利用者を悪意あるサーバへ誘導しセッションを乗っ取られるもの。アドバイザリ公開時点で悪用は未確認。</td></tr>
+<tr><th>対応</th><td>一部は今後公開の 8.0.4 で修正予定。順次修正を適用する。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/15）、Fortinet PSIRT（FG-IR-26-287〜291）</td></tr>
+</table>
+
+<h3>Cisco、ファイアウォール「ASA」「FTD」の修正版を12月16日に公開予定 <span class="badge-medium">MEDIUM</span></h3>
+<table class="cve-table">
+<tr><th>対象</th><td>Cisco Secure Firewall Adaptive Security Appliance（ASA）Software／Cisco Secure Firewall Threat Defense（FTD）Software。</td></tr>
+<tr><th>内容</th><td>Cisco のセキュリティ対応チームは現地12月10日、両製品の脆弱性に対応する計画を明らかにした。具体的な内容・件数・重要度・影響バージョン・悪用状況は開示されていない。修正版は現地12月16日にリリース予定。</td></tr>
+<tr><th>対応</th><td>セキュリティアドバイザリを確認のうえ修正版へ更新する。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/15）</td></tr>
+</table>
+
+<h3>Samba Active Directory Domain Controller - 低権限ドメインユーザーが LDB 特殊レコードを改変（CVE-2026-58221、CVSSv3.1 8.8） <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58221" target="_blank" rel="noopener noreferrer">CVE-2026-58221</a>（CVSSv3.1 8.8 High）</td></tr>
+<tr><th>対象</th><td>Samba の Active Directory Domain Controller（AD DC）機能。</td></tr>
+<tr><th>内容</th><td>認可チェックの不備により、認証済みの低権限ドメインユーザーが LDAP 経由で Samba 内部の LDB 特殊レコードを改変できる。Red Hat も RHSA で対処版を公開。</td></tr>
+<tr><th>対応</th><td>Red Hat のエラータおよび Samba の修正版を適用する。</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-15）、Red Hat、Samba Bugzilla #16147</td></tr>
+</table>
+
+<h3>Mozilla Firefox 162.0.1 - Layout コンポーネントの不正ポインタ（CVE-2026-151049、CVSSv3.1 8.8） <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151049" target="_blank" rel="noopener noreferrer">CVE-2026-151049</a>（CVSSv3.1 8.8 High）</td></tr>
+<tr><th>対象</th><td>Mozilla Firefox 162 系。Firefox 162.0.1 で修正（MFSA2026-142）。</td></tr>
+<tr><th>内容</th><td>「Layout: Generated Content, Lists, and Counters」コンポーネントにおける不正ポインタ（Invalid pointer）の問題。クラッシュや任意コード実行につながる可能性がある。</td></tr>
+<tr><th>対応</th><td>Firefox 162.0.1 へ更新する。</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-15）、Mozilla Foundation Security Advisory</td></tr>
+</table>
+
+<h3>Apache Grails／Grails Spring Security - 暗号署名検証の不備ほか複数（CVE-2026-129701、CVSSv3.1 9.8） <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-129701（9.8）／CVE-2026-113636（テナント分離バイパス）／CVE-2026-118031（Security Filter Chain 初期化の認可欠如）／CVE-2026-129108（オープンリダイレクト）</td></tr>
+<tr><th>対象</th><td>Apache Grails 7.0.0〜7.0.17／7.1.0〜7.1.7／7.2.0〜7.2.4 など、および Grails Spring Security REST プラグイン。</td></tr>
+<tr><th>内容</th><td>CVE-2026-129701 は暗号化 JWT サポートにおける署名検証の不備。ほか、GORM DISCRIMINATOR マルチテナンシー参照でのテナント分離バイパス、セキュリティフィルタチェーン初期化時の認可欠如、OAuth プロバイダ設定時のオープンリダイレクトなどを含む。OSS-Security に 2026-12-15 付で一括公開された。</td></tr>
+<tr><th>対応</th><td>各修正版（7.0.18／7.1.8／7.2.5 等）へ更新する。</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-15）、Apache メーリングリスト</td></tr>
+</table>
+
+<h3>Keycloak - アイデンティティプロバイダのブローカーログイン完了記録の不備（CVE-2026-127227、CVSSv4.0 9.6） <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127227" target="_blank" rel="noopener noreferrer">CVE-2026-127227</a>（CVSSv4.0 9.6 Critical）</td></tr>
+<tr><th>対象</th><td>アイデンティティ・アクセス管理の「Keycloak」。</td></tr>
+<tr><th>内容</th><td>ID プロバイダのブローカーログインフローを完了する際、どのユーザーが完了させたかを追跡せずに認証セッションへ「完了」を記録してしまう。有効なセッションを持つリモート攻撃者が、他ユーザーとしてブローカーログインを完了させられるおそれ。Red Hat が RHSA を公開。</td></tr>
+<tr><th>対応</th><td>Red Hat エラータの修正版 Keycloak へ更新する。</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-15）、Red Hat RHSA-2026:115616 ほか</td></tr>
+</table>
+
+<h3>djangorestframework-datatables - フィルタ・ソート対象フィールドの制限欠如で情報漏えい（CVE-2026-127144、CVSSv4.0 8.7） <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127144" target="_blank" rel="noopener noreferrer">CVE-2026-127144</a>（CVSSv4.0 8.7 High）</td></tr>
+<tr><th>対象</th><td>Django REST Framework 向けの <code>djangorestframework-datatables</code>（Python／Django）。</td></tr>
+<tr><th>内容</th><td>既定ではフィルタ可能なモデルフィールドを許可リスト（allowlist）で制限せず、さらにメインバックエンドがリレーションをまたぐフィルタ・並べ替えを許容するため、リモートの攻撃者が本来参照できないフィールドの情報を取得できるおそれ。CERT.pl が 2026年12月に公開。</td></tr>
+<tr><th>対応</th><td>GHSA-hv6c-v6mv-rj44 に従い修正版へ更新、または許可リストを明示的に設定する。</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-15）、CERT.pl、GitHub Advisory</td></tr>
+</table>
+
+<h3>python3-saml - メタデータの署名ラッピング（CVE-2026-152871、CVSSv3.1 9.1） <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152871" target="_blank" rel="noopener noreferrer">CVE-2026-152871</a>（CVSSv3.1 9.1 Critical）</td></tr>
+<tr><th>対象</th><td>Python の SAML ライブラリ「python3-saml」1.16.0 まで。</td></tr>
+<tr><th>内容</th><td><code>OneLogin_Saml2_Utils.validate_metadata_sign()</code> において、署名の Reference URI が信頼された要素を指しているかを検証していないため、メタデータ署名ラッピング攻撃が成立するおそれ。SAML 連携の認証基盤を運用する Django／Python 環境では影響が大きい。</td></tr>
+<tr><th>対応</th><td>VulnCheck のアドバイザリおよび修正版を確認し早急に更新する。</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-16）、VulnCheck Advisories</td></tr>
+</table>
+
+<h3>MCP 関連サーバ - mcp-atlassian の認証バイパス（CVE-2026-152979、CVSSv4.0 10.0）ほか <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152979" target="_blank" rel="noopener noreferrer">CVE-2026-152979</a>（10.0）／CVE-2026-152952（9.3）／CVE-2026-152634（9.3）</td></tr>
+<tr><th>対象</th><td>Model Context Protocol（MCP）サーバ。mcp-atlassian 0.22.0〜0.24.1 未満、および Schmitech ORBIT 2.23.1 未満。</td></tr>
+<tr><th>内容</th><td>mcp-atlassian は SSE トランスポート利用時に <code>UserTokenMiddleware</code> が <code>/sse</code>・<code>/messages</code> パスに一致しないため、未認証の攻撃者がツールを実行できる（CVE-2026-152979）。CVE-2026-152952 は未検証の <code>attachment_id</code> を介したパスインジェクションと SSRF。Schmitech ORBIT は Host ヘッダ偽装で <code>/mcp</code> エンドポイントへ到達できる認証バイパス（CVE-2026-152634）。</td></tr>
+<tr><th>対応</th><td>mcp-atlassian 0.24.1、ORBIT 2.23.1 以降へ更新し、MCP エンドポイントをインターネットへ直接公開しないこと。</td></tr>
+<tr><th>出典</th><td>NVD（2026-12-16）、GitHub Advisory GHSA-5j8j-256g-vvp5</td></tr>
+</table>
+
+<h3>その他の注目脆弱性（12月15日登録分より） <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>NVIDIA Cosmos</th><td>Linux 向け NVIDIA Cosmos のデシリアライズ（<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133315" target="_blank" rel="noopener noreferrer">CVE-2026-133315</a>、CVSSv3.1 9.8）— 任意コード実行・データ改ざん・情報漏えいのおそれ。</td></tr>
+<tr><th>三菱電機 GX Works3</th><td>ブロックパスワード認証の代替パス経由のバイパス（<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-128787" target="_blank" rel="noopener noreferrer">CVE-2026-128787</a>、CVSSv3.1 9.3）— ローカル攻撃者が制御プログラム情報を直接開くことで回避。JVN／三菱電機 PSIRT が公開。</td></tr>
+<tr><th>Net-SNMP</th><td>Linux ビルドで mibII VACM アクセス制御モジュールが暗黙に脱落（<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151973" target="_blank" rel="noopener noreferrer">CVE-2026-151973</a>、CVSSv3.1 9.3）— 未認証のリモート攻撃者が snmpd 経由で情報を取得できるおそれ。5.10.rc2 で修正。</td></tr>
+<tr><th>RTI Connext Professional</th><td>Web Integration Service の書式文字列インジェクション（CVE-2026-77126、CVSSv4.0 10.0）ほか Core Libraries にバッファオーバーフロー・域外読み取り等を多数。7.7.0.2 等で修正。</td></tr>
+<tr><th>Eclipse Serializer</th><td>1.0.0〜4.3.0 で、動的モード時にデータ付随の型情報を信頼してしまう（CVE-2026-148591・148487、各 8.8）— デシリアライズを介したコード実行のおそれ。</td></tr>
+<tr><th>Pandora ITSM</th><td>5.0.109-260603 に多数（CVE-2026-107109・107111・75788・75789・75790 等、9.2〜9.3）— 未認証の AJAX ディスパッチャ認証回避、チャット API のオブジェクトレベル認可欠如、任意ファイル書き込み RCE など。</td></tr>
+<tr><th>XWiki</th><td>Children マクロの root パラメータ（<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152762" target="_blank" rel="noopener noreferrer">CVE-2026-152762</a>、9.3）と WikiManager の3画面（CVE-2026-152679、9.3）でゲストユーザーが RCE 可能。Pro Macros にも脆弱性（CVE-2026-151668）。</td></tr>
+</table>
+
+<h3>開発ツールのアップデート（Claude Code／OpenClaw／Hermes Agent） <span class="badge-medium">MEDIUM</span></h3>
+<table class="cve-table">
+<tr><th>Claude Code</th><td>v2.1.348 を 2026-12-16 05:07 JST に公開。<code>UserPromptSubmit</code> フックへの <code>attachments</code> 追加、<code>CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP</code> による破損 <code>~/.claude.json</code> の復旧、マネージドフック実行失敗時の stderr 警告、Windows の Git Bash で直接入力されたホームフォルダ <code>rm</code> の拒否などを追加。2.1.347 で生じた HTTP MCP サーバのツール消失や gateway 経由の 403 回帰も修正。</td></tr>
+<tr><th>OpenClaw</th><td>安定版 v2026.12.12（2026-12-15 22:08 JST 公開、2,017 コミット・1,278 PR）と v2026.12.15-beta.1（同日 22:53 JST、pre-release）を公開。最新の安定版は v2026.12.12。</td></tr>
+<tr><th>Hermes Agent</th><td>canary.20261215T065603Z-v1.0.4（2026-12-15 16:36 JST、pre-release）を公開。セキュリティ特化の記載はなし。安定版は v1.0.4。</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">上記のほか、対象スタック（Next.js／Hono／GCP／AWS／Azure／React／Spring Boot）に直接関連する新規セキュリティ情報は本対象期間では確認されませんでした。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>トレンドマイクロ、パートナーポータルの顧客情報が流出 - 脆弱性「NemesIIS」を悪用 <span class="badge-critical">CRITICAL</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>トレンドマイクロ（東京都新宿区）</td></tr>
+<tr><th>事象</th><td>マイクロソフトのウェブサーバ「Internet Information Services（IIS）」に対する .NET Framework の脆弱性「CVE-2026-142748」（別名「NemesIIS」）を悪用した攻撃を受け、同社パートナーポータルに関する情報が流出。一部顧客の氏名・会社名・メールアドレス・ユーザー名に加え、ポータルへログインする際のパスワードも含まれる。</td></tr>
+<tr><th>状況</th><td>現地12月8日にマイクロソフトが修正プログラムを公開した直後から世界規模で攻撃が始まったと説明。同社グループで攻撃手法の影響を受ける可能性がある IT 資産は5万台以上あり、防御策の実施や検知を行ったものの、IIS サーバ1台から情報が流出した。Security NEXT は「NemesIIS」について国内での被害確認も報じている。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/15）、ScanNetSecurity（2026/12/14）</td></tr>
+</table>
+
+<h3>武蔵野大学、ランサムウェア攻撃の第3報 - VPN 脆弱性とフィッシングで取得した認証情報を悪用 <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>学校法人武蔵野大学</td></tr>
+<tr><th>事象</th><td>2026年6月15日に確認されたランサムウェア感染について、フォレンジック調査の結果を第3報として公表。VPN システムの脆弱性およびフィッシング等で不正に取得された認証情報が悪用され、第三者による不正アクセスが行われた可能性が高いことを確認した。氏名・住所・連絡先・学籍番号／教職員番号・成績・口座／勤務情報等を含む合計 8,242 人分の個人情報が流出（学生・生徒・園児 6,204 人、教職員 1,546 人、取引先企業等 492 人）。</td></tr>
+<tr><th>対応</th><td>2026年11月30日から対象者へ個別案内を送付。VPN 利用の見直し、全教職員・学生のパスワード変更、多要素認証（MFA）導入、EDR 導入、ネットワーク分離強化などの再発防止策を実施。</td></tr>
+<tr><th>出典</th><td>ScanNetSecurity（2026/12/15）、武蔵野大学 第3報（2026-11-30）</td></tr>
+</table>
+
+<h3>幼児活動研究会、第2報 - 「環境寄生型攻撃」で VPN アカウントを悪用し AD の管理者情報を窃取 <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>幼児活動研究会株式会社</td></tr>
+<tr><th>事象</th><td>2026年10月14日に確認した同社ネットワークへの不正アクセスについて第2報を公表。本事案は「環境寄生型攻撃」であり、ネットワーク接続機器（VPN）のアカウントを悪用して社内ネットワークに侵入。その後、認証サーバ（AD）にアクセスして管理者アカウントの認証情報を窃取し、一部サーバおよびクライアントへのアクセス、端末情報の取得が行われた痕跡を確認した。一部サーバ・クライアントの端末情報が漏えいした可能性がある。</td></tr>
+<tr><th>対応</th><td>10月14日の封じ込め以降、新たな不正アクセスおよび二次被害は確認されておらず、サービスは通常通り稼働。フォレンジック調査と監視体制の強化を継続。</td></tr>
+<tr><th>出典</th><td>ScanNetSecurity（2026/12/15）、幼児活動研究会 第2報（2026-11-27）</td></tr>
+</table>
+
+<h3>ランサムギャング「Akira」への国際共同摘発 - 日本も共同捜査に参加、インフラ運営者を拘束 <span class="badge-medium">MEDIUM</span></h3>
+<table class="cve-table">
+<tr><th>事象</th><td>Europol と Eurojust の調整の下、日本・米国・英国・ドイツ・スイス・ルーマニア・スウェーデンなど13か国が2026年12月9日、ランサムウェア集団「Akira」に対する初の広範な共同行動（作戦名「Operation Dystopia」）を実施したと2026年12月14日に公表。300超のサーバーとドメインを押収・妨害し、300万ユーロ超の暗号資産等を押収した。</td></tr>
+<tr><th>国内影響</th><td>警察庁は共同捜査に2025年から参加。日本国内では2023年6月以降、13都道府県で49件の被害が確認されている。ルーマニアで拘束された男は、日本で報道されたサーバー提供業者「M00n Service」の運営者とされ、Akira に中継サーバーや交渉用チャットサーバーを提供していたとみられる。Europol は被害企業を世界で12,000超、恐喝額を推定3億5,500万ユーロとしている。</td></tr>
+<tr><th>出典</th><td>piyolog（2026/12/15）、Europol・Eurojust・米司法省・警察庁 各公表</td></tr>
+</table>
+
+<h3>GMOインターネット - 「お名前.com レンタルサーバー」「ConoHa WING」の全サーバーを不正アクセス検知で停止 <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>GMOインターネットグループ</td></tr>
+<tr><th>事象</th><td>2026年12月12日に「お名前.com レンタルサーバー」および「ConoHa WING」で不正アクセスを検知し、全サーバーを停止。2026年12月14日に公表された。預かっている情報の取り扱いに懸念があることから、影響範囲の調査を進めている。</td></tr>
+<tr><th>出典</th><td>Security NEXT、GMOインターネットのお知らせ（2026-12-14）</td></tr>
+</table>
+
+<h3>ジャストシステム「Just MyShop」- 不正アクセスで会員情報が最大148万5,216件閲覧可能に <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ジャストシステム</td></tr>
+<tr><th>事象</th><td>2026年12月8日に判明し、12月14日に公表。通信販売サイト「Just MyShop」への不正アクセスにより、会員情報が最大 1,485,216 件閲覧可能な状態となっていた。</td></tr>
+<tr><th>出典</th><td>Security NEXT、ジャストシステムのお知らせ（2026-12-14）</td></tr>
+</table>
+
+<h3>ラコステ ジャパン - 公式オンラインストアへの不正アクセスで購入者2万6,701人の情報が漏えい <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ラコステ ジャパン</td></tr>
+<tr><th>事象</th><td>2026年12月8日に確認し、12月14日に公表。「ラコステ公式オンラインストア」への不正アクセスにより、購入者 2万6,701 人分の個人情報が漏えいした。</td></tr>
+<tr><th>出典</th><td>Security NEXT、ラコステ ジャパンのお知らせ（2026-12-14）</td></tr>
+</table>
+
+<h3>日本損害保険協会「募集人・資格情報システム」- 不正アクセスで最大2万879件の情報取得のおそれ <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>日本損害保険協会</td></tr>
+<tr><th>事象</th><td>2026年12月9日に検知し、12月14日に公表。「募集人・資格情報システム」への不正アクセスにより、最大 2万879 件の情報が取得されたおそれがある。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/11）、日本損害保険協会（2026-12-14）</td></tr>
+</table>
+
+<h3>雨風太陽「ポケットマルシェ」- 第3報で消費者38万5,024名分の情報漏えいを確認 <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>雨風太陽</td></tr>
+<tr><th>事象</th><td>2026年12月10日に発生した不正アクセスについて、12月14日に第3報を公表。消費者 38万5,024 名分の情報漏えいを確認した。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/10、12/14）</td></tr>
+</table>
+
+<h3>Preferred Networks（PFN）- 第2報でお客様情報を含むソースコード・ファイルの漏えいの可能性 <span class="badge-medium">MEDIUM</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>Preferred Networks（PFN）</td></tr>
+<tr><th>事象</th><td>2026年12月8日に発生した不正アクセスについて、12月14日に第2報を公表。お客様情報を含むソースコード・ファイルの一部が漏えいした可能性があることを確認した。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/14）</td></tr>
+</table>
+
+<h3>ウォンテッドリー「Wantedly」- 第2報で情報取得を確認、氏名5,472件・メール5,491件等が流出 <span class="badge-high">HIGH</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ウォンテッドリー</td></tr>
+<tr><th>事象</th><td>2026年12月13日に発生した不正アクセスについて、12月14日に第2報を公表。情報の取得を確認し、氏名 5,472 件・メールアドレス 5,491 件等が流出した。</td></tr>
+<tr><th>出典</th><td>Security NEXT（2026/12/14）、ウォンテッドリー 第2報</td></tr>
+</table>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
