@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-15 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-15 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 対象期間内の新規リリースはなし（最新 v2.1.346）</h2>
+<p>公式RSSフィード（code.claude.com/docs/en/changelog/rss.xml）を確認いたしましたが、対象期間（2026-12-14 09:00 〜 2026-12-15 09:00 JST）に公開された新規リリースは確認されませんでした。最新バージョンは <strong>v2.1.346</strong>（2026-12-12 09:09 JST 公開）です。</p>
+<h3>📌 最新版 v2.1.346 の主な内容（参考）</h3>
+<ul>
+  <li><strong>sandbox.allowNewRepositories</strong>: macOSサンドボックス内のコマンドがプロジェクト内でgitリポジトリをclone・作成できるようになる設定を追加</li>
+  <li><strong>OTEL_LOG_SYSTEM_PROMPTS</strong>: カスタム／追記システムプロンプトをOpenTelemetryのトレーススパンに載せる（既定はオフ）</li>
+  <li><strong>OpenTelemetry拡張</strong>: スパンに <code>error.type</code>・リクエスト設定・ツール名を追加。失敗ターンが status=error になるため、ダッシュボードの集計に注意</li>
+  <li><strong>claude mcp get</strong>: Authorization トークン等のシークレットヘッダー・環境変数を <code>[REDACTED]</code> として隠蔽</li>
+  <li><strong>バックグラウンドMCPツール</strong>: 50,000文字超の結果はファイルへ退避しコンテキスト消費を削減（<code>anthropic/maxResultSizeChars</code> で上限変更可）</li>
+  <li><strong>Linux（破壊的変更）</strong>: サンドボックスがPATH順に関わらずシステムの <code>bwrap</code> / <code>socat</code> を起動するよう変更</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog</a></p>
+
+<h2>🤖 Hermes Agent — v1.0.4（2026-12-15 00:00 JST 公開）</h2>
+<p>v1.0.3 以降にマージされた約146本のPRを安定版チャネル（デスクトップアプリ、Microsoft Store、CLI、Docker、Hermes Cloud）へまとめたパッチリリースです。対象ウィンドウは非マージコミット480件・1,353ファイル（+59,788 / −14,989）、マージ済みPR 146件・クローズIssue 49件という規模になりますわ。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>過去プロンプトからの入力補完</strong>: CLIと同様の composer オートコンプリートをデスクトップアプリにも追加</li>
+  <li><strong>モデル一覧の即時更新</strong>: タイマー更新ではなく、ピッカーを開いた時点でモデル一覧をリフレッシュ</li>
+  <li><strong>音声まわり</strong>: 音声通話・Voice Chat・ディクテーションで入力中の単語と波形をライブ表示、Dictate は単一のオン／オフスイッチに</li>
+  <li><strong>デスクトップからのプロバイダーサインイン</strong>: CLIバックエンドのプロバイダーへのログインとアカウント追加をGUIで実施可能に</li>
+  <li><strong>プラグイン自動更新</strong>: 既定でオン。何を更新したかの通知も表示</li>
+  <li><strong>設定書き込みの堅牢化</strong>: クロスプロセスロックと compare-and-set を導入し、同時書き込みの競合を防止</li>
+  <li><strong>security.require_https_downloads</strong>: 平文HTTPのnpmミラーを明示的に拒否するためのオプションを追加</li>
+  <li><strong>Responses API の compaction_trigger</strong>: 対象ルートで手動 <code>/compress</code> に利用可能に</li>
+</ul>
+<h3>📦 更新方法</h3>
+<ul>
+  <li>デスクトップアプリ: 自動更新、または配布版をダウンロード</li>
+  <li>CLI: <code>hermes update</code>、またはインストーラーを再実行</li>
+  <li>Docker / Hermes Cloud: <code>nousresearch/hermes-agent:stable</code>（または <code>:latest</code>）</li>
+</ul>
+<p>なお、canary チャネルでは <code>canary.20261214T150348Z-v1.0.4</code>（2026-12-15 01:06 JST 公開）と <code>canary.20261214T070524Z-v1.0.3</code>（2026-12-14 16:49 JST 公開）も確認されておりますわ。</p>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.4">Hermes Agent v1.0.4</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.11（2026-12-14 19:47 JST 公開）／ v2026.11.33（2026-12-14 13:02 JST 公開）</h2>
+<p>チャット・アップデート・モデル・自動化の安定性に焦点を当てたパッチリリースです（164 PR・直接コミット62件・貢献者67名）。あわせて、LTS相当の <code>extended-stable</code> チャネル向けに <strong>v2026.11.33</strong> も公開されました。</p>
+<h3>🔧 主な変更（v2026.12.11）</h3>
+<ul>
+  <li><strong>Web UI</strong>: コマンドパレットでマウスを動かさず矢印キーでスクロールした際に誤った項目が開く問題を修正</li>
+  <li><strong>「wait」の誤動作修正</strong>: メッセージとして送られるべき「wait」が進行中チャットを停止させてしまう問題を解消</li>
+  <li><strong>チャットキュー</strong>: ライブ更新後に古い履歴が読み込まれると配信済みメッセージがキューに再出現する問題を修正</li>
+  <li><strong>セッションタイトル</strong>: 再起動指示などの内部通知がタイトルやサイドバープレビューに混入しないよう修正</li>
+  <li><strong>オンボーディング</strong>: シークレット参照モードでCLI引数のAPIキーと環境変数が食い違う場合、黙って環境変数を使わず停止するよう変更</li>
+  <li><strong>更新処理</strong>: devチャネルのGitチェックアウトで <code>openclaw update --tag</code> が指定リリースではなく最新mainを導入してしまう問題を修正</li>
+  <li><strong>メモリ</strong>: 圧縮を繰り返しても、エージェントが読み書きしたファイルパスをチャット要約に保持</li>
+  <li><strong>モデル／プロバイダー</strong>: Google AI Ultra プランでサインイン時、共有月間枠の残量（割合・リセット日）を Models → Providers → Google や <code>/status</code>、<code>openclaw models status</code> で確認可能に</li>
+  <li><strong>ネイティブアプリ</strong>: プロプライエタリNVIDIAドライバー環境でLinuxデスクトップが起動直後にクラッシュする問題を修正</li>
+  <li><strong>ブラウザ／Computer Use</strong>: リサイズされたビューポートのスクリーンショットで座標スケーリングを表示し、クリック位置のずれを軽減</li>
+</ul>
+<h3>🛡️ extended-stable v2026.11.33 のハイライト</h3>
+<ul>
+  <li><strong>安全なアップデート</strong>: 自動更新のスケジュール、次期リリースでのリハーサル、中断した更新の再開</li>
+  <li><strong>会話の復元</strong>: Gateway再起動をまたいで初回応答やサブエージェント結果を保持、キュー済みフォローアップを再開</li>
+  <li><strong>ClawHubエージェントテンプレート</strong>: <code>CLAW.md</code> マニフェスト1枚で信頼済みパッケージからエージェントを追加</li>
+  <li><strong>ブラウザハンドオフ</strong>: Control UI からエージェントのブラウザを、作業を止めずに引き継ぎ</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.11">OpenClaw v2026.12.11</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.33">v2026.11.33</a></p>
+
+<h2>🐋 Orca — v1.4.310（2026-12-14 19:06 JST 公開）</h2>
+<p>待望のマルチウィンドウ対応が入ったリリースです。あわせて Antigravity の新しいサインイン方式、Telegram コネクター、多数の性能改善が含まれておりますわ。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>マルチウィンドウ</strong>: Bot・プロジェクト・ワークスペース・タブを右クリックから別ウィンドウへ切り出し可能に。ウィンドウごとに独立したサイドバーを持ち、前回の位置で再開</li>
+  <li><strong>エージェントCLI更新のUI刷新</strong>: サイドバーに出続けていた更新通知を廃止し、ステータスバーと新しいポップオーバーへ移動。更新を「このマシンのみ」か「接続中の全マシン」か選択可能に</li>
+  <li><strong>Antigravity の新サインイン</strong>: <code>agy login</code> ベースの方式に対応し、Googleアカウントを他プロバイダーと同様に保存・切替可能に</li>
+  <li><strong>Telegram コネクター</strong>: Connectors → Add → Telegram からボットを接続。未サインインでも動作し、ローカルまたはペアリング済みホスト上で稼働</li>
+  <li><strong>性能改善</strong>: エージェントのステータス更新ごとの処理を大幅削減。巨大なチャット履歴はページ単位で読み込み、メモリ枯渇を回避</li>
+  <li><strong>AIプロバイダーアカウント一覧</strong>: Settings → AI Provider Accounts で各プロバイダーの現在アカウントと使用量を一覧表示</li>
+  <li><strong>スマートフォン</strong>: MP4／MOVの即時プレビュー、HTML添付のページ表示、Automations一覧の検索に対応（デスクトップ更新＋アプリ再起動で反映）</li>
+</ul>
+<p>なお、Windows ARM64 は本リリースでも v1.4.308 のまま据え置かれています。また、ボット向け「New Home Chat」ボタンはUI整理のため削除され、代わりにボットの Home Chat で <code>/clear</code> を実行する形になりました。</p>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.310">Orca v1.4.310</a></p>
+
+<h2>⚡ Next.js — v16.6.0-canary.19（2026-12-15 08:50 JST 公開）</h2>
+<p>canary チャネルのみの更新です。安定版の新規リリースは対象期間内には確認されませんでした。canary はプレビュー版のため、本番採用は安定版の公開をお待ちくださいませ。</p>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases">Next.js Releases</a></p>
+
+<h2>☁️ AWS — 12月14日〜15日公開の主なアップデート</h2>
+<ul>
+  <li><strong>Amazon Cognito Identity SDK for JavaScript v10</strong>（2026-12-15 04:00 JST）: パスキー、選択式認証、メールワンタイムパスワード、認証アプリによるMFA、マルチリージョンレプリカ間のフェイルオーバーに対応。AWS SDK や Amplify への依存が不要に。v6からのアップグレードでも既存セッションを引き継ぎ</li>
+  <li><strong>AWS Transit Gateway の Policy-Based Routing が一般提供</strong>（2026-12-15 03:23 JST）: 送信元／宛先IP・ポート・プロトコルの組み合わせで転送を制御。追加のVPCホップなしでセキュリティ検査や経路分離が可能。まずは GovCloud (US-East / US-West) で提供</li>
+  <li><strong>AWS Network Firewall が Agentic Offensive Frameworks を検知</strong>（2026-12-15 03:00 JST）: ARTEX、HexStrike、PentAGI、Strix など11種のAOFに関するIoCsをマネージドルールグループへ追加。既存ポリシーは追加設定なしで保護</li>
+  <li><strong>DynamoDB グローバルテーブル（MRSC）</strong>（2026-12-15 02:00 JST）: データ入りの単一リージョンテーブルを、稼働中のままマルチリージョン強整合のグローバルテーブルへ変換可能に</li>
+  <li><strong>AWS CodeBuild が Lambda MicroVM コンピュートに対応</strong>（2026-12-15 01:10 JST）: 最大32GBメモリ・16 vCPU・128GBディスク、ビルドタイムアウト最大8時間。既存 buildspec はそのまま利用可</li>
+  <li><strong>AWS アシスタントが IAM 権限なしでも一般ガイダンスを提供</strong>（2026-12-14 17:00 JST）: 公開ナレッジベースの回答は権限設定不要・追加コストなし。アカウントリソースへのアクセスは行わない</li>
+</ul>
+<p>🔗 <a href="https://aws.amazon.com/about-aws/whats-new/recent/">AWS What's New</a></p>
+
+<h2>☁️ GCP — 2026-12-14 のリリースノート</h2>
+<ul>
+  <li><strong>BigQuery「Pipelines &amp; Connections」ページがGA</strong>: 従来の Data transfers／Scheduling／Scheduled queries の各ページを恒久的に統合し、データ統合資産の管理・監視を一箇所に集約</li>
+  <li><strong>パイプラインのプロパティグラフ（Preview）</strong>: リレーショナルテーブルやビューをグラフのノード／エッジとしてモデル化可能に</li>
+</ul>
+<p>🔗 <a href="https://docs.cloud.google.com/release-notes">Google Cloud Release Notes</a></p>
+
+<p class="empty-notice"><strong>Azure</strong>（公式更新フィードを取得できず確認不可）、<strong>React</strong>（対象期間内の新規リリースなし）、<strong>Python / Django / Java / Spring Boot / Hono / Claude API・SDK</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
