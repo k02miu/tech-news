@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-17 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-17 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>Google Chrome 159.0.8154.107／.108 - 脆弱性236件を修正、Critical 22件</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 22件（High 196件、Medium 11件、Low 7件）</td></tr>
+<tr><th>影響製品</th><td>Google Chrome（Windows／macOS／Linux）</td></tr>
+<tr><th>修正版</th><td>159.0.8154.108／159.0.8154.107</td></tr>
+</table>
+<ul>
+<li>Google は現地時間2026年12月15日、Windows／macOS 向けに「Chrome 159.0.8154.108」「同159.0.8154.107」、Linux 向けに「同159.0.8154.107」を公開。あわせて236件の脆弱性を修正した。</li>
+<li>最上位 Critical 22件のうち18件は解放後メモリ使用。ページ遷移の Navigation の CVE-2026-153119、ネットワーク処理の CVE-2026-153268、Tint のバッファオーバーフロー CVE-2026-153241、型の取り違え CVE-2026-153324、不適切なポインタ参照 CVE-2026-153227 など。</li>
+<li>細工したHTMLページを開くと、サンドボックス外で任意コードを実行されるおそれ。</li>
+</ul>
+
+<h3>Apple「iOS 27.3」「iPadOS 27.3」- 137件を修正、悪用確認済みの libxslt CVE-2026-125350 に対応</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（悪用確認済み）</td></tr>
+<tr><th>影響製品</th><td>iPhone／iPad（iOS 27.3 未満、iPadOS 27.3 未満）</td></tr>
+<tr><th>修正版</th><td>iOS 27.3／iPadOS 27.3</td></tr>
+</table>
+<ul>
+<li>Apple は現地時間2026年12月14日、「iOS 27.3」「iPadOS 27.3」を公開し、CVEベースで137件の脆弱性を修正した。カーネルはメモリの二重解放 CVE-2026-132463、整数アンダーフロー CVE-2026-132460 ほか9件、WebKit 関連は27件。</li>
+<li>XML変換ライブラリ libxslt の二重解放 CVE-2026-125350 は悪用が確認済み。細工したウェブコンテンツの処理でメモリ破壊に至るおそれがある（Google が2026年11月9日の Chrome 更新で悪用を確認済み）。Apple は自社端末を標的とした攻撃には言及していない。</li>
+</ul>
+
+<h3>米 CISA KEV に2件追加 - VMware vCenter Server と ONLYOFFICE Workspace</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（悪用確認・KEV登録）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-123903（VMware）、CVE-2026-142119（ONLYOFFICE）</td></tr>
+<tr><th>対応期限</th><td>2026年12月18日（米行政機関）</td></tr>
+</table>
+<ul>
+<li>米 CISA は現地時間2026年12月15日、悪用が確認された脆弱性カタログ（KEV）に2件を追加した。VMware vCenter Server の CVE-2026-123903 はディレクトリサービスの認証回避で、管理者アカウントの作成や SSO の機密情報取得に至るおそれ（既報）。</li>
+<li>ONLYOFFICE Workspace の CVE-2026-142119 は、Linux で Mono を利用する環境が対象で、認証ページの ViewState を適切に検証せず、サービスアカウント権限で任意コマンドを実行されるおそれ（2026年11月18日のアップデートで修正済み）。</li>
+</ul>
+
+<h3>サイボウズ リモートサービス 4.1.0〜4.1.5 - 重要な機能に対する認証の欠如でサービス停止</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">重要</span>（CVSSv4.0 8.7／CVSSv3.0 7.5）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138572（CyVDB-4318、JVN#73724633）</td></tr>
+<tr><th>修正版</th><td>サイボウズ リモートサービス 4.2.0（2026年6月8日リリース）</td></tr>
+</table>
+<ul>
+<li>サイボウズが2026年12月11日に公表、JPCERT/CCの調整を経て12月14日に JVN で情報公開。Security NEXT が12月16日に報道した。</li>
+<li>重要な機能において認証が行われていないことに起因し、稼働サーバへ細工したパケットを送信されるとサービス拒否（DoS）状態に陥るおそれ。最新版へのアップデートを呼びかけている。</li>
+</ul>
+
+<h3>Apache Tomcat - 17件の脆弱性に対するアドバイザリ、11.0.30／10.1.63／9.0.125 で修正（JVNVU#92029921）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（複数のDoS・リクエストスマグリングを含む）</td></tr>
+<tr><th>影響製品</th><td>Apache Tomcat（11.0系／10.1系／9.0系）</td></tr>
+<tr><th>修正版</th><td>11.0.30／10.1.63／9.0.125</td></tr>
+</table>
+<ul>
+<li>JVN公開 2026/12/16 11:00 JST（JVNVU#92029921）。Apache Software Foundation が17件の脆弱性に対するアドバイザリを公表した。</li>
+<li>含まれる主なものは、AJP リクエストスマグリング（CVE-2026-135329）、AJP レスポンス混同（CVE-2026-135281）、bare LF 処理によるHTTPリクエストスマグリング（CVE-2026-136767）、WebDAV の末尾スラッシュで exact-path／拡張子制約を回避（CVE-2026-138046）、WebDAV の COPY/MOVE で保護されない特殊パス（CVE-2026-136450）。</li>
+<li>LockOutRealm の先頭・末尾空白による回避（CVE-2026-118580）、厳格な SNI 検証の絶対ドメイン名による回避（CVE-2026-94232）、Remote*Valve の invalidAuthenticationWhenDeny が認証を起動しなくなる問題（CVE-2026-135902）など認証まわりの修正も含む。</li>
+<li>コンテキストパス正規化の三次関数的 CPU 消費（CVE-2026-137599）、h2c preface 待ちのタイムアウト欠如（CVE-2026-135103）、HTTP/2 関連の複数のDoS・混同（CVE-2026-137918、CVE-2026-133868、CVE-2026-136989、CVE-2026-132614）、TLS モードクラスタが UDP で未認証チャネルメッセージを受信（CVE-2026-140028）、WebSocket permessage-deflate の LZ77 ウィンドウ不整合（CVE-2026-136824）、AsyncContext.dispatch() の接続リーク（CVE-2026-137115）も修正。</li>
+</ul>
+
+<h3>NTTデータ先端技術 Hinemos ver.7.x - 重要な機能に対する認証の欠如でリポジトリ登録情報を取得（JVN#11272932）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（CVSSv4.0 8.2／CVSSv3.0 5.9）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-142765（CWE-306）</td></tr>
+<tr><th>影響製品</th><td>Hinemos ver.7.2.0、ver.7.1.0〜7.1.2、ver.7.0.0〜7.0.4</td></tr>
+</table>
+<ul>
+<li>JVN公開 2026/12/16 16:00 JST（JVN#11272932）。統合運用管理ソフト Hinemos に、重要な機能に対する認証の欠如の脆弱性がある。</li>
+<li>当該製品が稼働するサーバへネットワーク経由で接続可能な、認証されていない遠隔の攻撃者によって、管理対象ノードのリポジトリ登録情報が取得される可能性がある。</li>
+<li>対策は、保守契約ユーザーはパッチ適用、OSS版は修正済みソースのビルド適用。不可の場合はマネージャサーバへの接続元IPをファイアウォールで限定する回避策。報告者はパソナ 山田正樹氏、IHI 碓氷真之氏。</li>
+</ul>
+
+<h3>Berri AI LiteLLM v1.108.0 未満 - アクセス制限不備で他テナントの情報を取得（JVN#57289356）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">Medium</span>（CVSSv4.0 5.3／CVSSv3.0 4.3）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-149240（CWE-639）</td></tr>
+<tr><th>修正版</th><td>v1.108.0（LTS）</td></tr>
+</table>
+<ul>
+<li>JVN公開 2026/12/16 12:00 JST（JVN#57289356）。LLMゲートウェイ LiteLLM の v1.108.0 より前のバージョンに、ユーザー制御可能な値による認可処理の回避（CWE-639）がある。</li>
+<li>認証済みの攻撃者により、本来アクセス権のない他テナントの情報が取得される可能性がある。最新版（LTS）へのアップデートを推奨。報告者は三井物産セキュアディレクション 野口晋義氏。</li>
+</ul>
+
+<h3>NECパーソナルコンピュータ製タブレット - Android Verified Boot に既知のテスト用鍵をそのまま使用（JVN#11335265）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（CVSSv4.0 7.0／CVSSv3.0 6.6）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-92777（CWE-1391：脆弱な認証情報の使用）</td></tr>
+<tr><th>影響製品</th><td>NECパーソナルコンピュータ製の複数タブレット</td></tr>
+</table>
+<ul>
+<li>JVN公開 2026/12/16 12:00 JST（JVN#11335265）。複数のタブレットの AVB（Android Verified Boot）機能で、AOSPで公開されているテスト用の鍵をそのまま使用している。</li>
+<li>当該デバイスへの物理的アクセスにより、細工されたシステムイメージをインストールされる可能性がある。対策はメーカー提供の最新版へのアップデート。報告者 松原正佳氏。</li>
+</ul>
+
+<h3>MediaTek Wi-Fi ドライバ mt_wifi - 802.11 フラグメント再構成のヒープバッファオーバーフロー（VU#171529／JVNVU#90965513）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（PoC公開）</td></tr>
+<tr><th>影響製品</th><td>MediaTek 製 Wi-Fi AP ドライバ mt_wifi 採用機器（多数のルーター・IoT）</td></tr>
+<tr><th>情報源</th><td>CERT/CC VU#171529、JVNVU#90965513</td></tr>
+</table>
+<ul>
+<li>JVN公開 2026/12/16 11:00 JST（JVNVU#90965513）。CERT/CC が MediaTek Wi-Fi AP ドライバに関するアドバイザリ（VU#171529）を公表した。802.11 フラグメント再構成処理にヒープベースのバッファオーバーフローがある。</li>
+<li>研究者は2026年12月12日、mt_wifi の認証回避など複数の脆弱性を事前調整なしに技術解説・PoCとともに公開した（通称「SAEnguine」）。IoT・ルーター機器の運用者は影響の有無を確認されたい。</li>
+</ul>
+
+<h3>Siemens製品 2026年12月 アップデート - 新規15件・更新18件（NemesIIS／iis2bleed、Java4Shell を含む、JVNVU#94213869）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（メモリ破損・UAF・BOF 等を複数含む）</td></tr>
+<tr><th>影響製品</th><td>SIMATIC S7-1500／S7 PLC Webサーバ、SENTRON、COMOS、Tecnomatix、Mendix、Industrial Edge、SCALANCE、WIBU CodeMeter Runtime ほか</td></tr>
+<tr><th>情報源</th><td>JVNVU#94213869（2026/12/16 更新）</td></tr>
+</table>
+<ul>
+<li>Siemens が各製品向けアドバイザリを公表（新規15件・更新18件）。SIMATIC S7-1500／S7 PLC Webサーバの複数脆弱性（SSA-100665、SSA-289944、SSA-339744、SSA-591731）、SENTRON 7KT PAC1261 Data Manager のUAF（SSA-427637）、COMOS の PDFium ヒープBOF（SSA-442511）、Tecnomatix Plant Simulation のファイル解析（SSA-471625）などを含む。</li>
+<li>Private Mendix Platform／Industrial Edge の「Java4Shell」（SSA-489635、SSA-272816）、SCALANCE LPE9403／LPE9423 のメモリ破損（SSA-778413）、WIBU CodeMeter Runtime（SSA-909171）、SICAM FCM Configurator のパストラバーサル（SSA-924499）、「NemesIIS」「iis2bleed」（SSA-774070）も対象。ICS 運用環境は早急な確認を。</li>
+</ul>
+
+<h3>Mozilla「Firefox 162.0.1」- 重要度「高」の脆弱性 CVE-2026-151049 を修正</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（CVSSv3.1 8.8）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-151049（無効なポインタの扱い）</td></tr>
+<tr><th>修正版</th><td>Firefox 162.0.1</td></tr>
+</table>
+<ul>
+<li>Mozilla は現地時間2026年12月15日、セキュリティアップデート「Firefox 162.0.1」を公開。ページ上に生成するコンテンツやリスト、カウンタの表示を担うコンポーネントで無効なポインタを扱う問題を修正した。</li>
+<li>あわせて、Windows 環境で起動後に最大30秒間応答しなくなる不具合なども修正。</li>
+</ul>
+
+<h3>Claude Code v2.1.349／v2.1.350（2026-12-16 公開）</h3>
+<table class="cve-table">
+<tr><th>種別</th><td>ツール（セキュリティ関連の修正を含む）</td></tr>
+<tr><th>主な変更</th><td>MCP サインインのスコープ要求修正、サンドボックス挙動の変更、git status/diff/log を先に確認するよう変更</td></tr>
+</table>
+<ul>
+<li>MCP サインインがサーバの指定するスコープを要求しない問題を修正（後に拒否されるトークンの発行を防止）。ツール呼び出し中に認証を求める MCP サーバ／claude.ai コネクタに対し、サインインプロンプトを追加。</li>
+<li>sandbox.autoAllowBashIfSandboxed 有効時に Monitor ツールが常に許可を求める問題を修正。Claude の git status／diff／log を auto モード以外では先に確認するよう変更。macOS／Linux のサンドボックスでシェル起動ファイルを空フォルダで実行するなどの変更。</li>
+<li>10,000字超の Bash コマンドが deny/ask ルール言及でブロックされる回帰（2.1.347）なども修正。Pro/Max/Ultra の opt-in beta で MCP サーバからのイベント購読を追加。</li>
+</ul>
+
+<h3>OpenClaw v2026.12.15-beta.2（2026-12-16 14:30 JST 公開、pre-release）</h3>
+<table class="cve-table">
+<tr><th>種別</th><td>ツール（アクセス制御・ロール確認の修正を含む）</td></tr>
+<tr><th>安定版</th><td>v2026.12.12</td></tr>
+</table>
+<ul>
+<li>ポータルが対象を開く際に設定済みアクセス規則を遵守するよう修正、コマンド自動化が有効化されたジョブの保存前に作成者のロールを確認するよう修正。</li>
+<li>MCP 接続で発行元の記録がない古いサインインは再サインインを要求。電話通知をエージェントへ転送する際に信頼できないコンテンツとして扱う変更、Android がペアリングコードに対し Gateway 証明書を検証する修正など。</li>
+</ul>
+
+<h3>Hermes Agent v1.0.5（2026-12-16 公開）</h3>
+<table class="cve-table">
+<tr><th>種別</th><td>ツール（セキュリティ特化の記載なし）</td></tr>
+<tr><th>内容</th><td>v1.0.4 以降の358 PR をまとめたロールアップ</td></tr>
+</table>
+<ul>
+<li>2026-12-16 22:28 JST 公開の Hermes Agent v1.0.5（安定版）。v1.0.4 以降で1,413 非マージコミット・358 PR・44 issue をまとめたパッチで、CLI・デスクトップアプリ・Microsoft Store・Docker・Hermes Cloud 向け。</li>
+<li>名前付き SSH マシンをエージェントデバイスとして扱う hermes machines などを含む。セキュリティ特化の記載はない。同日07:25には canary.20261216T064443Z-v1.0.4 も公開。</li>
+</ul>
+
+<h3>SmartOS の複数バージョン - OS コマンドインジェクション（VU#368168／JVNVU#91150771）</h3>
+<table class="cve-table">
+<tr><th>種別</th><td>OS コマンドインジェクション</td></tr>
+<tr><th>情報源</th><td>CERT/CC VU#368168、JVNVU#91150771</td></tr>
+</table>
+<ul>
+<li>JVN公開 2026/12/16 11:00 JST。CERT/CC が SmartOS の複数バージョンに OS コマンドインジェクションの脆弱性があると公表した。影響範囲・対策は CERT/CC のアドバイザリを参照。</li>
+</ul>
+
+<hr>
+<p class="empty-notice">Next.js／Django／Hono／AWS／Azure／React／SpringBoot に直接関連する新規セキュリティ情報は本対象期間では確認されませんでした。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>ゴルフ・ドゥ - 中古ゴルフ用品通販「ゴルフドゥ！オンラインショップ」に不正アクセス、個人情報2万9750人分が流出（2026-12-14 判明）</h3>
+<table class="cve-table">
+<tr><th>規模</th><td>重複除外で2万9750人分</td></tr>
+<tr><th>原因</th><td>問い合わせ機能プログラムの脆弱性を悪用</td></tr>
+<tr><th>判明</th><td>2026-12-14</td></tr>
+</table>
+<ul>
+<li>2026年12月14日、顧客から「身に覚えのないパスワード再設定メールが届いた」との連絡があり、調査の結果、問い合わせ機能に使われているプログラムの脆弱性を突かれて不正アクセスを受け、個人情報が流出したことが判明した。</li>
+<li>対象は、マイページから問い合わせをした2万9740人の氏名、商品詳細画面から問い合わせをした1万4230人の氏名・メールアドレス・問い合わせ内容など。重複を除いた個人情報は2万9750人分。</li>
+<li>同社は個人情報保護委員会・JIPDECへ報告し、対象顧客へ順次メールで連絡。脆弱性を修正するとともに、他プログラムへの影響と同様の脆弱性の有無を調査中。Security NEXT 2026/12/16。</li>
+</ul>
+
+<h3>【続報】日刊スポーツ - ランサムウェア障害で約30社の新聞番組表に影響、12日にはほぼ平常復旧（2026-12-16 報道）</h3>
+<table class="cve-table">
+<tr><th>初報</th><td>2026-12-08（新聞製作システムの障害）</td></tr>
+<tr><th>影響</th><td>番組表を受託する新聞社 約30社</td></tr>
+<tr><th>復旧</th><td>同月12日には全新聞社へほぼ平常どおり提供</td></tr>
+</table>
+<ul>
+<li>日刊スポーツホールディングスは、日刊スポーツ新聞東京本社の新聞製作システムで2026年12月8日にランサムウェアに起因すると見られる障害が発生したことを明らかにした。コンテンツ提供に影響が出た。</li>
+<li>東京本社がテレビ・ラジオの番組表作成を受託している新聞社 約30社に、9日より番組表の体裁が通常と異なったり一部を掲載できなかったりする影響。うち約20社は9日午後までに通常どおり提供可能となり、残る約10社は復旧に時間を要したが、12日には全新聞社へほぼ平常どおり提供できた。</li>
+<li>引き続き調査を進めており、ランサムウェアによるサイバー攻撃を原因と見ている。Security NEXT 2026/12/16。</li>
+</ul>
+
+<h3>【続報】西武ホールディングス「SEIBU PRINCE CLUB」- 会員約286万人分の個人情報が外部流出（2026-11-19〜12-01 侵害、2026-12-16 報道）</h3>
+<table class="cve-table">
+<tr><th>規模</th><td>会員 約286万人分</td></tr>
+<tr><th>侵害期間</th><td>2026-11-19 〜 2026-12-01</td></tr>
+<tr><th>流出項目</th><td>氏名・住所・電話番号・生年月日・性別・メール・配偶者の有無・ポイント数・PASMO番号 など</td></tr>
+</table>
+<ul>
+<li>西武ホールディングスと西武・プリンスホテルズワールドワイドは、2026年11月19日から12月1日にかけて、第三者がサイト内マイページの会員情報を照会する機能へ直接アクセスを繰り返し、一部の会員情報が流出したことを明らかにした。</li>
+<li>2026年12月4日、「Seibu Prince Global Rewards」サイト内マイページの「興味・関心事」への不審なアクセスを確認し、登録・変更機能や会員情報照会機能を停止して調査したところ判明。第三者による登録内容の改ざん・削除が生じていないか調査を進めている。</li>
+<li>個人情報保護委員会へ報告し、対象顧客へメールで順次通知。パスワードやクレジットカード番号は含まれない。Security NEXT 2026/12/16。</li>
+</ul>
+
+<h3>【続報】ジョーシス（Josys）不正アクセス - コロプラへ波及、窃取された認証情報を悪用（2026-12-15 コロプラ公表）</h3>
+<table class="cve-table">
+<tr><th>初報</th><td>2026-12-04（Josys への不正アクセス、外部連携アクセスキー窃取）</td></tr>
+<tr><th>波及</th><td>コロプラが一部業務用システムで認証情報の悪用を確認</td></tr>
+<tr><th>波及公表</th><td>2026-12-15</td></tr>
+</table>
+<ul>
+<li>SaaS統合管理サービス「Josys」への第三者による不正アクセス（2026-11-30 発生、12-02 検知、12-03 遮断）で窃取された外部アプリ連携用アクセスキーを悪用し、コロプラが自社の一部業務用システムへの不正アクセスを確認した。コロプラは2026年12月15日に公表した。</li>
+<li>Josys 側は対象企業へアクセスキーの無効化・再発行と各外部サービスのアクセスログ確認を求めており、認証情報を共有する外部サービスへの波及が続いている。piyolog 2026/12/16、Security NEXT 既報。</li>
+</ul>
+
+<h3>フィッシング対策協議会 - 10月のフィッシング報告が3カ月連続で増加、悪用URLは約47％増（2026-12-16 報道）</h3>
+<table class="cve-table">
+<tr><th>報告数</th><td>11万6580件（前月比 約23.2％増）</td></tr>
+<tr><th>悪用URL</th><td>7万2022件（前月比 約46.9％増）</td></tr>
+<tr><th>目立つカテゴリ</th><td>クレジット・信販関連 約28.2％、EC関連・官公庁関連 各 約26.3％</td></tr>
+</table>
+<ul>
+<li>2026年10月にフィッシング対策協議会へ寄せられた報告数は11万6580件（1日あたり約3760.6件）で、前月の9万4661件から約23.2％増となり3カ月連続で上昇した。</li>
+<li>悪用されたURLは7万2022件（前月比 約46.9％増）。同一ホスト名が10回以上使い回されたURLが報告全体の約63.0％を占め、ホスト名「amazonaws.com」をそのまま悪用するケースが約10.9％にのぼる。官公庁関連と証券関連が大きく増加した。Security NEXT 2026/12/16。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
