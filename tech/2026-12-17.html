@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-17 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-17 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.348</h2>
+<p>2026-12-16 09:18 JST 公開。フックへの添付ファイル受け渡し、フルスクリーン表示でのテキスト選択とリンク操作、<code>claude -p</code> 時の設定ファイル自動復旧などが追加されました。あわせて <code>/code-review</code> の挙動と自動メモリの扱いが見直されています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>フックへの添付ファイル</strong>: <code>UserPromptSubmit</code> フックの入力に <code>attachments</code> が追加され、プロンプトと一緒に送られた画像・ドキュメントを（画像はファイルパス付きで）受け取れるようになりました。</li>
+  <li><strong>フルスクリーン操作</strong>: 空のプロンプトで <code>Shift+Left</code> を押すとカーソルが現れてテキスト選択ができ、<code>Ctrl+]</code> でカーソル下のリンクを開けます。</li>
+  <li><strong>設定ファイルの復旧</strong>: <code>CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP</code> を設定すると、<code>claude -p</code> は壊れた <code>~/.claude.json</code> を終了せず最新の正常バックアップから復元します。</li>
+  <li><strong>フック失敗の警告</strong>: 管理フックが実行できなかった／タイムアウトした／不正な JSON を返した場合でも <code>claude -p</code> が継続する際、stderr に警告が出るようになりました。</li>
+  <li><strong>スクリーンリーダー向け</strong>: パーミッション確認に注記フィールドが追加され、選択肢を選んだ後に Tab で参照できます。</li>
+  <li><strong>Windows の安全策</strong>: Git Bash のコマンドに直接入力されたホームフォルダの <code>rm</code> を拒否するチェックが追加されました（スクリプトや PowerShell 経由は対象外）。</li>
+  <li><strong>セルフホストランナー</strong>: <code>spawn-runner</code> フックの全スロットが塞がっている状態や、Anthropic へ報告できなかった失敗を示すオーケストレータ指標が追加されました。</li>
+  <li><strong>VSCode</strong>: auto／bypass パーミッションモードで Bash コマンドにより変更されたファイルが、Review Session Changes に表示されます（Git リポジトリのみ）。</li>
+  <li><strong>Claude Code on the web</strong>: クラウド／Remote Control セッションに「Copy conversation」ボタンが追加され、長い会話のコピーで欠落が出た際に提示されます。一部のクラウドセッションでは <code>/memory</code> で読み込まれた <code>CLAUDE.md</code> を確認できます。</li>
+  <li><strong>Artifact の上限拡大</strong>: 公開できるページ・ファイルの上限が 23 MiB に引き上げられました（従来はページ／テキスト 16 MiB、その他 15 MiB）。</li>
+</ul>
+
+<h3>🐛 主な修正・変更</h3>
+<ul>
+  <li><code>/code-review</code> は Opus 5.5 および Fable（max effort 未満）で、見逃したバグの探索に重点を置き軽微な指摘を隠すようになりました。表示するには <code>--include-nits</code> または <code>--include-pre-existing</code> を使います。</li>
+  <li>自動メモリの <code>MEMORY.md</code> は、Claude が厳守すべき指示として提示されなくなりました。厳格なルールは <code>CLAUDE.md</code> に記述する運用へ変更です。</li>
+  <li>VS Code と <code>claude -p</code> は、Console API キーでチャットを継続する前に停止するようになりました（<code>--fork-session</code> や <code>--allow-account-switch</code> で継続可能）。</li>
+  <li>OpenTelemetry のコスト・トークン・API リクエスト情報に、サードパーティプラグイン名とそのスキル名が含まれるようになりました（除外するには <code>OTEL_LOG_TOOL_DETAILS=0</code>）。</li>
+  <li>セルフホストランナーには破壊的変更が複数含まれます（<code>--nested-model-access</code> の挙動、ワークスペーストラストなしの git 読み取りでのフィルタ省略、シンボリックリンクされた <code>.git/index</code> の拒否など）。</li>
+  <li>VSCode はサインアウト時に開いているチャットの Remote Control も無効化するようになりました（<code>/remote-control</code> で再有効化）。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-348">Claude Code changelog — 2.1.348</a></p>
+
+<h2>🤖 Hermes Agent — v1.0.5 / v1.0.6</h2>
+<p>対象期間内に 2 つの安定版が公開されました。v1.0.5 は 2026-12-16 22:28 JST、v1.0.6 は 2026-12-17 08:03 JST 公開です。v1.0.5 は CLI・デスクトップ・Microsoft Store・Docker・Hermes Cloud 全体に 358 PR をまとめたパッチ、v1.0.6 はその上に 246 コミット（511 ファイル）を重ねた追加パッチです。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>モバイルプッシュ通知の修正（v1.0.6）</strong>: ペアリングは成功するのに Team Gateway がプッシュ通知を切断したままになる問題が解消され、relay モードでも送信通知が利用可能に保たれます。再起動の結果も、新しい gateway プロセスが引き継いだ場合でも記憶されます。<em>モバイル設定が途中で止まった場合は、gateway 更新後にセットアップを再試行してください。</em></li>
+  <li><strong>クラッシュ復帰の通知（v1.0.6）</strong>: デスクトップがクラッシュから復帰したことを知らせるようになりました。</li>
+  <li><strong>チャットの安定化（v1.0.6）</strong>: インライン画像を縮小し、プロバイダが過大なリクエストを拒否した際にセッションがリセットされるのを防ぎます。</li>
+  <li><strong>端末のエラーメッセージ（v1.0.6）</strong>: gateway のタイムアウト時に、内部メソッド名ではなく何が応答しなかったのかを表示します。</li>
+  <li><strong>SSH マシンのデバイス化（v1.0.5）</strong>: 名前付き SSH マシンをエージェントデバイスとして登録でき、<code>hermes machines</code> コマンドが追加されました。</li>
+  <li><strong>デスクトップ快適性（v1.0.5）</strong>: 長いチャットのリサイズ時に最新の返信を表示し続ける挙動、Cloud マシンラベルのホバー表示、完了音の音量調整、ホバー時のサイドバー展開を無効にするオプションなどが入りました。</li>
+  <li><strong>プラグイン基盤（v1.0.5）</strong>: プラグインがスキル編集を自動バックグラウンドレビューから除外できるようになりました。Codex のクォータリセット時刻表示、Kling 4.5 Preview、HappyWan の参照音声、動画の終了フレーム、カメラ操作、プラグインカタログの新規項目も追加されています。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6">Hermes Agent v1.0.6</a> · <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5">v1.0.5</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.13（安定版）/ v2026.12.15-beta.2</h2>
+<p>安定版 v2026.12.13 が 2026-12-16 18:43 JST に、プレリリース v2026.12.15-beta.2 が同日 14:30 JST に公開されました。安定版は 162 コミット・121 PR・49 コントリビューターという規模で、詳細は公式リリースノートに整理されています。</p>
+
+<h3>🔧 主な変更（v2026.12.15-beta.2）</h3>
+<ul>
+  <li><strong>重複返信の防止</strong>: 配信チェックがリトライ中の場合、OpenClaw は二通目の返信を送らずに結果を待つようになりました（#201525）。</li>
+  <li><strong>スケジュールジョブの通知先</strong>: 名前付きセッションで実行されるスケジュールジョブが、結果と失敗アラートを作成元のチャットへ返すようになりました（#223071）。</li>
+  <li><strong>Gateway の再起動耐性</strong>: sessions-as-user 有効時でも、異常終了後に Gateway が再起動できるようになりました（#222611）。</li>
+  <li><strong>信頼境界の明確化</strong>: エージェントへ転送される電話通知は untrusted content として扱われ、本文が指示から切り離されます（#211997）。</li>
+  <li><strong>コマンドレビュー</strong>: 会話トランスクリプトを含めないようになり、繰り返しの拒否は最終的なものとして扱われます（#217119）。</li>
+  <li><strong>アップデート表示</strong>: 更新メッセージが変更内容を説明し、Control UI の Updates へ直接リンクするようになりました（#222789）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.13">v2026.12.13</a> · <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.15-beta.2">v2026.12.15-beta.2</a></p>
+
+<h2>🐋 Orca — v1.4.312</h2>
+<p>2026-12-16 22:35 JST 公開。App rail と Activity Center、チャット内 <code>/usage</code>、プラグインマーケットプレイス、マシンを跨ぐフォルダワークスペースが主要な追加点です。なお Windows ARM64 は本リリースでも v1.4.308 のまま据え置かれています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>App rail と Activity Center</strong>: 新規ユーザーには既定で有効。既存ユーザーはガイド付きツアーで試し、ワンクリックで採用するか設定を元に戻せます。</li>
+  <li><strong>チャットの <code>/usage</code></strong>: Claude または Antigravity のチャットで <code>/usage</code> と入力すると、アカウントと残クォータを確認できます。自動切り替えを有効にすると、保存済みの別アカウントへチャットと端末が引き継がれます。</li>
+  <li><strong>プラグインマーケットプレイス</strong>: Popular／Top themes／New this week を一望でき、全カタログをインストール数・新着・名前で並べ替えて閲覧できます。</li>
+  <li><strong>クロスマシンのフォルダワークスペース</strong>: フォルダプロジェクトを別ホスト上の既存フォルダへリンクでき、同じプロジェクトを全マシンで利用可能になりました。</li>
+  <li><strong>タスクと周辺機能</strong>: Linear タスクに期日が表示され期限超過で赤くなり、クローズ済み GitHub Issue はクローズ理由を表示。Android エミュレータでコピーしたテキストがホストのクリップボードに入ります。</li>
+  <li><strong>高速化</strong>: 起動・ワークスペース切り替え・終了が速くなり、チャットのストリーミングが軽量化。端末はアプリ更新やバックエンド再起動を跨いで接続が維持されます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.312">Orca v1.4.312</a></p>
+
+<h2>⚡ Next.js</h2>
+<p>対象期間内に正式リリースは確認されませんでした。最新の安定版は <strong>v16.5.2</strong>（2026-12-16 06:23 JST 公開、15.x 系は v15.5.31）で、いずれも対象期間の開始前です。期間内には v16.6.0 の canary が進んでおり、canary.22（2026-12-16 21:00 JST）と canary.23（2026-12-17 03:57 JST）が公開されています。</p>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases">vercel/next.js releases</a></p>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+<h3>AWS</h3>
+<ul>
+  <li><strong>Amazon Aurora DSQL</strong>: セーブポイントに対応しました（2026-12-17 06:55 JST）。</li>
+  <li><strong>Amazon ElastiCache</strong>: Valkey 9.2 をサポート（2026-12-17 02:00 JST）。</li>
+  <li><strong>AWS Security Hub</strong>: コア機能が追加料金なしで利用可能に（2026-12-16 23:00 JST）。</li>
+  <li><strong>AWS IAM Identity Center</strong>: 複数の外部 ID プロバイダーに対応（2026-12-16 17:00 JST）。</li>
+  <li><strong>Amazon RDS for MariaDB</strong>: MariaDB 10.11.20 / 11.4.14 / 11.8.10 / 12.3.4 のマイナーバージョンをサポート（2026-12-17 02:00 JST）。</li>
+  <li><strong>Amazon FSx for OpenZFS</strong>: ファイルシステムあたり最大 16 倍のボリューム数、ユーザー／グループクォータで最大 20 倍に対応（2026-12-17 04:58 JST）。</li>
+</ul>
+
+<h3>GCP</h3>
+<ul>
+  <li><strong>AlloyDB for PostgreSQL</strong>: PostgreSQL 19 互換がプレビューで利用可能に（2026-12-16）。<code>gcloud beta alloydb</code> または AlloyDB API v1beta でクラスタを作成できます（コンソールは未対応）。</li>
+  <li><strong>Apigee hybrid</strong>: MCP ツール引数が、OpenAPI パラメータで宣言された位置（ヘッダー／Cookie）へ送信されるようになりました。従来はクエリ文字列へ付加されていたため、バックエンド側の読み取り位置に注意が必要です。</li>
+  <li><strong>BigQuery</strong>: <code>VECTOR_SEARCH</code> 関数で単一クエリ構文が使えるようになり、クエリ性能が向上しました。</li>
+</ul>
+
+<h3>Azure</h3>
+<p>Azure Updates の一次フィードを取得できず、対象期間内の主要アップデートは確認できませんでした。</p>
+
+<h2>⚛️ React / その他のスタック</h2>
+<p>React は対象期間内にリリースが確認されませんでした。最新版は <strong>v19.3.1</strong>（2026-10-15 02:06 JST 公開、19.2.9 / 19.1.10 / 19.0.9 も同日公開）です。</p>
+<p class="empty-notice"><strong>Python</strong>、<strong>Django</strong>、<strong>Java</strong>、<strong>Spring Boot</strong>、<strong>Hono</strong>、<strong>Claude API / SDK</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
