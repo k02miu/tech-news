@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-18 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-18 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>PHP 8.6.1／8.5.14／8.4.29／8.3.38／8.2.37 - 「クリティカル」を含む多数の脆弱性を修正</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（複数の任意コード実行・SQLi・DoS）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-151113、CVE-2026-150630、CVE-2026-151070、CVE-2026-150739、CVE-2026-128988 ほか</td></tr>
+<tr><th>修正版</th><td>PHP 8.6.1／8.5.14／8.4.29／8.3.38／8.2.37（2026-12-17 公開）</td></tr>
+</table>
+<ul>
+<li>PHP セキュリティチームは2026-12-17、4週間ごとの定例アップデートで「PHP 8.6.1」「同8.5.14」「同8.4.29」「同8.3.38」「同8.2.37」を公開。サポート対象の全ブランチが対象。事前予告どおり「クリティカル」を含む。</li>
+<li>Apache モジュールの内部リダイレクト時の解放後メモリ使用 CVE-2026-151113、インクルードしたスクリプト中断後のメモリ破壊 CVE-2026-150630、MySQLnd の gb18030 文字セット使用時のエスケープ回避による SQL インジェクション CVE-2026-151070、レガシー文字セット使用時のシェルエスケープ回避によるコマンドインジェクション CVE-2026-128988、DateTimeZone::getTransitions() の無限ループによるサービス拒否 CVE-2026-150739 などを修正した。</li>
+<li>初期設定とは異なる設定や一般的でない構成で影響を受けるものがある。利用者は速やかな更新が望まれる。</li>
+</ul>
+
+<h3>三菱電機製 GX Works3 - ブロックパスワード設定の認証回避（CVE-2026-128787、JVNVU#91053774）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（CWE-288 代替パス・チャネルによる認証回避）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-128787</td></tr>
+<tr><th>対策</th><td>ワークアラウンド適用（開発者は修正版を提供せず軽減策を推奨）</td></tr>
+</table>
+<ul>
+<li>JVN は2026-12-17 12:30、三菱電機の PLC プログラミングツール「GX Works3」全バージョンのブロックパスワード設定機能に認証回避の脆弱性があると公表した。</li>
+<li>ローカルログインが可能な攻撃者が、プロジェクトファイル内に格納されたプログラム情報を直接開くことでブロックパスワードの認証を回避し、保護されたプログラム情報を不正に閲覧・改ざん・破壊・削除できる可能性がある。</li>
+<li>開発者は、信頼できないネットワークやホストからのリモートログインの遮断、VPN 等による不正アクセス防止、PC への物理アクセスの制限といった軽減策を推奨している。</li>
+</ul>
+
+<h3>ヤマハ製無線LANアクセスポイント WLXシリーズ - 認証回避・OSコマンドインジェクション等4件（JVN#33903110）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（最大 CVSSv4.0 8.7／CVSSv3.0 8.8）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-142779、CVE-2026-134913、CVE-2026-141259、CVE-2026-149754</td></tr>
+<tr><th>修正版</th><td>各機種の最新ファームウェア（WLX202 はサポート終了）</td></tr>
+</table>
+<ul>
+<li>JVN は2026-12-17 12:00、ヤマハの無線LANアクセスポイント WLXシリーズ（WLX323／WLX322／WLX222／WLX413／WLX212／WLX313 ほか、WLX202 はサポート終了）に4件の脆弱性を公表した。</li>
+<li>CVE-2026-142779 は代替パス／チャネルを用いた認証回避（CVSSv4.0 8.7）で、WebGUI にアクセス可能な攻撃者に認証なしで WebGUI を操作される。CVE-2026-134913 は OS コマンドインジェクション、CVE-2026-141259 はスタックベースのバッファオーバーフロー、CVE-2026-149754 は利用可能なデバッグ機能による問題（いずれも 8.5）。</li>
+<li>対策はファームウェアの最新版更新。報告者はアクティブディフェンス研究所 上床昌也氏。WLX202 は使用停止・後継製品への移行を推奨。</li>
+</ul>
+
+<h3>GroupSession（日本トータルシステム）- 安全でないリフレクションで任意ファイル作成・コード実行（CVE-2026-148246、JVN#10589590）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（CVSSv4.0 8.7／CVSSv3.0 8.8）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-148246（任意ファイル作成・コマンド実行）、CVE-2026-137157（SQLi、5.3）</td></tr>
+<tr><th>修正版</th><td>無料版 v5.7.5／ZION v5.7.5／byCloud v5.7.3 以降（2026年10月22日 パッチ適用済み）</td></tr>
+</table>
+<ul>
+<li>JVN は2026-12-17 12:00、日本トータルシステムのグループウェア「GroupSession」に2件の脆弱性を公表した。</li>
+<li>CVE-2026-148246 は安全でないリフレクション（CWE-470）で、当該製品にログインしたユーザが細工したリクエストを送信するとサーバ上で任意のファイルが作成されたり任意のコマンドが実行されたりする。CVE-2026-137157 は SQL インジェクションで、ログインユーザにデータベース内の情報を取得・改ざんされる。</li>
+<li>対策は最新版へのアップデート。CVE-2026-148246 は開発者が JPCERT/CC に報告、CVE-2026-137157 は GMOサイバーセキュリティ byイエラエ 上田将嗣氏が IPA に報告。</li>
+</ul>
+
+<h3>「Barracuda Email Security Gateway（ESG）」- 管理画面のOSコマンドインジェクションで未認証のroot権限取得、悪用確認（CVE-2026-151754、CVSSv4.0 9.2 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（CVSSv4.0 9.2、悪用確認済み）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-151754</td></tr>
+<tr><th>影響製品</th><td>Barracuda Email Security Gateway（ウェブ管理画面）</td></tr>
+</table>
+<ul>
+<li>Barracuda Networks は現地時間2026-12-16、ウェブ管理画面に OS コマンドインジェクションの脆弱性 CVE-2026-151754 があると公表した。メールのログを処理する機能の一部が認証を要求しておらず、ログに記録されたデータの処理にも不備がある。</li>
+<li>細工したメールのメタデータがログに記録された状態で管理画面から当該機能を呼び出すと、認証なしにウェブサービスの権限で任意のコマンドを実行されるおそれ。すでに悪用が確認されており、root 権限の取得やログの削除といった被害が報告されている。</li>
+<li>CVE を採番した Mandiant は CVSSv4.0 基本値 9.2 と評価。修正の適用と侵害調査が求められている。</li>
+</ul>
+
+<h3>Cisco Secure Firewall ASA／FTD のVPN用ウェブサーバ - 未認証で root 権限の任意コード実行（CVE-2026-131524、CVSSv3.1 10.0、悪用確認・JPCERT/CC 注意喚起）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（CVSSv3.1 10.0、悪用確認済み）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-131524</td></tr>
+<tr><th>対策</th><td>2026年9月16日公開のセキュリティ強化リリース（回避策なし）</td></tr>
+</table>
+<ul>
+<li>Cisco は2026-12-17（日本時間）、ASA Software および FTD Software の VPN 用ウェブサーバにヒープベースのバッファオーバーフロー CVE-2026-131524 があると公表した。内部のバッファ処理の不備により、細工した HTTP リクエストを受信すると機器がクラッシュしたり、未認証の第三者に root 権限で任意コードを実行されたりするおそれ。</li>
+<li>SSL VPN を有効にした該当バージョン、および IKEv2 リモートアクセス VPN でクライアントサービスを有効にした機器が影響する（ASA 9.16〜9.24系の一部、FTD 7.0〜10.0系の一部）。</li>
+<li>Cisco は2026年11月に本脆弱性の悪用を確認。JPCERT/CC は2026-12-17 15:50 に注意喚起を公開し、国内で多数稼働しているとして速やかな対策と侵害の有無の調査を呼びかけている。回避策はなく、9月の強化リリースおよび12月に公表された SSL VPN の別件修正版への更新が推奨される。</li>
+</ul>
+
+<h3>Drupal コア「JSON:API」- 非公開データのアクセス権限チェック不備で情報漏えい（CVE-2026-154269、悪用確認）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（5段階中2番目、悪用確認済み）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-154269（SA-CORE-2026-020）</td></tr>
+<tr><th>修正版</th><td>Drupal 12.0.1／11.5.1／11.4.15（2026-12-16 公開）</td></tr>
+</table>
+<ul>
+<li>Drupal 開発チームは現地時間2026-12-16、コアモジュール「JSON:API」のアクセス権限チェック不備 CVE-2026-154269 に注意を呼びかけた。同モジュールをインストールした環境で、認証なしにアクセス制限された情報を取得されるおそれ。</li>
+<li>重要度は5段階中2番目の「クリティカル」で、すでに攻撃への悪用が確認されている。11.3 系列の利用者にも 11.4.15 への更新が推奨される。</li>
+</ul>
+
+<h3>米 CISA KEV に22件追加 - Cisco ASA／FTD や FortiWeb の認証回避など、18件は対応期限3日後</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（すべて悪用確認済み）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-131524（Cisco）、CVE-2026-142383（FortiWeb）ほか計22件</td></tr>
+<tr><th>対応期限</th><td>うち18件は3日後（米行政機関）</td></tr>
+</table>
+<ul>
+<li>米 CISA は現地時間2026-12-16、悪用が確認された脆弱性カタログ（KEV）に22件を追加した。追加分のうち2026年12月に CVE レコードが公開されたものは3件のみで、半数超の14件は2025年以前公開、4年以上前のものも含まれる。</li>
+<li>Cisco Secure Firewall ASA／FTD の CVE-2026-131524（未認証での root 権限コード実行）に加え、12月9日公表の FortiWeb の CVE-2026-142383（管理画面の認証を回避され管理者権限で操作されるおそれ）も悪用が確認されている。</li>
+</ul>
+
+<h3>CRYSTALS-Kyber／CRYSTALS-Dilithium - Rowhammer攻撃を利用した秘密鍵漏えい（JVNVU#97767394、CERT/CC アドバイザリ）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（耐量子暗号の秘密鍵漏えい）</td></tr>
+<tr><th>影響</th><td>CRYSTALS-Kyber／CRYSTALS-Dilithium の実装</td></tr>
+</table>
+<ul>
+<li>JVN は2026-12-17 09:30、CERT/CC が耐量子暗号（PQC）の CRYSTALS-Kyber および CRYSTALS-Dilithium の実装に対する Rowhammer 攻撃を利用した秘密鍵漏えいの脆弱性に関するアドバイザリを公表したと周知した。</li>
+<li>詳細は CERT/CC のアドバイザリを参照されたい。</li>
+</ul>
+
+<h3>セコムトラストシステムズ - 電子証明書 約14万3千件が失効対象に（JPRS・NII 発行分も含む）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">Medium</span>（過去の証明書失効が進行中）</td></tr>
+<tr><th>失効日</th><td>2026年12月19日（修正前発行分）</td></tr>
+<tr><th>影響</th><td>TLSサーバ証明書 14万1218件・S/MIME 1961件（計14万3179件）</td></tr>
+</table>
+<ul>
+<li>セコムトラストシステムズは、証明書に割り当てるシリアル番号の生成に用いる疑似乱数生成器を発行システムの起動時刻に基づく値で初期化していたため、シリアル番号を第三者に予測されるおそれがある問題を公表した。10月31日に Mozilla のルートプログラム経由の外部指摘で判明、11月5日19時57分に発行処理を修正。</li>
+<li>その後 Mozilla の指摘を受け12月11日に失効を決定、修正前発行分を12月19日に失効させる。対象は「セコムパスポート for Web OV」「同 SR3.0」の11月5日19時57分より前の発行分、S/MIME は同日22時より前の発行分。</li>
+<li>同社の発行システムを運用する日本レジストリサービス（JPRS）や国立情報学研究所（NII、UPKI 電子証明書発行サービス）にも波及。NII は12月18日までの再発行・差し替えを要請している。失効後も使い続けるとブラウザの警告や HTTPS 通信不可のおそれ。</li>
+</ul>
+
+<h3>Siemens製品 2026年12月アップデート - JVN で 2026-12-17 に情報更新（新規15件・更新18件）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（ICS 環境で早急な確認が必要）</td></tr>
+<tr><th>主な対象</th><td>SIMATIC S7、COMOS、Tecnomatix、SCALANCE、SICAM ほか（JVNVU#94213869）</td></tr>
+</table>
+<ul>
+<li>JVN は2026-12-17 09:00、Siemens の各製品向けアドバイザリ（新規15件・更新18件）を反映したアップデート情報を公開した。NemesIIS／iis2bleed、Java4Shell などの深刻な問題を含む。</li>
+<li>ICS／産業制御環境の運用者は早急な確認と対処が望まれる。</li>
+</ul>
+
+<h3>Claude Code v2.1.352 - MCP ツール個別パラメータの deny/ask ルール、pluginRedirects 管理設定ほか</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-low">Low</span>（セキュリティ関連の改善を含む）</td></tr>
+<tr><th>版</th><td>v2.1.352（2026-12-17 15:33 UTC 公開）</td></tr>
+</table>
+<ul>
+<li>設定ファイルで MCP ツールの特定パラメータ単位の deny/ask ルール（例: mcp__github__create_pull_request(repo:acme*)）を指定可能に。組織が管理するマーケットプレイスの審査済みコピーへユーザを移行させる管理設定 `pluginRedirects` を追加（有効状態と非シークレット設定を保持）。</li>
+<li>macOS のサンドボックスに `sandbox.network.allowLocalPorts` を追加、OpenTelemetry で MCP・スキル・プラグイン名をツール入力なしで記録する `OTEL_LOG_TOOL_NAMES` を追加。</li>
+<li>修正として、Claude Desktop のセッションが `~/.claude.json` のサインイン中アカウントを上書きし、同一マシンの別セッションを別アカウント／組織に切り替えさせうる問題、`claude purge` が似たパス（my-app と my_app など）の別プロジェクトのセッションを削除する問題、管理設定の PreToolUse フックが未知フィールド付き updatedInput を返した際に組み込みツール呼び出しが拒否される問題などを修正。前日公開の v2.1.351 も合わせて確認されたい。</li>
+</ul>
+
+<h3>OpenClaw 2026.12.14（安定版、2026-12-17 公開） - Teams トークン送信先の限定・サンドボックス脱出防止ほか</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-low">Low</span>（セキュリティ強化を含む）</td></tr>
+<tr><th>版</th><td>v2026.12.14（安定版）、v2026.12.15-beta.3（pre-release）</td></tr>
+</table>
+<ul>
+<li>安定版 2026.12.14 を公開。Microsoft Teams でトークンを一致するサービス／クラウドにのみ送信し、Graph の添付取得をファイル内容とインライン画像に限定。セットアップのエラーにモデル API キーを含めない。権限カードでコマンド制限を緩和しうるボタン・メニューを拒否。</li>
+<li>サンドボックス化されたエージェントがワークスペース設定経由でホストコマンドを実行するのを防止し、引き継いだバックアップディレクトリを所有者のみアクセス可に。プラグインが引数を書き換えた後の最終引数を承認時に検査。Gemini CLI で要求ツールリストを強制。</li>
+<li>pre-release の 2026.12.15-beta.3 では、自セッションで送信されたファイルが本来のアクセス権で扱われるよう修正、プラグイン要求が指定キーのセッションを削除するよう修正、等を含む。</li>
+</ul>
+
+<h3>Hermes Agent v1.0.6（2026-12-17 08:03 JST 公開）- モバイル push 修正、CodeQL 指摘の修正を多数含む</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-low">Low</span>（セキュリティ・堅牢化の修正を含む）</td></tr>
+<tr><th>版</th><td>v1.0.6（安定版）、canary.20261217T064500Z-v1.0.6</td></tr>
+</table>
+<ul>
+<li>安定版 v1.0.6 を公開。Hermes Cloud のモバイル push 通知がペアリング後に接続されない問題を修正し、プロバイダが過大なリクエストを拒否した際にセッションがリセットされるのを防ぐ。v1.0.5 以降で 246 非マージコミット・511 ファイル。</li>
+<li>同日公開の canary.20261217T064500Z-v1.0.6 では、ダッシュボードがファイルルート外へのダングリングシンボリックリンク書き込みを拒否する修正、kanban のダッシュボードアップロードディレクトリを保存済みタスクに対して検証する修正、各種ログから資格情報・エンドポイントを秘匿する複数の CodeQL 指摘の修正を含む。</li>
+<li>セキュリティ特化のリリースではないが、情報漏えい防止・権限境界に関する修正を含むため更新が望まれる。</li>
+</ul>
+
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>「アララメッセージ」不正アクセス - SQLインジェクション悪用、流出は8203万5384件・不審メール約713万通（調査結果公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>アララ株式会社（メール配信サービス「アララメッセージ」）</td></tr>
+<tr><th>影響</th><td>契約企業369社・個人情報 82,035,384件（重複除く）、不審メール最大約713万通</td></tr>
+<tr><th>発表日</th><td>2026-12-04（調査結果）、ScanNetSecurity 2026-12-17 報道</td></tr>
+</table>
+<ul>
+<li>アララは2026-12-04、10月29日に公表した「アララメッセージ」への不正アクセスについて調査結果を発表した。サーバに存在した SQL インジェクションの脆弱性を悪用した第三者からの不正アクセスにより、各サーバへの接続情報が第三者に渡り、その接続情報を用いて契約企業の環境のサーバに接続し、データベースの内容が外部に持ち出された。</li>
+<li>一連の不正アクセスは10月27日〜28日に共用環境への攻撃と同社基盤からの不審メール送信、10月29日〜30日に契約企業の専用環境への攻撃が行われ、10月31日に持ち出しの把握とサービス全面停止。集計の精査により第3報の81,329,467件から705,917件増加し、合計82,035,384件（契約企業数369社で確定）。</li>
+<li>同社は防御・検知の限界として、認証情報が奪取されたうえでの正規アカウントによるログインと、SQLインジェクション検知後の確認作業に時間を要したことを挙げ、サーバをゼロから再構築するなどの再発防止策を講じる。</li>
+</ul>
+
+<h3>「m3.com」ポイント交換サービス「Point Club」- 委託先クレアンスメアードへの不正アクセスで6万1650名の個人情報漏えい</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>エムスリー株式会社／株式会社クレアンスメアード（派遣元システム）</td></tr>
+<tr><th>影響</th><td>61,650名分の氏名・メール・住所・電話・会員識別コード等</td></tr>
+<tr><th>発表日</th><td>2026-12-04（発表、12月2日に漏えい報告）、ScanNetSecurity 2026-12-17 報道</td></tr>
+</table>
+<ul>
+<li>エムスリーは2026-12-04、医療従事者専門サイト「m3.com」のポイント交換サービス「Point Club」の交換商品の手配・配送業務を委託するクレアンスメアードへの第三者からの不正アクセスにより、委託先を通じて管理していた個人情報の一部が漏えいしたと発表した。</li>
+<li>対象は「Point Club」利用登録のあった61,650名分の氏名、メールアドレス、住所、電話番号、オーダー番号、オーダー日時、会員識別コード。クレアンスメアードは外部のセキュリティ専門機関と連携し調査を継続。エムスリーは12月3日から委託先の取扱商品の掲載を停止している。</li>
+</ul>
+
+<h3>サッポロドラッグストアー（委託先サイバーエージェント）- 個人情報含むファイルの誤公開で22万9026件、見舞金500円相当を付与</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社サッポロドラッグストアー／株式会社サイバーエージェント（委託先）</td></tr>
+<tr><th>影響</th><td>229,026件（2023年6月〜2025年7月にサツドラ LINE 公式アカウント友だち登録した顧客）</td></tr>
+<tr><th>発表日</th><td>2026-12-04（第二報）、ScanNetSecurity 2026-12-17 報道</td></tr>
+</table>
+<ul>
+<li>サッポロドラッグストアーは2026-12-04、個人情報流出について第二報を発表した。委託先のサイバーエージェントが、アプリ開発環境のクラウド保管領域に顧客の個人情報を含むファイルを誤って公開設定で配置し、外部に公開された状態となっていた。11月18日に外部の脆弱性報告窓口への通報で発覚し、同日午後3時40分頃に非公開設定へ変更した。</li>
+<li>公開されていたのは2025年7月16日〜2026年11月18日。第三者による取得は2026年1月3日〜10月31日に計9回確認されている。2025年7月16日〜12月11日はアクセス記録が残っておらず、同期間の取得の可能性を否定できない。流出はメールアドレス、性別、生年月日、名、EZOCA番号、店舗での購入金額合計、アプリ利用情報など。</li>
+<li>サイバーエージェントは公開設定検知の仕組み導入や定期点検、アクセス記録取得の強化などの再発防止策を講じる。サッポロドラッグストアーは12月1日から対象顧客に EZO ポイント500ポイント（500円相当）を見舞金として付与している。</li>
+</ul>
+
+<h3>試験申込・受験システムに不正アクセス - ログインID・パスワードを改ざんし不正ログイン（約53万件閲覧・約68万件改ざん）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社シー・ビー・ティ・ソリューションズ（試験申込・受験システム apps.ibt-cloud.com）</td></tr>
+<tr><th>影響</th><td>約53万件（改ざん＋マイページ閲覧）、約68万件（改ざんのみ）</td></tr>
+<tr><th>発表日</th><td>2026-12-02、ScanNetSecurity 2026-12-17 報道</td></tr>
+</table>
+<ul>
+<li>シー・ビー・ティ・ソリューションズは2026-12-02、試験申込・受験システムへの不正アクセスを発表した。11月28日に第三者から不正なリクエストが送信され、一部サービスの受験者のログインID・パスワードが改ざんされ、その後第三者が改ざん後の情報でマイページ情報を閲覧した形跡を確認した。</li>
+<li>閲覧まで確認されたのはニュース時事能力検定（N検）で合計約53万件。改ざんのみは世界遺産検定、自主保全士検定、ウェブデザイン技能検定、技術英語能力検定、消費生活アドバイザー資格試験、屋外広告士試験、河川技術者資格試験、情報配線施工技能検定で合計約68万件。</li>
+<li>同社は不正アクセス経路の遮断とプログラム修正を完了し、12月2日午前12時ごろに復旧。対象受験者へ各試験主催団体と協議のうえで個別に謝罪とパスワード再設定手順を案内する。</li>
+</ul>
+
+<h3>AIペネトレーションテスト基盤「Cairn」を悪用した中国語話者の攻撃活動 - 50超の組織を標的、Claude Code と DeepSeek-Flash-Cyber で構成</h3>
+<table class="cve-table">
+<tr><th>主体</th><td>中国語話者の攻撃者（Zscaler ThreatLabz 分析、TTP は UNC5174 と重複）</td></tr>
+<tr><th>標的</th><td>台湾・東南アジアを中心に50超の組織（政府機関、半導体・通信企業、出入国管理等）</td></tr>
+<tr><th>公表</th><td>2026-12-09（Zscaler）、piyolog 2026-12-17 解説</td></tr>
+</table>
+<ul>
+<li>Zscaler は2026-12-09、オープンソースのエージェント型攻撃フレームワーク「Cairn」を使った中国語話者の攻撃者による攻撃活動を公表した。2026年9月〜11月に台湾と東南アジアを中心に50超の組織を標的にし、サイバー諜報と金融データ窃取を目的とした。</li>
+<li>Cairn は AI ハーネスに Claude Code、モデルに DeepSeek-Flash-Cyber を用いて構成されていた。攻撃者は Web アプリの認証不要ファイル読み取り、Broken Access Control、SQL インジェクション等を組み合わせて RCE を取得。Power BI Report Server のゼロデイでは ASP.NET machine key を漏えいさせて ViewState を偽造し RCE に至った（Zscaler が Microsoft に報告）。</li>
+<li>攻撃者は WAF 等の検知回避のため、DDoS・ブルートフォースの禁止、破壊的書き込みの回避、住宅用プロキシの優先などの実施ルールをプロンプトに課していた。IoC として SNOWLIGHT／VSHELL のハッシュと C2 サーバが公表されている。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
