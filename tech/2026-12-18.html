@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-18 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-18 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.351（v2.1.349 / v2.1.350 も同日公開）</h2>
+<p>対象期間内に 3 バージョンが公開されました。いずれも 2026-12-17 09:19 JST 公開です。実質的な変更は v2.1.349 にまとまっており、MCP サーバーからのイベント購読（オプトイン β）、Claude API ドキュメントを検索する組み込みプラグイン「Claude Platform」、同時実行サブエージェント上限の引き上げなどが入りました。v2.1.350 と v2.1.351 はバグ修正と信頼性改善のみです。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>MCP サーバーのイベント購読</strong>: Pro / Max / Ultra 向けのオプトイン β として、MCP サーバーが発するイベントを購読できるようになりました。</li>
+  <li><strong>Claude Platform プラグイン</strong>: コーディング中に Claude API ドキュメントを検索する組み込みプラグインが、Pro / Max / Ultra の対話型ターミナルセッションで利用可能に。<code>/plugin</code> で無効化できます。</li>
+  <li><strong>認証プロンプト</strong>: ツール呼び出し中に MCP サーバーや claude.ai コネクタが認証を要求した際、サインインを促すプロンプトが表示されます。</li>
+  <li><strong>Web 検索モデルの指定</strong>: <code>CLAUDE_CODE_WEB_SEARCH_MODEL</code> で、Web 検索の実行と結果要約に使うモデルを選択できます。</li>
+  <li><strong>サブエージェント同時実行上限の緩和</strong>: 既定の同時実行数が 20 から 64 に引き上げられました（メモリ 4 GB 以下では 32）。<code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> で変更できます。</li>
+  <li><strong>長時間 <code>sleep</code> の扱い</strong>: 長い <code>sleep</code> を含むコマンドがブロックされず実行されるようになり、タイムアウト時またはメッセージ送信時にバックグラウンドへ移ります。</li>
+  <li><strong>サンドボックスのネットワーク確認 UI</strong>: 未許可サイトへのコマンドは即座に失敗し、ターン終了後にカードで確認。<code>Ctrl+X O</code> でこのセッションのみ、<code>Ctrl+X Y</code> で常時許可し、Claude が再試行します。</li>
+  <li><strong>VSCode</strong>: <code>claudeCode.transcriptWidth</code> に <code>full</code> が追加され、新しい外観でチャットがパネル全体を使えます。<code>CLAUDE_CONFIG_DIR</code> 設定時に <code>~/.claude/CLAUDE.md</code> が読み込まれなくなる旨の一度きりの通知も追加。</li>
+</ul>
+
+<h3>🐛 主な修正・変更</h3>
+<ul>
+  <li>サンドボックスセッション（macOS / Linux）がシェル起動ファイルを空フォルダで実行するようになり、プロジェクト固有のエイリアス・関数や Claude Desktop の変数は引き継がれません（<code>settings</code> の <code>env</code> で設定）。</li>
+  <li>スタンドアロン版 Claude Design の終了に伴い、<code>/design-sync</code> は Design System アーティファクトのみに公開。<code>/design-login</code>、<code>/design consent</code>、<code>/design revoke</code> は削除されました。</li>
+  <li>Claude の <code>git status</code> / <code>diff</code> / <code>log</code> は事前確認を求めるようになりました（auto モードを除く）。</li>
+  <li>対話セッションは、プロジェクトの <code>extraKnownMarketplaces</code> が設定されている場合、未インストールのプラグインを <code>enabledPlugins</code> から読み込まなくなります。<code>/reload-plugins</code> か <code>claude plugin install</code> で対応します。</li>
+  <li>セルフホストランナーに破壊的変更（ワークスペーストラストなしのセッションが組み込み名に似たエージェントを無視する、<code>--release-idle-session-min</code> の挙動変更など）が含まれます。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-349">Claude Code changelog — 2.1.349</a> · <a href="https://code.claude.com/docs/en/changelog#2-1-351">2.1.351</a></p>
+
+<h2>🤖 Hermes Agent</h2>
+<p>対象期間内に安定版リリースは確認されませんでした。最新の安定版は <strong>v1.0.6</strong>（2026-12-17 08:03 JST 公開）です。期間内は canary ビルドが 2 件公開されています（canary.20261216T232433Z-v1.0.6 が 2026-12-17 09:03 JST、canary.20261217T064500Z-v1.0.6 が 2026-12-17 16:22 JST）。</p>
+
+<h3>🔧 canary の主な変更（canary.20261217T064500Z-v1.0.6）</h3>
+<ul>
+  <li><strong>プラグインからの Nous Portal 呼び出し</strong>: プラグインが <code>credentialed_provider_request</code> 経由で Nous Portal を呼べるようになりました。</li>
+  <li><strong>Bot Chat のタイトル処理</strong>: 最初のプロンプト前に保留中のタイトルを確定し、メンバーシップはキャッシュされたタイトルではなく会話から解決するよう修正。</li>
+  <li><strong>認証まわり</strong>: <code>_nous_http_client</code> が <code>httpx.Client</code> の関数パッチと共存できるよう修正。Nous リクエストは現在の Portal サインインに紐付けられます。ダッシュボード認証では文字列 enum の識別子に素のプロバイダキーを使用。</li>
+  <li><strong>CLI</strong>: kanban パーサーの定数を分割し、単一サブコマンド用パーサーを遅延構築するように整理。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261217T064500Z-v1.0.6">canary.20261217T064500Z-v1.0.6</a> · <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6">v1.0.6</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.14（安定版）/ v2026.12.15-beta.3</h2>
+<p>安定版 v2026.12.14 が 2026-12-17 16:45 JST に、プレリリース v2026.12.15-beta.3 が同日 13:36 JST に公開されました。安定版は 177 コミット・104 PR・44 コントリビューター規模のパッチリリースで、チャットの応答性維持、添付ファイルを正しい会話へ届けること、モデル切替や更新時の予期せぬ挙動の回避に焦点を当てています。</p>
+
+<h3>🔧 主な修正（v2026.12.14）</h3>
+<ul>
+  <li><strong>Gateway のメモリ枯渇</strong>: 起動時に大規模なセッションリストを読み込む際のメモリ不足と、再起動後のサイドバータイムアウトのリスクを修正（#223582、#223860）。</li>
+  <li><strong>Control UI の切断</strong>: 最新リクエストは成功しているのに以前のヘルスチェックが応答待ちのままになり、回復したチャットが切断・リロードされる問題を修正（#223129）。</li>
+  <li><strong>更新中の応答停滞</strong>: アップデート開始時に、稼働中 Gateway が検証済みの SQLite データを二重にチェックしていたため返信が止まる問題を修正（#223573）。</li>
+  <li><strong>更新クリーンアップの安全性</strong>: ノードホストや supervisor、ターミナルセッションが使用中のリリースを削除しないようになりました（#223779）。</li>
+  <li><strong>プラグインの自動インストール</strong>: 必須設定が欠けている場合、新規に自動インストールされたプラグインは無効のまま維持され、Gateway が再起動できるようになりました。有効化には <code>openclaw plugins enable &lt;id&gt;</code> を実行します（#223381）。</li>
+  <li><strong>オンボーディング</strong>: ホスト型 Ollama Cloud のセットアップが廃止済みの MiniMax M2.7 を推薦する問題を修正（#223681）。Azure デプロイを再インポートした際に thinking オフの設定が維持されます（#223691）。</li>
+  <li><strong>Windows</strong>: アクセスチェックが失敗してもプロセス一覧で旧 Gateway の終了が確認できれば、期限切れロックで再起動がブロックされなくなりました（#201279）。</li>
+</ul>
+
+<h3>🔧 主な変更（v2026.12.15-beta.3）</h3>
+<ul>
+  <li>大規模なセッションストアでも、またバックグラウンドのプリウォームがモデル準備に割り込んでも Gateway が確実に起動するようになりました（#223582、#218343）。</li>
+  <li>モデルを変更してもチャットが保存済みランタイムから黙って移行されなくなり、ランタイムが利用できない場合はその旨が通知されます（#180830、#219519）。</li>
+  <li>アプリサーバーと ACP 向けに Codex 0.178.0 を同梱。ClawRouter は 24 時間保持を告知するルートで Persistent reasoning を提供し、 capabilities を失った場合はフォールバックします（#224167）。</li>
+  <li>ワンタイム watcher を実行中に編集しても二重発火しなくなりました（#219506、#223876）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.14">v2026.12.14</a> · <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.15-beta.3">v2026.12.15-beta.3</a></p>
+
+<h2>🐋 Orca — v1.4.313</h2>
+<p>2026-12-18 00:23 JST 公開。Telegram・Feishu/Lark・iMessage へのファイル送信、ターミナル単位のアカウント切替、起動の高速化とアイドル時メモリ削減、設定画面のグループ化が主要な追加点です。なお Windows ARM64 は本リリースでも v1.4.308 のまま据え置かれています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>チャットアプリへのファイル送信</strong>: ボットがワークスペースの画像やファイルを Telegram・Feishu/Lark・iMessage の返信で送信でき、スケジュール更新も直接届きます。新規 Telegram 接続ではプライベートチャットのトピックが使え、Feishu/Lark グループでは @mention で問い合わせできます。</li>
+  <li><strong>起動の高速化</strong>: 機能を使用時に読み込む方式になり、起動が速くアイドル時のメモリ使用量も大幅に減少。サイドバー・Jump・設定・長いチャットの応答が改善し、ブラウザと PDF のグラフィックスメモリも削減されました。</li>
+  <li><strong>賢いアカウント切替</strong>: 各ターミナルは自身が使用量上限に達したときだけ次の保存済みアカウントへ移動します。1 モデルの上限が他モデルを巻き込みません。キュー済みの Codex チャットや再起動した Antigravity チャットは選択したアカウントを維持します。</li>
+  <li><strong>エージェント CLI の更新</strong>: Homebrew・mise・Volta・npm・システムパッケージマネージャ・スタンドアロン版 Codex のいずれで導入した CLI でも Orca から更新でき、失敗時は理由が表示されます。</li>
+  <li><strong>設定画面の整理</strong>: Agents / Connections / Workspace / App の 4 グループに再編され、AI Provider Accounts へ 1 クリックで到達できます。フォームは修正箇所をフィールドの隣に表示します。</li>
+  <li><strong>リモートサーバーと SSH</strong>: 「Update remote Orca servers」ダイアログから SSH 管理サーバーを更新でき、PIN やタッチを要求するハードウェア SSH キーで接続できます。</li>
+  <li><strong>チャットとエディタ</strong>: 応答中でも「Send all」でチャットへ送信でき、貼り付けたファイルはカーソル位置に入ります。OMP チャットはコンテキスト内訳を表示し、Markdown コードブロックは Word Wrap に従います。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.313">Orca v1.4.313</a></p>
+
+<h2>⚡ Next.js — v16.5.3</h2>
+<p>2026-12-17 23:03 JST 公開。LTS ブランチ向けのバックポートリリースで、canary の保留中の機能は含みません。主な内容は <code>@next/mcp</code> を再び public に戻してデプロイテストを有効化（#103456）と、webpack 設定からの Turbopack 移行ガイドのドキュメント追加（#103422）です。</p>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases/tag/v16.5.3">vercel/next.js v16.5.3</a></p>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+<h3>AWS</h3>
+<ul>
+  <li><strong>AWS CloudFormation</strong>: スタック名を変更せずに別名を付与できる「stack alias」が追加されました。ステートフルリソースの置き換えを伴わずに命名規則の変更へ追随できます（2026-12-18 07:00 JST）。</li>
+  <li><strong>Amazon Aurora PostgreSQL</strong>: データベースクラスタグループがプレビューで提供開始（2026-12-18 02:00 JST）。</li>
+  <li><strong>Amazon S3</strong>: サーバーアクセスログが CloudWatch 経由のフィールド選択に対応しました（2026-12-18 02:00 JST）。</li>
+  <li><strong>Amazon CloudWatch</strong>: AWS Config のコンフィギュレーションアイテムをサポート（2026-12-18 03:00 JST）。</li>
+  <li><strong>AWS Lambda</strong>: 全レイヤーバージョンでタグベースのアクセス制御が可能になりました（2026-12-17 17:00 JST）。</li>
+  <li><strong>AWS WAF</strong>: Agentic Offensive Framework のインフラストラクチャを検知できるようになりました（2026-12-17 17:00 JST）。</li>
+  <li><strong>Amazon RDS for Db2</strong>: CloudWatch Database Insights に対応（2026-12-17 17:09 JST）。<strong>Amazon Polly</strong> は生成エンジンに 6 言語・11 音声を追加（2026-12-17 17:00 JST）。</li>
+  <li><strong>Amazon EC2</strong>: C9g / C9gd / M9g / M9gd インスタンスがアジアパシフィック（ムンバイ）リージョンで利用可能に（2026-12-18 01:00 JST）。</li>
+</ul>
+
+<h3>GCP（2026-12-17 分）</h3>
+<ul>
+  <li><strong>AlloyDB for PostgreSQL</strong>: AMD EPYC Turin とローカル Titanium SSD を使う Z4D マシンシリーズが GA。<code>z4d-highmem-16-standardlssd</code>（16 vCPU / 126 GB RAM / 3,500 GiB ローカル SSD）を us-central1・us-east4・us-east5 で利用できます。</li>
+  <li><strong>Bigtable</strong>: クエリエディタでフルテーブルスキャンを実行する前に確認を求めるようになり、意図しない CPU 消費を防止。バックアップからの復元時に削除保護と自動バックアップポリシーを設定できるようになりました。</li>
+  <li><strong>Apigee Edge for Private Cloud</strong>: 4.54.00.02 を公開。API Hub の Private Cloud コネクタで deployment-to-specification リンクが GA となり、ランタイム・OpenLDAP・Nginx など複数のセキュリティ脆弱性が修正されました。</li>
+  <li><strong>その他</strong>: Cloud SQL for PostgreSQL、Database Migration Service、Model Armor、Security Command Center、Knowledge Catalog、Gemini Enterprise Agent Platform、Cortex Framework、Data Studio に更新が含まれます。</li>
+</ul>
+
+<h3>Azure</h3>
+<p>Azure Updates の一次フィードが HTTP 403 で取得できず、対象期間内の主要アップデートは確認できませんでした。</p>
+
+<h2>⚛️ React / その他のスタック</h2>
+<p>React は対象期間内にリリースが確認されませんでした。最新版は <strong>v19.3.1</strong>（2026-10-15 02:06 JST 公開、19.2.9 / 19.1.10 / 19.0.9 も同日公開）です。</p>
+<p><strong>Claude Agent SDK（Python）</strong> は v0.2.199 が 2026-12-18 04:27 JST に公開されました（PyPI 配布、変更点はパッケージページ参照）。<strong>Hono</strong> の最新版は v5.0.3（2026-12-14 17:28 JST）、<strong>Spring Boot</strong> は v4.2.0（2026-11-20 07:00 JST）、<strong>Python</strong> は 3.15.3（2026-12-08）で、いずれも対象期間の開始前です。</p>
+<p class="empty-notice"><strong>Django</strong>、<strong>Java</strong>、<strong>Claude API</strong>（SDK 以外）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
