@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-19 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-19 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>「Node.js」26.x - JSON.parse() のメモリ破壊で未認証の任意コード実行（CVE-2026-143945、Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（CVSSv3.0 9.8、悪用実証済み）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-143945</td></tr>
+<tr><th>修正版</th><td>Node.js 26.15.1／27.0.0-alpha.0.4.0（24系・22系は影響なし）</td></tr>
+</table>
+<ul>
+<li>Node.js 開発チームは、JSON 解析処理に関する深刻な脆弱性 CVE-2026-143945 を明らかにした。同梱の JavaScript エンジン「V8 14.6」の JSON パーサが、深くネストした不正な文書を拒否する際に内部状態を不整合なまま残し、SyntaxError を投げた後もプロセスが破損したメモリで動作し続ける。</li>
+<li>try/catch でエラーを捕捉しても回避できず、フレームワークの JSON ボディパーサを利用するアプリも影響を受ける。プロセスクラッシュ（DoS）に加え、特定条件下ではリモートから任意のコードを実行されるおそれがある。開発チームは公式バイナリに対するエクスプロイトが機能することを確認した。</li>
+<li>修正版の Node.js 26.15.1 は2026-12-17に通常リリースとして公開済みで、脆弱性としての公表はその後に行われた。26.x を利用している場合は 26.15.1 以降へ直ちに更新し、稼働中の全プロセスを再起動することが求められる。</li>
+</ul>
+
+<h3>SonicWall「Secure Mobile Access（SMA）1000」- REST API の認証回避、悪用の可能性（CVE-2026-152654、CVSS 9.8 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（スコア 9.8、悪用の可能性）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-152654（SNWLID-2026-0023）</td></tr>
+<tr><th>影響製品</th><td>SMA 6210／SMA 7210／SMA 8200v</td></tr>
+</table>
+<ul>
+<li>SonicWall は現地時間2026-12-17、リモートアクセス製品 SMA 1000 シリーズの管理コンソール「REST API」における認証回避の脆弱性を公表した。</li>
+<li>管理インタフェースにアクセスすることで、認証なしに機器の設定情報を読み取られたり、セキュリティに関する設定を変更されるおそれがある。さらに SSH で機器にアクセスできる場合は OS を制御される可能性もある。</li>
+<li>同社は顧客システムでの実害は確認していないとする一方、脆弱性を標的とした攻撃が試行されている可能性があるとして、早急な対策を呼びかけている。</li>
+</ul>
+
+<h3>VMware ESX／Workstation／Fusion - 仮想グラフィックス等にクリティカル脆弱性（VMSA-2026-0012、CVSSv3.1 9.3）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（3件が CVSSv3.1 9.3）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-149556、CVE-2026-149557、CVE-2026-149558、CVE-2026-149568 ほか計13件</td></tr>
+<tr><th>影響製品</th><td>VMware ESX／Workstation／Fusion／Remote Console</td></tr>
+</table>
+<ul>
+<li>Broadcom は現地時間2026-12-17、14件の脆弱性を説明するセキュリティアドバイザリ（VMSA-2026-0012）を公開した。うち3件は CVSSv3.1 9.3 で重要度「クリティカル」。</li>
+<li>仮想グラフィックスデバイス「SVGA」にヒープ領域外アクセス CVE-2026-149556（3D アクセラレーション有効時に影響）、Workstation／Fusion の共有フォルダ機能（9PFS）にヒープオーバーフロー CVE-2026-149557、VMXNET3 仮想ネットワークアダプタに領域外書き込み CVE-2026-149558 が存在する。仮想マシン内の管理者権限を持つ第三者にホスト側でコードを実行されるおそれがある。</li>
+<li>細工されたリンクを開くとホスト側でコードを実行されるおそれがある CVE-2026-149568 など、「重要」8件・「中」2件も併せて修正されている。</li>
+</ul>
+
+<h3>VMware 製品 - Kubernetes 由来の SSRF で特権トークン窃取のおそれ（VMSA-2026-0013、最大 CVSSv3.1 9.9 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（最大 CVSSv3.1 9.9）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-126533</td></tr>
+<tr><th>影響製品</th><td>VMware Cloud Foundation／vSphere Foundation／Telco Cloud Platform ほか</td></tr>
+</table>
+<ul>
+<li>Broadcom は現地時間2026-12-17、Kubernetes のサーバサイドリクエストフォージェリ（SSRF）CVE-2026-126533 が VMware の複数製品に影響を及ぼすと公表した。修正パッチ提供に先立ち回避策を案内している。</li>
+<li>コントローラマネージャやクライアントライブラリのガベージコレクタ処理の問題で、クラスタ内でオブジェクトを作成する権限を持つユーザーに特権サービスアカウントの認証トークンを窃取されるおそれがある。クラスタ全体のリソースへアクセスされ、機密情報の取得・改変・削除に至る可能性がある。</li>
+<li>Kubernetes 開発チームは同月8日に修正版を公開。JFrog の研究チームは同月14日に検証環境で悪用を再現した。「VCF Automation」等の導入にともない、利用者が明示的に導入していない「vSphere Supervisor」が有効になっている場合もあるとして、利用環境の確認が求められている。</li>
+</ul>
+
+<h3>Google「Chrome 159.0.8154.112／.113」- FileAPI の解放後メモリ使用ほか16件を修正（CVE-2026-155242、Critical 9.6）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（CVE-2026-155242 は CVSSv3.1 9.6）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-155242（Critical）、CVE-2026-155243〜155255（High）、155256（Medium）、155257（Low）</td></tr>
+<tr><th>配信</th><td>Windows／macOS 159.0.8154.112・.113、Linux 159.0.8154.112</td></tr>
+</table>
+<ul>
+<li>Google は現地時間2026-12-17、デスクトップ向け Chrome のセキュリティアップデートを公開した。同月15日に236件を修正したアップデートからわずか2日での更新で、さらに16件の脆弱性に対処した。</li>
+<li>最上位の「クリティカル」はファイル API の解放後メモリ使用 CVE-2026-155242 の1件で、細工された HTML ページを処理するとサンドボックス外で任意コードを実行されるおそれがある。米 CISA は CVSSv3.1 9.6 と評価している。</li>
+<li>「高」13件も XML・描画処理・ファイルシステム等の解放後メモリ使用、バッファオーバーフロー、整数オーバーフロー、認可処理の不備を修正。今後数日〜数週間で順次展開される。</li>
+</ul>
+
+<h3>Apple「macOS」- OpenSSH の任意コード実行ほか200件超の脆弱性を修正（CVE-2026-132473、CVSSv3.1 9.8）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>（OpenSSH の CVE-2026-132473 は CVSSv3.1 9.8）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-132473、CVE-2026-125350 ほか</td></tr>
+<tr><th>修正版</th><td>macOS Golden Gate 27.3／Tahoe 26.7.4／Sequoia 15.8.4（2026-12-14 提供）</td></tr>
+</table>
+<ul>
+<li>Apple は現地時間2026-12-14、macOS のセキュリティアップデートを提供した。「macOS Golden Gate 27.3」では268件の脆弱性を修正し、カーネルと「Model I/O」に関する脆弱性がそれぞれ16件含まれる。</li>
+<li>「OpenSSH」のパス処理の問題により、リモートから任意のコードを実行されるおそれがある CVE-2026-132473 に対応。米 CISA は CVSSv3.1 9.8 と評価している。また Google が11月に Chrome で悪用を確認した libxslt の CVE-2026-125350 にも対処した。</li>
+<li>「macOS Tahoe 26.7.4」では205件、「同 Sequoia 15.8.4」では211件（共通160件を含む）の脆弱性が解消されている。</li>
+</ul>
+
+<h3>AWS - Lambda デプロイ用 GitHub Action の資格情報漏えいほか、12月18日公開の複数アドバイザリ</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（資格情報漏えい・メモリ破壊）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-155687／155688（AWS Lambda Deploy GitHub Action）、CVE-2026-154233〜154235・CVE-2026-144287（FreeRTOS-Plus-TCP）、CVE-2026-155221／155222（Deep Java Library）</td></tr>
+</table>
+<ul>
+<li>AWS は現地時間2026-12-18、「AWS Lambda Deploy GitHub Action」のデプロイパッケージ作成処理に資格情報漏えいの問題（CVE-2026-155687／155688）があると公表した。</li>
+<li>同日、FreeRTOS-Plus-TCP の TCP・NetBIOS・DHCP パケット処理の問題（CVE-2026-154233〜154235）と、TCP リッスンハンドラの解放後メモリ使用（CVE-2026-144287）、および Deep Java Library（DJL）のモデル読込・リモート URL 読込の問題（CVE-2026-155221／155222）も公表されている。</li>
+<li>該当コンポーネントを利用する場合は、AWS の各セキュリティ速報に従って修正版への更新が望まれる。</li>
+</ul>
+
+<h3>米 CISA KEV に脆弱性3件を追加 - PingAM の権限昇格（CVE-2026-133146）ほか</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（すべて悪用確認済み）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-133146（PingAM）、CVE-2026-151754（Barracuda ESG）、CVE-2026-154269（Drupal）</td></tr>
+<tr><th>対応期限</th><td>2026年12月20日（米行政機関）</td></tr>
+</table>
+<ul>
+<li>米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は現地時間2026-12-17、悪用が確認された脆弱性カタログ（KEV）に3件の脆弱性を追加した。</li>
+<li>Ping Identity の「PingAM」は権限昇格 CVE-2026-133146 が対象。特定の構成で利用者自身がアカウントを登録できる機能を公開している場合、予約済みの識別子と重複するユーザー名の登録により一時的に本来認められていない高い権限を取得されるおそれがある。</li>
+<li>Barracuda ESG の CVE-2026-151754 と Drupal の CVE-2026-154269 も登録された（いずれも既報）。CISA は米行政機関に対し、同月20日を期限に対策を講じ、PingAM と Barracuda ESG については侵害の有無も調査するよう求めた。</li>
+</ul>
+
+<h3>SoftBank「Airターミナル6」- OSコマンドインジェクションで root 権限の任意コマンド実行（CVE-2026-101107、JVN#64740097）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High</span>（CVSSv4.0 8.7／CVSSv3.0 8.8）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-101107</td></tr>
+<tr><th>影響製品</th><td>Airターミナル6 v1.01.80 およびそれ以前</td></tr>
+</table>
+<ul>
+<li>JVN は2026-12-18、ソフトバンクが提供する Airターミナル6 に OS コマンドインジェクション（CWE-78）の脆弱性があるとして謝辞を更新した。公開日は2026-11-12。</li>
+<li>当該機器に有線または Wi-Fi 接続可能なユーザによって、root 権限で任意のコマンドを実行される可能性がある。</li>
+<li>開発者によると修正済みファームウェアは展開済みで、インターネット未接続の機器もインターネット接続時に自動的に適用されるため、ユーザーの対応は不要とのこと。</li>
+</ul>
+
+<h3>Claude Code v2.1.353（2026-12-18 公開）- サンドボックス管理設定の不具合修正ほか</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-low">Low</span>（セキュリティ関連の修正を含む）</td></tr>
+<tr><th>版</th><td>v2.1.353（2026-12-18 17:37 UTC 公開）</td></tr>
+</table>
+<ul>
+<li>管理設定の `sandbox` に不正な値（false など）が指定された場合にサンドボックスが有効化され、macOS で全サイトがブロックされる回帰（v2.1.352 で混入）を修正した。`claude doctor` に Windows 形式のサンドボックスパスの警告や、管理された `sandbox.enabled: false` が自前の設定を無効化する場合の警告を追加している。</li>
+<li>`find` コマンドで `-prune` と `-delete` を併用した際に除去対象フォルダ内のファイルまで削除される不具合を修正し、当該コマンドを拒否するよう変更。プラグインの設定・シークレット・データが管理設定 `pluginRedirects` による移行前に削除される問題、`claude purge` が類似名の別プロジェクトと共有するメモリ等のファイルを削除する問題も修正した。</li>
+<li>MCP サーバのスキルが一般提供に。モデル切替・サンドボックス・認可まわりの不具合修正を多数含む。</li>
+</ul>
+
+<h3>OpenClaw 2026.12.18-beta.1（2026-12-18 公開）- 権限承認・コマンド承認まわりの改善を含む pre-release</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-low">Low</span>（認可・権限まわりの変更を含む）</td></tr>
+<tr><th>版</th><td>v2026.12.18-beta.1（pre-release、2026-12-18 07:57 UTC 公開）</td></tr>
+</table>
+<ul>
+<li>セッション作成者がゲストのツール呼び出しを一度だけ承認する、セッション中は当該ツールを許可する、ロールに権限を保存する、といった選択が可能になった。運用者は恒久的なコマンド承認を無効化でき、承認者はコマンドの承認・拒否時にメモを残せる。</li>
+<li>テンプレートは元のエージェント指示・スクリプトを保持し、インポート側は有効化前に必要 HTTP ヘッダの確認とスクリプトのレビューができる。セキュリティ特化のリリースではないが、権限境界に関する変更を含む。</li>
+</ul>
+
+<h3>Hermes Agent v1.0.7（2026-12-18 公開）- ホスト型アーティファクト読取を非信頼なツール出力として扱う修正ほか</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-low">Low</span>（堅牢化・情報漏えい防止の修正を含む）</td></tr>
+<tr><th>版</th><td>v1.0.7（安定版、2026-12-18 07:05 UTC 公開）</td></tr>
+</table>
+<ul>
+<li>v1.0.6 以降の148 PR・398 非マージコミット・925 ファイルをまとめた安定版。エージェントの「Hosted Artifacts」読取を非信頼なツール出力として扱うよう修正した（インジェクション対策の強化）。</li>
+<li>MCP のログアウト時にトークン参照エラーを表面化、Slack のメッセージ送信者をメッセージ自身のみから取得、インストーラが Windows でリポジトリ URL を省略しログアクセスを制限するなどの修正を含む。</li>
+<li>セキュリティ特化のリリースではないが、権限境界・情報漏えい防止に関する修正を含むため更新が望まれる。</li>
+</ul>
+
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>「コナミスタイル」不正アクセス - 登録者最大約224万件・配送先のべ最大約600万件が流出のおそれ</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>コナミデジタルエンタテインメント（通信販売サイト「コナミスタイル」）</td></tr>
+<tr><th>影響</th><td>登録者情報 最大約224万件、配送先情報のべ最大約600万件</td></tr>
+<tr><th>判明日</th><td>2026-12-16（侵害確認・サービス停止）、12-17 個人情報保護委員会へ報告</td></tr>
+</table>
+<ul>
+<li>コナミデジタルエンタテインメントは、運営する通信販売サイト「コナミスタイル」が2026-12-16に第三者による侵害を受けたと明らかにした。外部からのアクセスを遮断し、サービスを停止して原因と影響範囲の調査を進めている。</li>
+<li>2003年7月24日から2026年12月16日までに登録した顧客の個人情報 最大約224万件が流出した可能性がある。氏名、住所、電話番号、生年月日、メールアドレス、購入履歴、ログインID などが含まれる。</li>
+<li>登録者情報と重複する可能性があるが、同時期に指定された配送先の氏名・住所・電話番号などのべ最大約600万件も流出のおそれがある。同社は12月17日に個人情報保護委員会へ報告し、対象顧客へメールで案内するとしている。</li>
+</ul>
+
+<h3>北陸電力送配電 - サービス申込システムへの不正アクセスで本人確認書類が流出（339人）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>北陸電力送配電株式会社（電力メーター情報発信サービス申込システム）</td></tr>
+<tr><th>影響</th><td>顧客339人分の運転免許証の写し・マイナンバーカードの写し</td></tr>
+<tr><th>判明日</th><td>2026-12-03 不正申込を確認、12-04 システム停止、12-08 流出判明</td></tr>
+</table>
+<ul>
+<li>北陸電力送配電は、電力メーター情報発信サービスの申込システムが侵害され、顧客の本人確認書類が流出したことを明らかにした。</li>
+<li>2026年12月3日に不正な申し込みがあったため翌4日に同システムを停止し、関係システムのログを調査したところ、同月8日に個人情報の流出が判明した。影響範囲の調査を進めている。</li>
+<li>流出したのは、2025年7月1日以降に電力メーター情報発信サービスへ申し込んだ顧客339人分の運転免許証の写しまたはマイナンバーカードの写しなど。同社は対象顧客に個別に案内している。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
