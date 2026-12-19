@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-20 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-20 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>米CISA KEV に10件追加 - Mitel「MiCollab」8件と Acronis Backup 2件、悪用確認済み</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（悪用確認済み）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-146857／146859／146868／146879／146888／155111／155112／155117（Mitel）、CVE-2026-152070／152079（Acronis）</td></tr>
+<tr><th>出典</th><td>CISA「CISA Adds 10 Known Exploited Vulnerabilities to Catalog」（2026-12-18）</td></tr>
+</table>
+<ul>
+<li>米サイバーセキュリティインフラストラクチャセキュリティ庁（CISA）は現地時間2026-12-18、悪用が確認された脆弱性カタログ（KEV）に10件の脆弱性を追加した。</li>
+<li>Mitel「MiCollab」関連が8件を占める。SQLインジェクション（CVE-2026-146857）、OSコマンドインジェクション（CVE-2026-146859／146888／155111／155112）、危険な種類のファイルの無制限アップロード（CVE-2026-146868、MiCollab／MiVoice）、ハードコードされた認証情報（CVE-2026-146879）、入力検証不備による権限昇格（CVE-2026-155117）。</li>
+<li>Acronis Backup は不適切な認可（CVE-2026-152070）と OS コマンドインジェクション（CVE-2026-152079）の2件。同製品では2026-12-03にも KEV 追加（CVE-2026-87887）が行われており、継続的に悪用標的とされている。</li>
+<li>CISA は KEV 収載の脆弱性を優先的に修復するよう求めている。公開資産で該当製品を運用している場合は、修正適用に加えて侵害の有無の確認が望まれる。</li>
+</ul>
+
+<h3>OpenClaw 2026.12.18-beta.2（2026-12-19 公開）- 機微な入力値の保護と承認・スコープ管理の強化</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">Medium（セキュリティ関連の修正を含む）</span></td></tr>
+<tr><th>対象</th><td>OpenClaw 2026.12.18-beta.2（pre-release）</td></tr>
+</table>
+<ul>
+<li>ブラウザのスナップショットが、ラベルや要素参照にフォームの機微な入力値を含めないよう修正された（#222600）。</li>
+<li>保存済みのコマンド承認が、承認した作業ディレクトリ内でのみ有効となるよう変更（#223960）。ホストの添付ファイルは既定で共有プロジェクトフォルダに入らないようになった（#222700）。</li>
+<li>リセット操作は、保持すべきワークスペースやデータベースまで消してしまう場合に資格情報の削除を拒否するよう修正（#226187）。強制インストールも、ソースディレクトリやアーカイブを含むインストールを置き換える前に停止する。</li>
+<li>画像編集は書き込み前に出力バッチ全体を検証し、入力画像を上書きしないようになった（#225160）。音声合成も既存ファイルを上書きしない（#225755）。</li>
+</ul>
+
+<h3>Hermes Agent canary canary.20261219T064340Z-v1.0.7（2026-12-19 公開）- 承認・シークレット・情報漏えい防止の修正</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">Medium（セキュリティ関連の修正を含む）</span></td></tr>
+<tr><th>対象</th><td>Hermes Agent v1.0.7 系 canary（2026-12-19 07:24 UTC 公開）</td></tr>
+</table>
+<ul>
+<li>秘匿（redacted）された共有設定ファイルに保存された承認を読み込まないよう修正（Profiles）。共有設定経由での権限の持ち込みを防ぐ。</li>
+<li>Gateway が Codex のホームファイルを返信やアップロードに含めないよう修正（#a4497700）。チャット経由での意図しないファイル露出を防ぐ。</li>
+<li>Secrets では、あるプロファイルの遅い vault 取得が他プロファイルのスコープを止めないよう修正。Browser の承認表示に関しても、エージェント補助スクリプトの import が可視化されるようにした。</li>
+<li>正規の安定版は v1.0.7（2026-12-18）。canary は検証用のため、本番は最新の安定版への更新が望ましい。</li>
+</ul>
+
+<hr>
+<p class="empty-notice">web／Next.js／Java／Python／Django／Hono／GCP／AWS／Azure／React／SpringBoot／Claude における、本対象期間の新規セキュリティ情報は確認されませんでした（AWS のセキュリティ速報および Claude Code の公開版は前日分から更新なし）。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>NHK文化センター - 受講者 約121万人分の個人情報が全件外部ダウンロード（2026-12-02 第2報）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社NHK文化センター</td></tr>
+<tr><th>発生日</th><td>2026-11-28 侵害／2026-11-29 公表・2026-12-02 第2報</td></tr>
+<tr><th>影響規模</th><td>受講者 約121万人（保管されていた全件）</td></tr>
+</table>
+<ul>
+<li>11月28日午後8時30分頃、システム保守業者から同社サイトがサイバー攻撃を受けている旨の連絡を受け、午後9時前にホームページの公開を停止。調査の結果、保管されていた個人情報が外部にダウンロードされ漏えいしたことを12月2日に確認した。</li>
+<li>漏えいは保管されていた全件にあたる約121万人分。会員番号、氏名（漢字・カナ）、住所、電話番号、生年月日、性別、メールアドレス、その他連絡先が含まれる。対象は過去5年間に窓口・電話で申し込んだ人やホームページで登録した人。</li>
+<li>対象者には12月2日〜3日にメールで通知。ホームページのサービスは安全が確認されるまで停止が続き、外部の専門業者による調査が行われている。</li>
+<li>前日までに公表していた内容からの進展（被害規模の確定と全件ダウンロードの確認）として報告する。</li>
+</ul>
+
+<h3>日本漢字能力検定協会（漢検）- 委託先経由の不正アクセスで会場情報 20万6,740件が漏えい（2026-12-07 第3報）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>公益財団法人 日本漢字能力検定協会（委託先：株式会社フライトソリューションズ）</td></tr>
+<tr><th>発生日</th><td>2026-11-27 未明に侵入／2026-12-01 サービス停止・2026-12-07 第3報</td></tr>
+<tr><th>影響規模</th><td>団体 206,740件の会場情報</td></tr>
+</table>
+<ul>
+<li>11月27日未明、第三者が「団体向けWeb書籍注文サイト」のサービス管理用サイトの脆弱性を突いて侵入し、委託先フライトソリューションズのサーバ認証情報を窃取。これを悪用し、委託先との通信回線を経由して協会のサーバが不正アクセスを受けた。</li>
+<li>原因として、管理ユーザーのパスワード再設定用キーフレーズの管理が不十分だったこと、委託先のサービス管理用サイトに脆弱性が残っていたこと、サーバへの接続元制限が不十分だったことを挙げている。</li>
+<li>漏えいしたのは団体 206,740件の会場情報（会場番号、会場名・カナ、郵便番号、所在地、電話番号・FAX番号）。12月1日から団体向けWeb書籍注文サイトを停止し、委託先との通信を遮断。書籍出荷の遅延も12月7日時点で告知されている。</li>
+<li>団体専用ページなど一部サービスは12月7日に再開。公開会場の合否結果照会、TEAChannel、団体向けWeb書籍注文サイトは停止が続き、復旧時期は未定。</li>
+</ul>
+
+<h3>メニコン「ClickMiru」- 不正アクセスで顧客813件の情報が漏えいした可能性（2026-12-04 発表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社メニコン</td></tr>
+<tr><th>発生日</th><td>2026-12-02 検知／2026-12-04 公表</td></tr>
+<tr><th>影響規模</th><td>顧客 813件</td></tr>
+</table>
+<ul>
+<li>12月2日、サーバへの外部からの不正アクセスを検知し、対象サーバの停止とアクセス経路の遮断を実施。外部のセキュリティ専門会社と連携して調査を進めている。</li>
+<li>漏えいした可能性があるのは、コンタクトレンズ注文サービス「ClickMiru」の顧客813件の Menicon ID、顧客ID、氏名・カナ、生年月日、性別、郵便番号、住所、電話番号、メールアドレス、レンズ規格。</li>
+<li>「ClickMiru」および関連システム「Club Menicon」へのアクセスを遮断しており、緊急メンテナンスの復旧見込みは未定。詳細が判明し次第、対象顧客へ連絡するとしている。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
