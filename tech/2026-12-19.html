@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-19 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-19 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.352</h2>
+<p>v2.1.352 が 2026-12-18 09:09 JST に公開されました。スタックレビュー用の <code>/code-review --stack</code>、MCP ツールのパラメータ単位での許可・拒否ルール、組織向けの <code>pluginRedirects</code> 管理設定などが追加されています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong><code>/code-review --stack</code></strong>: ブランチとその上に積まれたブランチをまとめてレビューし、指摘をブランチ別に分類。<code>--comment</code> 併用時は各指摘が該当ブランチの PR へ投稿されます。</li>
+  <li><strong>MCP ツールのパラメータ単位ルール</strong>: 設定ファイルで、<code>mcp__github__create_pull_request(repo:acme*)</code> のように 1 つのパラメータに対する deny / ask ルールを書けるようになりました。</li>
+  <li><strong><code>pluginRedirects</code> 管理設定</strong>: 組織がユーザーをマーケットプレイス上の検証済みコピーへ移行できるように。有効状態と非機密オプションは維持されます。</li>
+  <li><strong><code>/diff</code> のタブ表示</strong>: セッション内のリポジトリ（<code>/add-dir</code> で追加したものを含む）ごとにタブ表示。複数リポジトリを内包するフォルダで開始したセッションにも対応。</li>
+  <li><strong><code>sandbox.network.allowLocalPorts</code></strong>: macOS のサンドボックス化コマンドが特定の localhost ポートへ接続できるようになりました。</li>
+  <li><strong>Google Cloud 上の Claude で fast モード</strong>: Anthropic 管理の Google Cloud 経由で Opus 5.5 と最新 Fable に <code>/fast</code> が追加（Claude Desktop を除く）。拒否時は標準速度へフォールバックします。</li>
+  <li><strong>OpenTelemetry の可観測性向上</strong>: <code>OTEL_LOG_TOOL_NAMES</code> で MCP・スキル・プラグイン名を、ツール入力なしで <code>skill_activated</code> / <code>plugin_loaded</code> イベントに記録できます。</li>
+  <li><strong><code>/claude-api</code> スキルに Rust 対応</strong>: Rust プロジェクトでは cURL ではなく Anthropic SDK for Rust を提案するようになりました。</li>
+  <li><strong>起動時・診断の警告強化</strong>: <code>CLAUDE_CONFIG_DIR</code> が <code>~</code> 始まりで展開されない場合の起動時警告、<code>/doctor</code> での macOS ファイル監視サービスやシェル起動遅延の警告が追加。</li>
+  <li><strong>VSCode</strong>: サインイン有効期限の 3 日前から警告を表示し、再サインインへのリンクを提示します。</li>
+  <li><strong>Claude Tag（Slack）</strong>: <code>!effort xhigh</code> のようにスレッド単位で作業量を指定可能に。アクセスバンドルの許可ドメインにはパスパターンを書けます。</li>
+</ul>
+
+<h3>🐛 主な修正・変更</h3>
+<ul>
+  <li><code>claude -p</code> と VS Code の <code>/code-review</code> は、Opus 5.5 / Fable の max effort 未満でバグ探索を優先し軽微な指摘を隠すように。<code>--include-nits</code> / <code>--include-pre-existing</code> で表示できます。</li>
+  <li>auto モードは、安全性チェックが検知した再帰削除を ask ルールがあってもブロックするように変更（許可後に再試行可能）。</li>
+  <li>1 分を超えるコマンドは、サブエージェントからのメッセージがある場合にバックグラウンドへ移動（Bedrock / Vertex / Foundry、またはテレメトリ無効時）。</li>
+  <li>カスタム証明書・TLS 設定を使う Pro / Max / Ultra セッションの一部リクエストが <code>/v1/messages/</code> 配下へ。プロキシルールは <code>/v1/messages</code> プレフィックスに合わせる必要があります（2027-01-05 以降は全有料サブスクリプションが対象）。</li>
+  <li>Artifact ツールの公開上限を 23 MiB から 32 MiB へ拡大。Claude Desktop（サードパーティプロバイダー）の auto-compact は Sonnet 5.5 / Haiku 5.5 で 500K ウィンドウに変更。</li>
+  <li>実験的だった <code>CLAUDE_CODE_ENABLE_XAA</code> による MCP サインインを削除し、通常の OAuth サインインへ統一。</li>
+  <li>セルフホストランナーに破壊的変更: ログ文言（<code>NOT delivered</code> / <code>never acked</code>）と <code>EnterWorktree</code> の挙動が変わりました。アラートとラッパーの更新が必要です。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-352">Claude Code changelog — 2.1.352</a></p>
+
+<h2>🤖 Hermes Agent — v1.0.7</h2>
+<p>安定版 <strong>v1.0.7</strong> が 2026-12-18 16:05 JST に公開されました。v1.0.6 以降にマージされた 148 PR を各チャネル（macOS / Windows / Linux デスクトップ、Microsoft Store、CLI、Docker、Hermes Cloud）向けにまとめたパッチリリースです。v1.0.6 以降の計測値は 398 非マージコミット、925 ファイル変更（+34,855 / −5,160）、32 クローズ Issue。キュレーション済みの詳細ノートは v1.1.0 でまとめて提供されるとのことです。</p>
+
+<h3>🔧 主な内容</h3>
+<ul>
+  <li><strong>デスクトップ</strong>: 次プロンプト候補のゴーストテキスト表示（無効化設定あり）、チャット起動とセッション切替の高速化、ライブステータスを示す Portal チャットタブ。</li>
+  <li><strong>ローカル実行</strong>: 16 GB GPU および 32 GB RTX Spark 向けのローカルランタイム選択肢として Inkling 2 Mini を追加。</li>
+  <li><strong>プラグイン</strong>: <code>credentialed_provider_request</code> 経由で Nous Portal を呼び出し可能に。</li>
+  <li><strong>配信基盤</strong>: クライアントフィードは hermes-assets を優先して読み込むようになりました。</li>
+</ul>
+<p>同日 16:22 JST には canary ビルド <code>canary.20261218T064609Z-v1.0.6</code> も公開されています（プロンプト候補のキャッシュ書き込み最適化、fork ディスパッチの分離、Hosted Artifacts 読み取りの未信頼ツール出力扱い、Windows Store 更新時の <code>/restart</code> 維持など）。</p>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7">Hermes Agent v1.0.7</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.15（安定版）/ v2026.12.18-beta.1</h2>
+<p>安定版 <strong>v2026.12.15</strong> が 2026-12-18 17:53 JST に、プレリリース <strong>v2026.12.18-beta.1</strong> が同日 16:57 JST に公開されました。</p>
+
+<h3>🔧 v2026.12.15 の主な変更</h3>
+<ul>
+  <li><strong>iPhone の Side Chat</strong>: 保存済み会話について、エージェントの作業を中断せずに質問できます。</li>
+  <li><strong>ACP エージェントへのステアリング</strong>: 作業中に訂正を送ると、対応しているエージェントはターン途中で反映できます。</li>
+  <li><strong>ローカルモデルのダウンロード</strong>: Gateway ホスト上で llmman または Ollama を使い、<em>Settings → Models</em> から取得可能に。</li>
+  <li><strong>Control UI のリカバリ</strong>: 返信失敗時に何が起きたかを説明し、チャット内で復旧アクションを提示します。</li>
+  <li><strong>モデル切替・フォールバックの可視化</strong>: 新しいモデルが会話全体ではなく要約／直近ターンを受け取った位置を区切り線で表示。</li>
+  <li><strong>委任の権限設計</strong>: 信頼済みエージェントに独立したワーカーチャットの起動を許可し、ワーカーはリクエスターの許可リストを継承せず独自のツール上限を使えます。</li>
+</ul>
+
+<h3>🔧 v2026.12.18-beta.1 の主な変更</h3>
+<ul>
+  <li><strong>Knowledge への移行とメモリ取り込み</strong>: 全エージェント一括、または選択エージェントのみ LanceDB メモリを取り込み可能。</li>
+  <li><strong>ゲストのツール承認</strong>: 1 回のみ／セッション中許可／ロールへ保存、をセッション作成者が選択できます。</li>
+  <li><strong>自動化の改善提案</strong>: 過去の実行結果に基づき、スクリプトや指示の改善案を提示します。</li>
+  <li><strong>Systems ページの刷新</strong>: Gateway とペアリング済みマシンをまとめて表示し、負荷・メモリ使用量の履歴チャートを掲載。</li>
+  <li><strong>ワンタイムリマインダーの耐久性</strong>: 配信リトライ中の再起動を跨いで保持され、プロバイダーのレート制限解除を待って再試行します。</li>
+  <li><strong>長いチャットの性能改善</strong>: スクロールと次回返信の準備が高速化（コンパクション後も有効）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.15">v2026.12.15</a> · <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.1">v2026.12.18-beta.1</a></p>
+
+<h2>🐋 Orca — v1.4.314</h2>
+<p><strong>v1.4.314</strong> が 2026-12-18 23:55 JST に公開されました。大規模プロジェクトでのワークスペース作成が最大 22 倍高速化し、ディスク使用量も約 95% 削減（Mac、および Linux の Btrfs / XFS）。バックグラウンドコンパクションと、モバイルアプリの新 Home も登場しています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>ワークスペース作成の高速化</strong>: 新規ワークスペースが即座に利用可能になり、切り替えも高速化しました。</li>
+  <li><strong>バックグラウンドコンパクション</strong>: <em>Settings &gt; Chat</em> で有効化すると、Codex / Claude / Pi / OpenCode 2.3.1+ の作業中にコンテキスト要約を準備し、長いチャットが待たされません。</li>
+  <li><strong>モバイル新 Home</strong>: 全ペアリング済みマシンの Sessions / Workspaces を横断閲覧、Feed からの検索、タブのピン留め、未読フィルタ付き Activity。<strong>モバイルアプリの更新が必要</strong>で、PC 側の更新だけでは反映されません（Android は APK を直接ダウンロード可能）。</li>
+  <li><strong>チャット操作</strong>: 空の入力欄で Cmd/Ctrl+Enter を押すと最初のキュー済みメッセージを送信。音声入力はすべての語を保持し、マイクボタンにショートカットを表示。</li>
+  <li><strong>Feishu / Lark 通知</strong>: 最終回答ごとに新規メッセージとして送信し通知を発火。月次 API クォータ枯渇時は待機します。利用上限通知はモデル名を明示。</li>
+  <li><strong>画面スリープ防止</strong>: <em>Keep computer awake</em> の下に画面を点灯させ続けるスイッチを追加。</li>
+  <li><strong>サインインの簡易化</strong>: <em>Settings &gt; AI Provider Accounts</em> の「Copy sign-in link」で、別ブラウザプロファイルでの Codex / Claude / Google サインインを完了できます。</li>
+</ul>
+<p>同日 23:56 JST には Android 版 <strong>android-v0.0.79</strong> も公開（チャット入力欄からのエージェント切替、<code>@</code> でのボットメンション、画面読み上げ対応の改善など）。</p>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.314">Orca v1.4.314</a></p>
+
+<h2>⚡ Next.js</h2>
+<p>対象期間内に安定版リリースは確認されませんでした。最新安定版は <strong>v16.5.3</strong>（2026-12-17 23:03 JST 公開）です。期間内は canary ビルド <strong>v16.6.0-canary.26</strong>（2026-12-19 08:42 JST 公開）が確認されており、Vercel CI へのテスト移行、Turbopack のフレーキーテスト同期、compile モードでのカスタム 500 アダプタ出力修正などが含まれます。</p>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases">Next.js Releases</a></p>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+
+<h3>☁️ AWS</h3>
+<ul>
+  <li><strong>Amazon Aurora DSQL</strong>: 3 アクティブ構成のマルチリージョンクラスタピアリングに対応（2026-12-19 04:32 JST）。PostgreSQL トリガーもサポート（同日 04:23 JST）。</li>
+  <li><strong>AWS Lambda durable functions</strong>: 実行の一括停止（bulk stop）に対応（2026-12-19 02:37 JST）。</li>
+  <li><strong>Amazon Bedrock</strong>: Claude Opus 5.5 の in-region サポートを韓国（ソウル）リージョンへ追加（2026-12-18 17:00 JST）。</li>
+  <li><strong>Amazon SES</strong>: Domain Connect によるドメイン自動検証に対応（2026-12-18 17:00 JST）。</li>
+  <li><strong>AWS Control Tower AFT 1.25.0</strong>: AWS European Sovereign Cloud と各種セキュリティコントロールを追加（2026-12-19 07:43 JST）。</li>
+  <li><strong>Amazon EC2 G7</strong>: GovCloud (US-West) を含む追加リージョンで利用可能に（2026-12-19 03:00 JST）。</li>
+</ul>
+
+<h3>☁️ Azure</h3>
+<ul>
+  <li><strong>Azure Databricks Private network gateway</strong>: 一般提供開始（GA、2026-12-19 03:22 JST）。</li>
+</ul>
+
+<h3>☁️ GCP（2026-12-18 分リリースノート）</h3>
+<ul>
+  <li><strong>Apigee</strong>: 単一ホスト名上に複数の MCP サーバーを各々のベースパスでデプロイ可能に。各 MCP サーバーは独自の OpenAPI 仕様・ポリシー・ツールカタログを持ちます（Apigee hybrid はホスト名あたり 1 サーバー、固定 <code>/mcp</code>）。</li>
+  <li><strong>Cloud Run</strong>: Cloud Run ワーカープールからの egress に Serverless VPC Access コネクタを利用可能（GA）。</li>
+  <li><strong>Agent Assist</strong>: ライブチャット翻訳が GA。エージェントと顧客のチャットをリアルタイムに双方向翻訳します。</li>
+  <li><strong>Cloud Service Mesh</strong>: 1.32.1-asm.4 を公開（Envoy v1.40.3-dev）。GHSA-9437-hqf7-89h4（High 8.6）ほか複数 CVE を修正。</li>
+  <li><strong>AI Hypercomputer</strong>: Flex-start VM 作成前に、GPU マシンタイプ・ロケーション別のリアルタイム空き状況と推定待ち時間を確認可能に（プレビュー）。</li>
+</ul>
+
+<h2>⚛️ React / その他のスタック</h2>
+<ul>
+  <li><strong>React</strong>: 対象期間内に安定版リリースは確認されませんでした。canary <code>19.3.0-canary-ad68f00c-20261219</code> が 2026-12-19 01:18 JST に公開されています。</li>
+  <li><strong>Claude API / SDK（TypeScript）</strong>: <code>sdk-v1.23.0</code> が 2026-12-19 03:43 JST に公開。MCP ツール結果内の画像サポート（新ベータヘッダー <code>mcp-client-2026-11-21</code>、<code>mcp_tool_result</code> の content がテキストまたは画像ブロックに）、コスト・使用量レポートの製品フィルタへの Claude Science 追加、組織向けの <code>organization_mcp_servers_disabled</code> / <code>organization_media_urls_disabled</code> エラーコード追加など。</li>
+  <li><strong>Hono</strong>: 最新は v5.0.3（2026-12-14 17:28 JST 公開）で、対象期間内の新規リリースは確認されませんでした。</li>
+</ul>
+<p class="empty-notice"><strong>Python / Django / Java / Spring Boot</strong>については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
