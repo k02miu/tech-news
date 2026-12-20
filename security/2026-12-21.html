@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-21 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-21 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>Cluster API Provider Azure（CAPZ）- AzureClusterIdentity 経由でテナント境界を越え資格情報を窃取（CVE-2026-153060／150035／153059／153061、最大 CVSSv3.1 9.9 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（CVSSv3.1 9.9／9.9／9.6／8.5）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-153060（9.9）、CVE-2026-150035（9.9）、CVE-2026-153059（9.6）、CVE-2026-153061（8.5）</td></tr>
+<tr><th>対象</th><td>Kubernetes SIG の Cluster API Provider Azure（CAPZ）。修正は v1.26.3</td></tr>
+</table>
+<ul>
+<li>Azure 上の Kubernetes クラスタを管理する CAPZ に、テナント分離を破る4件の脆弱性が公開された（NVD 登録 2026-12-21、CVSSv3.1）。</li>
+<li>CVE-2026-153060 は <code>AzureClusterIdentity.spec.clientSecret</code> の名前空間が同一性の所有名前空間に対して検証されず、他テナントのサービスプリンシパル資格情報を参照される。CVE-2026-150035 は <code>allowedNamespaces</code> が AzureCluster／AzureManagedControlPlane のコントローラでのみ強制され、他のコントローラでは無視される。</li>
+<li>CVE-2026-153059 は <code>spec.certPath</code> に任意パスを指定でき、CAPZ コントローラの Pod 内ファイル（ServiceAccount トークンを含む）が Secret へ複製される。CVE-2026-153061 は UserAssignedIdentityCredential のパス制限と資格情報キャッシュのキー不足により他アイデンティティの資格情報が再利用される。</li>
+<li>いずれも管理クラスタ上で非 cluster-admin ユーザが AzureClusterIdentity を作成・更新できる構成が前提。マルチテナント運用では v1.26.3 以降への更新が望まれる。</li>
+</ul>
+
+<h3>Coder - 初回セットアップの競合状態で未認証のサイトオーナーを追加作成（CVE-2026-156161、CVSSv4.0 9.2 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（CVSSv4.0 9.2）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-156161</td></tr>
+<tr><th>対象</th><td>Coder 2.29.30 未満／2.30.0〜2.34.22 未満／2.35.0〜2.37.15 未満／2.38.0〜2.38.11 未満／2.39.0〜2.39.5 未満</td></tr>
+</table>
+<ul>
+<li>セルフホスト型の開発環境基盤 Coder の初回ユーザ作成処理が、ロックなしでユーザー数を確認してからサイトオーナーを作成する競合状態にある。</li>
+<li>初期セットアップ中に <code>POST /api/v2/users/first</code> を並行送信するか、GitHub／OIDC の初回サインインを並行させることで、未認証の攻撃者が追加のサイトオーナーアカウントを作成できる。</li>
+<li>セットアップ完了後のインスタンスは対象外。各修正版への更新が推奨される。</li>
+</ul>
+
+<h3>MIT Kerberos 5（krb5）1.22.4 - パスワード変更要求で kadmind の不正ポインタ解放（CVE-2026-155441、CVSSv3.1 9.9 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（CVSSv3.1 9.9）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-155441</td></tr>
+<tr><th>対象</th><td>MIT krb5（Kerberos 5）1.22.4</td></tr>
+</table>
+<ul>
+<li>認証済みの攻撃者がパスワード変更要求を送ることで、管理デーモン kadmind に不正なポインタを解放させる。</li>
+<li>CVSSv3.1 はスコープ変更ありで 9.9。修正コミットが公開されている。影響範囲は環境依存のため、ベンダーの提供する修正版への適用状況を確認されたい。</li>
+</ul>
+
+<h3>http4k-format-fory（Java／Kotlin）- 安全でないデシリアライズで未認証のコード実行（CVE-2026-156111、CVSSv4.0 9.2 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（CVSSv4.0 9.2）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-156111</td></tr>
+<tr><th>対象</th><td>http4k-format-fory 6.58.0.0 以上 6.65.0.0-ee 未満</td></tr>
+</table>
+<ul>
+<li>JVM 向け軽量 Web フレームワーク http4k の Fory フォーマット連携で、<code>standardConfig()</code> がクラス登録を無効化しているため安全でないデシリアライズが成立する。</li>
+<li>攻撃者は <code>Fory.autoBody()</code>／<code>Fory.asA()</code>／<code>WsMessage.auto()</code> が処理する HTTP または WebSocket のバイナリ本文にサーバのクラスパス上のクラス名を埋め込み、ガジェットのコンストラクタを起動してコード実行やファイル読み取りに至る。</li>
+<li>Java／Kotlin アプリで同ライブラリを利用している場合は更新が望まれる。</li>
+</ul>
+
+<h3>Oracle OpenGrok 1.15.0 - 未認証で HTTP 経由の完全掌握（CVE-2026-127465、CVSSv3.1 9.8 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（CVSSv3.1 9.8）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-127465（1.15.0）、CVE-2026-127503（1.3.9〜1.14.19、7.5）、CVE-2026-127464（6.5）、CVE-2026-127504（5.4）</td></tr>
+<tr><th>対象</th><td>Oracle Open Source Projects の OpenGrok</td></tr>
+</table>
+<ul>
+<li>ソースコード検索ツール OpenGrok に、ネットワークアクセス可能な未認証攻撃者による乗っ取り（CVSSv3.1 9.8）を含む複数の脆弱性が公開された。</li>
+<li>Java 製で、大規模なリポジトリのコード検索基盤として社内公開されることが多い。外部公開している場合は特に注意が必要である。</li>
+</ul>
+
+<h3>OpenTofu - SSH 通信で bastion_host_key が強制されず中間者により転送先を差し替えられる（CVE-2026-156109、CVSSv4.0 9.0 Critical）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-critical">Critical（CVSSv4.0 9.0）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-156109</td></tr>
+<tr><th>対象</th><td>OpenTofu 1.12.13 未満、1.13.0 以上 1.13.11 未満</td></tr>
+</table>
+<ul>
+<li>SSH コミュニケータが、設定された <code>bastion_host_key</code> を強制せず、踏み台 SSH クライアントの構成を対象ホストの host_key で組み立てている。</li>
+<li>踏み台エンドポイントを偽装・転送できる攻撃者が別のホスト鍵を提示し、接続を攻撃者管理下の宛先へ転送させると、プロビジョナのコマンドやアップロード内容を取得される。</li>
+</ul>
+
+<h3>JupyterLab／Jupyter Notebook - XSS・パストラバーサル・依存関係混同など多数（最大 CVSSv4.0 8.6 High）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv4.0 最大 8.6）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-156102／156103／156098／156094（8.6／8.6／8.6／8.5）ほか、CVE-2026-156093〜156107 の一群</td></tr>
+<tr><th>対象</th><td>JupyterLab 4.6.7 未満・4.7.0rc0 未満、Jupyter Notebook 7.6.6 未満・7.7.0b3 未満</td></tr>
+</table>
+<ul>
+<li>JupyterLab と Notebook に、XSS（Vega レンダラ、<code>update_display_data</code>、目次見出し番号、コンテキストヘルプのプレースホルダ、HTML ビューア）、パストラバーサル、PyPI 拡張マネージャの依存関係混同、正規表現 DoS、UI リドレッシングなど一連の脆弱性が公開された。</li>
+<li>CVE-2026-156102／156103 はいずれも CVSSv4.0 8.6。攻撃者が用意したノートブックを開かせると、JupyterLab のオリジン上で JavaScript が実行され、Jupyter Server API を通じてファイル読み書きやカーネル・ターミナル起動、サーバトークンの窃取に至る。</li>
+<li>修正版は JupyterLab 4.6.7、Jupyter Notebook 7.6.6。データ分析基盤として常時公開している環境では優先的な更新が望まれる。</li>
+</ul>
+
+<h3>BerriAI LiteLLM 1.87.0 以降 - Gemini 連携ルートで SSRF、内部サービスへ到達（CVE-2026-156181、CVSSv4.0 8.7 High）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv4.0 8.7）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-156181</td></tr>
+<tr><th>対象</th><td>LiteLLM 1.87.0〜1.108.25 未満、1.109.0〜1.112.2 未満、1.113.0.dev1〜1.113.0rc2 未満</td></tr>
+</table>
+<ul>
+<li>LLM プロキシとして広く利用される LiteLLM の Gemini managed agents <code>/v1beta/agents</code> ルートが、呼び出し元が指定するプロバイダのエンドポイント等を制限していない。</li>
+<li>API キーを保有する者であれば、プロキシに内部ネットワークのサービスへリクエストを送らせ、その応答を読み取れる。内部データや資格情報が露出するおそれがある。</li>
+<li>同製品では 2026-12-16 にも JVN#57289356（アクセス制限不備）が公表されており、継続的に確認されたい。</li>
+</ul>
+
+<h3>django-helpdesk 2.4.0 以下 - キュー権限チェック漏れで他キューのチケットを閲覧・変更（CVE-2026-152128、CVSSv3.1 8.1 High）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv3.1 8.1）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-152128</td></tr>
+<tr><th>対象</th><td>django-helpdesk 2.4.0 以下（修正 2.4.1）</td></tr>
+</table>
+<ul>
+<li>Django 製ヘルプデスクアプリ django-helpdesk で、キュー単位のスタッフ権限が有効な場合に、呼び出し元が指定した ID からチケットやフォローアップを解決するビューでキュー権限チェックが欠落、または誤ったオブジェクトに対して行われている。</li>
+<li>制限付きスタッフが、権限外キューのチケット説明・申請者情報・添付メタデータ・非公開フォローアップを閲覧でき、チケットの変更や移動も行える。</li>
+</ul>
+
+<h3>Tornado 6.6.2 未満 - Host ヘッダ偽装による OAuth ログインハイジャック（CVE-2026-156148、CVSSv4.0 7.6 High）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv4.0 7.6）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-156148（7.6）、CVE-2026-156149（6.9）、CVE-2026-156150（6.3）</td></tr>
+<tr><th>対象</th><td>Tornado 6.6.2 未満</td></tr>
+</table>
+<ul>
+<li><code>OAuthMixin.authorize_redirect</code> と <code>TwitterMixin.authenticate_redirect</code> が、リクエストの Host ヘッダから相対的な callback_uri を組み立てている。</li>
+<li>攻撃者が偽装した Host ヘッダでログインを開始し、被害者にトークンを承認させると、verifier を受け取って被害者としてログインできる。</li>
+<li>併せて <code>tornado.escape.linkify</code> のイベントループ阻害（CVE-2026-156149、6.9）と SimpleAsyncHTTPClient の情報漏えい（CVE-2026-156150、6.3）も修正された。</li>
+</ul>
+
+<h3>Node.js ライブラリ3件 - svgpath の ReDoS、openGraphScraper のメモリ枯渇、Nodemailer の情報漏えい（最大 CVSSv4.0 8.7 High）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv4.0 8.7／8.7／8.3）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-156024（svgpath）、CVE-2026-156006（openGraphScraper）、CVE-2026-156110（Nodemailer）</td></tr>
+<tr><th>対象</th><td>svgpath 2.7.3 未満、openGraphScraper 6.14.1 以下、Nodemailer 3.0.0〜10.6.3 未満</td></tr>
+</table>
+<ul>
+<li>svgpath は <code>lib/transform_parse.js</code> の正規表現が細工された transform 文字列で二次関数的に後戻りし、Node.js のイベントループを数秒間停止させる（8.7）。</li>
+<li>openGraphScraper は <code>requestAndResultsFormatter()</code> が取得した応答本文をサイズ検査なしでメモリに保持し、数百 MB の応答でプロセスがクラッシュする（8.7）。</li>
+<li>Nodemailer は既定の添付配列をメッセージ間で参照共有しており、<code>attachDataUrls</code> が HTML の data: 画像を積み上げるほか、解釈できない data: URL がファイルパスとして開かれる。他ユーザーのインライン画像の漏えい、後続メールへの内容混入、Windows でのローカルファイル読み取りに至る（8.3）。</li>
+</ul>
+
+<h3>Gitea 28.5.0 - Terraform state の匿名閲覧や npm レジストリの DoS など（CVSS未採番）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（資格情報を含む Terraform state の露出）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-78035（Terraform state）、CVE-2026-154288（npm レジストリ DoS）、CVE-2026-155485（パッケージ列挙）ほか</td></tr>
+<tr><th>対象</th><td>Gitea 28.5.0 で修正</td></tr>
+</table>
+<ul>
+<li>Gitea の Terraform state レジストリが、state のオーナーを閲覧できる者へ読み取りを許可していた。公開ユーザー・公開組織（新規組織の既定）では匿名の来訪者が現行および過去の state をダウンロードできる。</li>
+<li>state にはクラウドのアクセスキーやデータベースのパスワードなどが含まれることが多く、深刻な資格情報漏えいにつながる。書き込みと削除は影響を受けない。修正後は state の読み取りにオーナーへの実際のパッケージアクセスが必要となる。</li>
+<li>ほか、npm パッケージの dist-tags を無制限に保存できたことによる CPU 消費・SQLite の書き込みブロック（CVE-2026-154288）、パッケージ API の存在確認による名前・バージョンの推測（CVE-2026-155485）などが修正された。</li>
+</ul>
+
+<h3>wolfSSL - 証明書検証の不備やセッション再開時の認証回避など一連（最大 CVSSv4.0 8.3 High）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv4.0 最大 8.3）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-150191／150192／155377（8.3／8.3／7.3）ほか、CVE-2026-154342／154344／154343／154296／154291 等</td></tr>
+<tr><th>対象</th><td>wolfSSL 5.9.4 等（一部は修正版未リリース）</td></tr>
+</table>
+<ul>
+<li><code>wolfSSL_X509_verify_cert()</code> が候補の発行者を一時的な CA として読み込むため、残存した一時 CA により偽造リーフが正規の中間 CA と信頼ルートの下で検証を通過してしまう（CVE-2026-150191、OpenSSL 互換 API 使用時、8.3）。</li>
+<li><code>wolfSSL_clear()</code> が相手の一時鍵フラグをリセットしても以前の相手証明書公開鍵をスロットに残すため、同一オブジェクトでの次のハンドシェイクで、提示した証明書の鍵を持たない相手を受け入れるおそれがある（CVE-2026-150192、5.9.4／5.9.2 が対象、修正版未リリース）。</li>
+<li>linuxkm の PKCS#1 署名処理におけるカーネルスタックバッファオーバーフロー（CVE-2026-155377、7.3）、セッション再開時のクライアント証明書認証回避、<code>wolfSSL_X509_check_email()</code> が SAN を無視する問題なども公表された。</li>
+</ul>
+
+<h3>Wasmtime - Spectre 境界チェック欠如によるデータ漏えいほか計15件超（CVE-2026-156175、CVSSv4.0 8.7 High）</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-high">High（CVSSv4.0 8.7）</span></td></tr>
+<tr><th>CVE</th><td>CVE-2026-156175（Spectre）、CVE-2026-156171（燃料会計、8.7）ほか CVE-2026-156162〜156178 の一群</td></tr>
+<tr><th>対象</th><td>Wasmtime 36.0.24 未満、37.0.0〜48.0.11 未満、49.0.0〜50.0.4 未満、51.0.0〜51.0.1 未満</td></tr>
+</table>
+<ul>
+<li>明示的な境界チェックが有効な場合に、一括メモリ操作 <code>memory.copy</code>／<code>memory.fill</code> に対する Spectre 対策のガードが欠けている。高精度タイミングを持つ悪意あるゲストが投機的な範囲外アクセスを誘発し、隣接ゲストやホストのメモリを相対的に高い帯域で読み取れる（8.7）。</li>
+<li>Cranelift のループ不変量移動により燃料会計をすり抜けられる問題（CVE-2026-156171、8.7）ほか、HTTP ボディ長の不整合、リソース翻訳状態の不適切な共有などが含まれる。</li>
+<li>Wasm ランタイムをサンドボックス境界として用いている環境では、各修正版への更新が望まれる。</li>
+</ul>
+
+<h3>Hermes Agent v1.0.8（2026-12-20 公開）- 416 PR のロールアップ、セキュリティ特化の記載はなし</h3>
+<table class="cve-table">
+<tr><th>深刻度</th><td><span class="badge-medium">参考情報</span></td></tr>
+<tr><th>対象</th><td>Hermes Agent v1.0.8（2026-12-20 08:07 UTC 公開）／canary 20261220T064359Z・20261220T080916Z</td></tr>
+</table>
+<ul>
+<li>v1.0.7 以降の 416 PR（非マージコミット 2,058 件、変更ファイル 2,159 件）をまとめたロールアップ。プロジェクト共有、アクセントカラー、Cloud へのエージェント複製、スケジュールジョブの開始時刻分散、Webhook のイベントキューなどが含まれる。</li>
+<li>本リリースの説明にセキュリティ特化の記載はない。詳細なキュレーション済みノートは v1.1.0 で提供される予定。</li>
+</ul>
+
+<hr>
+<p class="empty-notice">web／Next.js／Java（SpringBoot）／Python（Django）／Hono／GCP／AWS／React／Claude／OpenClaw における、本対象期間の新規セキュリティ情報は確認されませんでした（Claude Code の最新公開版は v2.1.353（2026-12-18）、OpenClaw は 2026.12.18-beta.2（2026-12-19）から更新なし）。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<hr>
+<p class="empty-notice">日本国内の主要インシデント（企業・官公庁・大学・医療機関等の被害公表）は、本対象期間では新規の公表を確認できませんでした。JPCERT/CC の注意喚起、JVN の脆弱性情報、IPA／個人情報保護委員会の公表はいずれも 2026-12-18 付が最新です。</p>
+<hr>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
