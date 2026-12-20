@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-20 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-20 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.353</h2>
+<p>2026-12-19 09:08 JST 公開。MCP サーバ由来の Skills が一般提供（GA）となり、フルスクリーン表示の体験改善や <code>claude -p</code> の拡張が含まれます。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>MCP サーバの Skills が一般提供（GA）</strong>: MCP サーバから提供されるスキルが正式に利用可能になりました。</li>
+  <li><strong>earlier_results</strong>: <code>claude -p --output-format json</code> に追加。バックグラウンド処理が別ターンを開始した際の、以前のターンの回答を含みます。</li>
+  <li><strong>ctrl+x d</strong>: ブロックされたサイトやコマンドを拒否し、次のプロンプトへ進めるショートカット。</li>
+  <li><strong>画像サムネイル</strong>: Ghostty / kitty のフルスクリーン・トランスクリプトで画像サムネイルを表示（クリックで拡大）。<code>CLAUDE_CODE_IMAGE_THUMBNAILS=0</code> で無効化できます。</li>
+  <li><strong>Opus 4.1 の引退警告</strong>: Bedrock では 2027-01-08、Vertex では 2026-09-14 に引退。<code>/model</code> で切り替えを促します。</li>
+  <li><strong>claude doctor の拡充</strong>: Claude in Chrome セクションを追加し、Windows 形式のサンドボックスパスや managed な <code>sandbox.enabled: false</code> への警告を表示。</li>
+  <li><strong>Self-hosted runner（公開ベータ・Linux）</strong>: Claude Tag 構成のサポート、および <code>--hide-token-from-sandbox</code> を追加。</li>
+</ul>
+<h3>🐛 主な変更・修正</h3>
+<ul>
+  <li>macOS の「視差効果を減らす」設定が有効なとき、大半のアニメーションを停止。</li>
+  <li>不可視文字を <code>U+</code> コードで表示（コピーしたテキストにも含まれる）。</li>
+  <li>MCP サインインの確認フローを変更（ブラウザ完了後に Claude Code が確認、問い合わせ不可のセッションは <code>/mcp</code> へ）。</li>
+  <li>起動時のフォルダ信頼ダイアログを、信頼対象のフォルダと警告1件・ドキュメントリンクのみの簡素な表示に変更。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-353">Claude Code changelog v2.1.353</a></p>
+
+<h2>🤖 Hermes Agent — v1.0.7（canary.20261219T064340Z）</h2>
+<p>2026-12-19 16:24 JST 公開（プレリリース）。デスクトップのアクセントカラー機能と Gemini Helium 対応が主な変更です。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>カスタムアクセントカラー</strong>: オンボーディングと外観（Appearance）設定で、アクセントカラーをプレビュー・保存できるようになりました。</li>
+  <li><strong>アクセント連動の着色</strong>: 選択したアクセントで背景アートワークとサムネイルを着色。</li>
+  <li><strong>サイドバー操作</strong>: ヘッダからサイドバー操作を開き、ライブショートカットを表示。ツールパネルを幅を保ったまま閉じられます。</li>
+  <li><strong>Gemini Helium</strong>: OpenRouter のキュレーションリストに <code>google/gemini-helium</code> を追加し、Gemini Helium とその最小 thinking floor に対応。</li>
+  <li><strong>Persistence</strong>: <code>SessionMaintenance.session_change_window</code> を追加。</li>
+</ul>
+<h3>🐛 主な修正</h3>
+<ul>
+  <li>Desktop: マルチペインの GPU 背景ぼかし・box-shadow 再描画・非表示タブのアニメーションを削減。</li>
+  <li>Gateway: 開き括弧を含まないチャンクでの Markdown リンク走査をスキップする最適化。</li>
+  <li>Voice / Cloud / Cron / Plugins / Secrets など多数の不具合修正。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261219T064340Z-v1.0.7">Hermes Agent v1.0.7 リリースノート</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.18-beta.2</h2>
+<p>2026-12-19 18:22 JST 公開（プレリリース）。Gemini Helium 対応や再起動後のスケジュール作業再開などが含まれます。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Gemini Helium</strong>: <code>google/gemini-helium</code> を Google API キーまたは Google AI Ultra プランで選択でき、thinking レベルを <code>minimal</code>〜<code>xhigh</code> で指定可能。</li>
+  <li><strong>モデル認識の拡張</strong>: NemoChonk Nano / Flash プレビューと Mistral 5 名を認識し、モデル ID のみを列挙するプロバイダでも画像入力・推論を報告できるように。</li>
+  <li><strong>再起動後の再開</strong>: Gateway 再起動後、既に成功した書き込みを繰り返さずにスケジュール作業を再開。</li>
+  <li><strong>長い会話のコンテキスト保持</strong>: 大きなツール呼び出しがあっても以前のメッセージをコンテキストに保持。</li>
+  <li><strong>更新の可視化</strong>: 更新の進捗を発生順に表示し、更新拒否時には認識できない設定キー名を表示。</li>
+</ul>
+<h3>🐛 主な修正</h3>
+<ul>
+  <li>Web チャットのキュー済みメッセージが詰まったり二重送信されないよう修正。</li>
+  <li>ブラウザスナップショットが機密フォーム値をラベルや要素参照に含めないよう修正。</li>
+  <li>Gemini Omni Flash を明示選択した際の Google 動画生成を修正。</li>
+  <li>保存したコマンド承認は承認した作業ディレクトリでのみ適用されるように修正。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.2">OpenClaw v2026.12.18-beta.2 リリースノート</a></p>
+
+<h2>🐋 Orca — v1.4.315</h2>
+<p>2026-12-20 00:07 JST 公開。ボット整理用の「Bot Folders」と、動画ノート機能が主な新機能です。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>📁 Bot Folders</strong>: ボットとグループチャットをフォルダに整理。アイコン／絵文字／文字／画像でのアイコン変更、名前変更、上下移動、削除に対応。フォルダを削除してもボットと会話は保持され、検索も機能します。</li>
+  <li><strong>🎬 ビデオノート</strong>: エディタタブで動画を任意のフレームで一時停止し、描画・入力したノートをビューアからエージェントへ送信。送信済みノートは自動的に消えます。</li>
+  <li><strong>🏠 My Workspace</strong>: 新規プロファイルに、最初のチャット用の Home ワークスペースを用意。</li>
+  <li><strong>📨 Send all while the agent works</strong>: エージェントが稼働中でも、キュー済みのメッセージを一括送信（デスクトップ・スマホ）。</li>
+  <li><strong>✈️ Feishu / Lark</strong>: 転送メッセージの本文と画像、引用返信、メンションの名前表示とメンションによる起床を改善。</li>
+  <li><strong>🗂️ ワークスペース整理</strong>: Explorer が単一子フォルダを1行に折りたたみ、GitHub Issue に Blocked バッジを表示。</li>
+</ul>
+<h3>🐛 主な修正</h3>
+<ul>
+  <li>Windows: システムプロキシの応答が遅い場合でも起動時にワークスペースへ直行。</li>
+  <li>Agents / Chats: アカウント切替時に Codex のチャットを保持、Claude のフォークが正しいアカウントへ書き込み。</li>
+  <li>Terminals / Remote hosts: WSL ホストの起床、<code>demo (copy)</code> のようなパスのクリック維持、SSH エラーでの拒否アドレス明示。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.315">Orca v1.4.315 リリースノート</a></p>
+
+<h2>🔧 その他のトピック</h2>
+<h3>⚡ Next.js — v16.6.0-canary.27</h3>
+<p>2026-12-20 08:39 JST 公開（プレリリース）。v16.6.0 系のカナリアビルドが継続的に公開されています。</p>
+<h3>☁️ AWS — 2026-12-19 のアップデート</h3>
+<ul>
+  <li><strong>Amazon Aurora DSQL</strong>: PostgreSQL トリガーに対応。あわせて three-active マルチリージョンクラスタピアリングに対応。</li>
+  <li><strong>Amazon EC2 G7</strong>: GovCloud (US-West) および追加リージョンで利用可能に。</li>
+  <li><strong>AWS Lambda durable functions</strong>: 実行の一括停止（bulk stopping）に対応。</li>
+  <li><strong>AWS Control Tower AFT 1.25.0</strong>: AWS European Sovereign Cloud と供給網セキュリティ向けのコントロールを追加。</li>
+</ul>
+<h3>☁️ Google Cloud — 2026-12-18 のアップデート</h3>
+<ul>
+  <li><strong>AI Hypercomputer（プレビュー）</strong>: Flex-start VM インスタンス作成前に、GPU マシンタイプ・ロケーションごとのリアルタイム空き状況と推定待ち時間を表示。</li>
+  <li><strong>Agent Assist</strong>: ライブチャット翻訳が GA。エージェントと顧客間の双方向リアルタイム翻訳を提供。</li>
+</ul>
+<h3>⚛️ React</h3>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は v19.3.1（2026-10-14 公開）です。</p>
+<h3>☁️ Azure</h3>
+<p>対象期間内のアップデートフィードを取得できませんでした（Microsoft 側の更新フィードが応答せず／JavaScript 依存のため）。次回以降の実行で再確認いたします。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
