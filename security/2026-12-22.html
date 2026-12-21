@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-22 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-22 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 2026-12-21 08:00 〜 2026-12-22 08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>米CISA KEV に10件追加 - 8件は Mitel「MiCollab」関連、対応期限は本日 <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>ベンダ</th><td>Mitel / Acronis</td></tr>
+<tr><th>CVE</th><td>MiCollab: CVE-2026-146857 / 146859 / 146868 / 146879 / 146888 / 155111 / 155112 / 155117 ほか、Acronis: CVE-2026-152070 / 152079</td></tr>
+<tr><th>深刻度</th><td>悪用確認済み（CISA KEV）</td></tr>
+<tr><th>対応期限</th><td>Mitel 分は 2026-12-21（7件は侵害調査が必要）、Acronis 分は 2027-01-01</td></tr>
+</table>
+<ul>
+<li>米CISA は 2026-12-18、悪用が確認された脆弱性カタログ（KEV）に10件を追加。Mitel のコミュニケーションツール「MiCollab」（および「MiVoice Business Solution Virtual Instance」）関連が8件、Acronis のバックアップ製品が2件ですわ。</li>
+<li>Mitel 分には OS コマンドインジェクション（未認証の遠隔攻撃者が任意コマンドを実行）や AWV コンポーネントのハードコード資格情報などが含まれ、同社は 12-17 にアドバイザリを更新して悪用を確認したと明らかにしています。</li>
+<li>Acronis 分は cPanel／WHM 向けバックアッププラグインの認可不備（CVE-2026-152070）と OS コマンドインジェクション（CVE-2026-152079）で、いずれもローカルでの権限昇格につながります（CVSSv3.0 8.8）。</li>
+<li>出典: Security NEXT（2026/12/21）、CISA KEV。</li>
+</ul>
+
+<h3>SonicWall「Email Security」の Capture ATP 管理コンソール - 検体判定の改ざん・機密取得 <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>ベンダ</th><td>SonicWall</td></tr>
+<tr><th>CVE</th><td>CVE-2026-149392（判定結果の改ざん）／CVE-2026-149391（解析レポートの機密取得）ほか計3件</td></tr>
+<tr><th>深刻度</th><td>CVSSv3.0 7.5（High）</td></tr>
+<tr><th>影響版</th><td>「Email Security Capture ATP」9000／7050／7000／5050／5000 および VMware・Hyper-V 仮想アプライアンス、10.0.36.8557 以前</td></tr>
+</table>
+<ul>
+<li>検体の判定結果を変更する際に認証を必要としないため、管理コンソールへネットワーク経由で到達できる第三者に判定結果を改ざんされるおそれがあります。</li>
+<li>解析レポートへのアクセスにも認証が不要で、機密情報を取得される可能性があります。アドバイザリは SNWLID-2026-0023。</li>
+<li>出典: Security NEXT（2026/12/21）。</li>
+</ul>
+
+<h3>Acronis「Backup plugin for cPanel &amp; WHM」- 6件の脆弱性、2件は悪用確認済み <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>ベンダ</th><td>Acronis</td></tr>
+<tr><th>CVE</th><td>CVE-2026-152070（認可不備）／CVE-2026-152079（OSコマンドインジェクション）ほか計6件</td></tr>
+<tr><th>深刻度</th><td>CVSSv3.0 8.8（High）／5件 High・1件 Medium</td></tr>
+<tr><th>修正</th><td>アドバイザリ SEC-12738／SEC-12783（2026-12-17 公開）</td></tr>
+</table>
+<ul>
+<li>システムログの収集処理における認可の不備と OS コマンドインジェクションで、いずれもローカル環境で権限を昇格されるおそれがあり、少なくとも2件で悪用が確認されています。</li>
+<li>ほか、シンボリックリンク処理の不備による権限昇格・ファイル改ざん、フォルダ権限設定や処理結果の認可不備による機密漏えいなどが含まれます。</li>
+<li>出典: Security NEXT（2026/12/21）。</li>
+</ul>
+
+<h3>Apache Traffic Server 10.2.2／9.2.17 - 39件を修正、5件が「重要」 <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>プロジェクト</th><td>Apache Traffic Server（プロキシサーバ）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-150543（IPアクセス制御回避）／CVE-2026-150577・150536（HTTPリクエストスマグリング）／CVE-2026-150534（プラグインBOF）／CVE-2026-150582（メソッド制限回避）</td></tr>
+<tr><th>深刻度</th><td>5件 Important、33件 Moderate、1件 Low</td></tr>
+<tr><th>修正</th><td>Apache Traffic Server 10.2.2／9.2.17（2026-12-15）</td></tr>
+</table>
+<ul>
+<li>IP アドレスに基づくアクセス制御で、プラグイン提供の IP 検証が未設定の場合に制限が適用されず保護リソースへ到達されるおそれがあります。</li>
+<li>重複 HTTP ヘッダやヘッダ名の誤認識によるリクエストスマグリング、プラグインのバッファオーバーフロー、HTTP メソッド制限の回避などが「重要」と評価されています。</li>
+<li>出典: Security NEXT（2026/12/21）、Apache Security（security-2026-12）。</li>
+</ul>
+
+<h3>はてな「mackerel-agent」- プラグイン用一時ディレクトリのアクセス制限不備（CVE-2026-154848、JVNVU#96673373） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>ベンダ</th><td>株式会社はてな</td></tr>
+<tr><th>CVE</th><td>CVE-2026-154848（CWE-732 重要なリソースへの不適切なアクセス権）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 6.9／CVSSv3.1 7.1（High）</td></tr>
+<tr><th>影響版</th><td>mackerel-agent Linux パッケージ版 0.35.1 以上 0.89.0 未満（修正 0.89.0）</td></tr>
+</table>
+<ul>
+<li>当該製品が稼働するシステムにログイン可能なユーザーによって、プラグインの実行権限でアクセス可能な任意のファイルが改ざんされるおそれがあります。</li>
+<li>修正版 0.89.0 は起動時に一時ディレクトリのアクセス権を再設定するため、<code>systemctl daemon-reload</code> と再起動が必要です。すぐ更新できない場合は <code>/var/tmp/mackerel-agent</code> を作り直す回避策があります。</li>
+<li>報告者は Utkarsh Choudhary（sisyphus_ut）氏。JVN 公開日 2026/12/21 12:30（国内一次公表）。</li>
+</ul>
+
+<h3>Apache「Roller」「Syncope」- 式言語（EL）インジェクションの脆弱性 <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>プロジェクト</th><td>Apache Roller（ブログ）／Apache Syncope（ID管理）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-134176（Roller、9.8）／CVE-2026-152231（Syncope、9.6）／CVE-2026-138302（Roller、8.8）ほか</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 9.8／9.6（Critical）</td></tr>
+</table>
+<ul>
+<li>Roller では任意の登録ユーザーが他ユーザーのアカウント（管理者を含む）を変更できる不備（CVE-2026-138302）や、OpenID ログインの XXE（CVE-2026-134184）、LDAP ログインのプレースホルダ資格情報（CVE-2026-134187）なども同時に修正されています。</li>
+<li>Syncope では OIDCC4UI 拡張の OAuth/OIDC state 検証不備（CSRF、CVE-2026-152665）や Groovy サンドボックスの分離不備（CVE-2026-137900）なども判明しています。</li>
+<li>出典: NVD（2026-12-21 公開、Apache Software Foundation 採番）。</li>
+</ul>
+
+<h3>Google Cloud「Dataproc Metastore」- Thrift metastore の安全でないデシリアライズ（CVE-2026-85269） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>ベンダ</th><td>Google Cloud</td></tr>
+<tr><th>CVE</th><td>CVE-2026-85269（信頼できないデータのデシリアライズ、9.3）</td></tr>
+<tr><th>影響版</th><td>Dataproc Metastore 2.3.6 ほか</td></tr>
+</table>
+<ul>
+<li>Thrift metastore の式処理コンポーネントにデシリアライズの脆弱性があり、GCP 上でメタストアを公開している構成で影響します。</li>
+<li>出典: NVD（2026-12-21 公開）。</li>
+</ul>
+
+<h3>Webmin 2.680 - miniserv の PAM 会話処理で認証回避（CVE-2026-156569） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>プロダクト</th><td>Webmin</td></tr>
+<tr><th>CVE</th><td>CVE-2026-156569（認証回避、9.3）</td></tr>
+<tr><th>影響版</th><td>2.680 まで</td></tr>
+</table>
+<ul>
+<li>miniserv の full PAM conversation ログインに認証回避があり、未認証の攻撃者が任意のユーザーとして扱われるおそれがあります。Webmin はサーバ管理画面であり、影響は甚大ですわ。</li>
+<li>出典: NVD（2026-12-21 公開）。</li>
+</ul>
+
+<h3>MCP／AI エージェント関連 - mcp-python-interpreter、Logfire Python SDK、AWS Serverless MCP Server <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-155815（mcp-python-interpreter、9.3）／CVE-2026-156488・156489（Logfire Python SDK、9.2）／CVE-2026-155803（AWS Serverless MCP Server、8.4）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 9.3／9.2（Critical）、8.4（High）</td></tr>
+</table>
+<ul>
+<li>mcp-python-interpreter 1.2.4〜1.2.5 は streamable-http／sse トランスポートに認証がなく、未認証の攻撃者が任意コードを実行できるおそれがあります。</li>
+<li>Logfire Python SDK は、MCP ツール名のログ出力（CVE-2026-156489）とユーザー制御マッピングのログ出力（CVE-2026-156488）により機微情報が混入しうる問題です。</li>
+<li>AWS Serverless MCP Server（aws-serverless-mcp-server）はテンプレートエンジンの式インジェクション（CVE-2026-155803）があります。</li>
+<li>MCP サーバはローカル資源へ広い権限を持つため、公開バインドしている環境では速やかな更新を推奨します。出典: NVD（2026-12-21 公開）。</li>
+</ul>
+
+<h3>その他の注目 CVE（2026-12-21 公開） <span class="badge-critical">Critical</span> <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>CVE / 概要</td></tr>
+<tr><th>Authlib joserfc</th><td>CVE-2026-156781（9.1）- OctBinding のデニリスト不完全で証明書・プレフィックス付き公開鍵を受容。修正 1.8.0</td></tr>
+<tr><th>Nexus Repository 3</th><td>CVE-2026-154392（9.1）- ローカルユーザ削除時に形式別ベアラトークンが失効せず、同一ユーザIDで再作成されて再利用される</td></tr>
+<tr><th>Floci（AWS エミュレータ）</th><td>CVE-2026-156316／156317（各9.3）- CodeBuild エミュレーションの権限管理不備（アカウント乗っ取り）、Lambda hot-reload のファイルパス外部制御。修正 2.7.0</td></tr>
+<tr><th>Redis</th><td>CVE-2026-156562（7.1）- Vector Sets の RDB デシリアライズで重複 HNSW ノード ID を許容し解放後使用</td></tr>
+<tr><th>pypdf / Unstract</th><td>CVE-2026-156183（8.7、圧縮ストリームでメモリ枯渇）／CVE-2026-156184（8.7、既定の INTERNAL_SERVICE_API_KEY で内部 API 認証回避）</td></tr>
+<tr><th>HeadlessX / Teable</th><td>CVE-2026-156301（9.3、Docker Compose が PostgreSQL・Redis を全インタフェース公開＋既定資格情報）／CVE-2026-70625（9.2、Teable セルフホストの安全でない既定初期化）</td></tr>
+</table>
+<ul>
+<li>上記のほか、NVD には 2026-12-21 公開分として 600 件超の CVE が登録されており、その多くは VulDB 採番の組込み機器・Web アプリ（TOTOLINK、D-Link、Linksys、GPAC 等）に関するものです。</li>
+<li>出典: NVD（2026-12-21 公開分）。</li>
+</ul>
+
+<h3>Hermes Agent canary.20261221T065238Z-v1.0.8 - 承認・共有セッションまわりの強化 <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>プロダクト</th><td>Hermes Agent（NousResearch）</td></tr>
+<tr><th>版</th><td>canary.20261221T065238Z-v1.0.8（2026-12-21 公開）</td></tr>
+</table>
+<ul>
+<li>承認まわりで、対象の受信者／ターゲットを承認カードに表示し、一度限りの再利用を拒否、承認後の効果を強制する改善が入りました。</li>
+<li>「preapproved-only」チャットモードとスキップしたアクションの報告、共有チャットでの「Always」保持条件（<code>shared_chat_always</code>）、session_search の <code>recall_scope</code>（グループメンバーの想起を自分のセッションに限定）などが追加されています。</li>
+<li>受信者アドレストークンの解析を線形時間化し、長さ上限の回避を修正（kshitijk4poor 氏）。Gateway の <code>private_account_usage</code> をグループ DM・レート制限・読み取りエラーに対して堅牢化しています。</li>
+<li>リリース説明に CVE 等の脆弱性修正の明記はありませんが、承認・権限・情報露出に関するセキュリティ強化が中心ですわ。出典: GitHub Releases（2026-12-21）。</li>
+</ul>
+
+<h3>OpenClaw 2026.12.18-beta.3 - コマンド承認とエージェント許可リストの強化 <span class="badge-low">Low</span></h3>
+<table class="cve-table">
+<tr><th>プロダクト</th><td>OpenClaw</td></tr>
+<tr><th>版</th><td>2026.12.18-beta.3（pre-release、2026-12-21 公開）</td></tr>
+</table>
+<ul>
+<li>コマンド承認が POSIX 上のリテラルのバックスラッシュとパス区切りを区別し、曖昧なシェル区切りには確認を要求するようになりました。</li>
+<li>ACP のチャットコマンドとヘルパーが許可エージェントリストに従い、不正なエージェント ID が別のエージェントを暗黙に選択しなくなりました。</li>
+<li>プラグイン／skill の強制インストールが、シンボリックリンク経由のパスを含め、置換対象内のソースフォルダとアーカイブ入力の保全を行います。</li>
+<li>出典: GitHub Releases（2026-12-21、署名検証済み）。</li>
+</ul>
+
+<h2>📊 トレンドインシデント</h2>
+
+<p>本対象期間（2026-12-21 08:00 〜 2026-12-22 08:00 JST）において、日本企業・官公庁・大学・医療機関等による新規の被害公表は確認されませんでした。JPCERT/CC・IPA・NVD・Security NEXT のいずれも、本期間に対応する新規インシデントは掲載していません。</p>
+<p>関連する動きとして、Security NEXT は 12/21 付で「米当局、悪用脆弱性リストに新規10件 - 8件は『MiCollab』関連」を報じており、Mitel 製品の悪用確認と CISA の対応期限（12/21）が改めて周知されています。国内で MiCollab を運用している組織は速やかな確認が望まれます。</p>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
