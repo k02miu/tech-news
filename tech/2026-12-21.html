@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-21 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-21 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 対象期間内の新規リリースなし（最新 v2.1.353）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは v2.1.353（2026-12-19 09:08 JST 公開）です。次回の更新は RSS フィード（<code>code.claude.com/docs/en/changelog/rss.xml</code>）で引き続き監視いたします。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a></p>
+
+<h2>🤖 Hermes Agent — v1.0.8</h2>
+<p>2026-12-20 17:07 JST 公開。v1.0.7 以降にマージされた 416 件の PR をまとめたパッチリリースです。CLI・デスクトップアプリ・Microsoft Store・Docker・Hermes Cloud を横断して反映されています。キュレーション済みの詳細ノートは v1.1.0 で公開予定とのことです。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>エージェント間のプロジェクト共有</strong>: プロジェクトを複数のエージェントで共有できるようになりました。</li>
+  <li><strong>デスクトップの外観設定</strong>: セットアップ中にカスタムアクセントカラーをプレビューでき、選択したアクセントでデスクトップ背景を着色可能に。</li>
+  <li><strong>Cloud へのエージェント複製</strong>: 既存のエージェントと並べて、Cloud マシンへエージェントをコピーできます。</li>
+  <li><strong>スケジュールジョブの開始時刻分散</strong>: 開始時刻をずらす（staggered start）設定を任意で選べるようになりました。</li>
+  <li><strong>Webhook のイベントキューイング</strong>: 1 回の実行に対して異なるイベントをキューに積めるようになりました。</li>
+  <li><strong>シェルフック</strong>: アイドル状態のセッションをシェルフックから起床できるようになりました。</li>
+  <li><strong>パフォーマンス</strong>: CLI のストリーミング、セッション検索、圧縮済みチャットの再開が高速化されました。</li>
+</ul>
+<h3>📦 更新方法</h3>
+<ul>
+  <li><strong>CLI</strong>: <code>hermes update</code> を実行、またはインストーラを再実行。</li>
+  <li><strong>Docker / Hermes Cloud</strong>: <code>nousresearch/hermes-agent:stable</code>（または <code>:latest</code>）を pull してコンテナを再作成。</li>
+  <li><strong>Desktop</strong>: アプリ内アップデータ、または配布ビルドをダウンロード。Microsoft Store 版は Store 経由で更新。</li>
+</ul>
+<p>本リリースでは範囲は commit <code>a6a705983d77</code> 時点で非マージコミット 2,058 件、変更ファイル 2,159 件（+121,288 / −20,507）、マージ済み PR 416 件、クローズ Issue 154 件と報告されています。なお公開時点で Desktop core E2E の一部ジョブが自動 waive されています。</p>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8">Hermes Agent v1.0.8 リリースノート</a></p>
+
+<h2>🐙 OpenClaw — 対象期間内の新規リリースなし（最新 v2026.12.18-beta.2）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は v2026.12.18-beta.2（2026-12-19 18:22 JST 公開、プレリリース）です。安定版の最新は v2026.12.16（2026-12-19 17:42 JST 公開）です。</p>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">openclaw/openclaw Releases</a></p>
+
+<h2>🐋 Orca — v1.4.316 / v1.4.315</h2>
+<p>対象期間内に 5 件のリリースが公開されました。デスクトップ本体は v1.4.316（2026-12-20 18:54 JST 公開）が最新です。</p>
+<h3>🔧 新機能・改善（v1.4.316）</h3>
+<ul>
+  <li><strong>📁 Bot フォルダの改善</strong>: ボットをフォルダ間でドラッグ＆ドロップでき、フォルダの前・後・内部へ配置可能。ボットとフォルダが単一の Manual 順序を共有します。</li>
+  <li><strong>🤖 ボットチャットからの Claude サインイン</strong>: ボットチャットから直接 Claude へサインインできるようになり、削除も即座に完了。<strong>+</strong> メニューはグループチャットに別のボットが必要な場合にその旨を説明します。</li>
+  <li><strong>🐧 WSL 再接続</strong>: Windows で「Reconnect」を選ぶと、WSL ホストが利用可能になり次第復帰し、New bot と WSL プロジェクトが元の状態から再開します。</li>
+  <li><strong>🧵 Threads ビュー（実験的）</strong>: プロジェクトやボットを作らずに左サイドバーから手軽に会話を開始可能。全ワークスペースのエージェント会話を 1 つのリストで表示し、完了した会話は <strong>Done</strong> へ移動できます。</li>
+  <li><strong>🔗 ターミナルのリンクプレビュー</strong>: ターミナル出力のリンクにポインタを合わせると内容をプレビュー。GitHub のプルリクエストはタイトル・ステータス・CI・差分サイズをターミナルから離れずに確認できます。</li>
+  <li><strong>✅ インライン確認</strong>: 操作の確認をクリックした位置に表示し、入力エラーは修正すべきフィールドの隣に表示。</li>
+  <li><strong>🔀 GitHub / ソース管理</strong>: Tasks・Issue 詳細・ピッカー・ホバーカードでリポジトリのラベル色を表示。中断された rebase / merge は琥珀色のバナー、コンフリクトファイルは赤い ⚠ アイコンで表示。<strong>Force Push</strong> をワンクリック化し、Pull / Sync は <code>pull.ff=only</code> 設定に従います。</li>
+  <li><strong>🚀 プロンプト優先のエージェントランチャー</strong>: エージェント横の矢印から実行内容を入力し、その下でモデルと起動ボタンを選択。</li>
+  <li><strong>📱 モバイル</strong>: エージェント切替の区切りにモデル・変更元（CLI か否か）・時刻を表示。レビュー差分は Viewed マークを保持し、GitHub / GitLab の下書きは送信中も入力状態を維持します。</li>
+</ul>
+<h3>🔧 新機能・改善（v1.4.315、2026-12-20 00:07 JST 公開）</h3>
+<ul>
+  <li><strong>📁 Bot Folders</strong>: ボットとグループチャットをフォルダで整理。アイコン（絵文字・文字・画像）変更、名前変更、上下移動、削除に対応し、フォルダ削除時もボットと会話は保持されます。</li>
+  <li><strong>🎬 ビデオノート</strong>: エディタタブで動画を任意のフレームで停止し、描画・入力したノートをエージェントへ送信。</li>
+  <li><strong>📨 エージェント稼働中の一括送信</strong>: キュー済みメッセージをエージェントの処理中でもまとめて送信（デスクトップ・スマホ）。</li>
+  <li><strong>✈️ Feishu / Lark</strong>: 転送メッセージの本文と画像、引用返信、メンションの名前表示を改善。</li>
+</ul>
+<h3>📱 その他のビルド</h3>
+<ul>
+  <li>Orca Mobile iOS symbols <code>v0.0.81</code>（2026-12-20 19:15 JST 公開）</li>
+  <li>Orca Mobile Android <code>v0.0.81</code>（2026-12-20 02:36 JST 公開）／<code>v0.0.80</code>（2026-12-20 00:45 JST 公開）</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.316">Orca v1.4.316 リリースノート</a> ／ <a href="https://github.com/stablyai/orca/releases/tag/v1.4.315">v1.4.315</a></p>
+
+<h2>🔧 その他のトピック</h2>
+<h3>⚡ Next.js — v16.6.0-canary.28</h3>
+<p>2026-12-21 08:41 JST 公開（プレリリース）。<code>next build</code> 実行中に OOM で kill された静的ワーカーから復帰する変更（#103450）が含まれます。v16.6.0 系カナリアビルドは継続的に公開されています。</p>
+<h3>☁️ AWS</h3>
+<p>対象期間内の新規アナウンスは確認されませんでした。直近のアナウンスは 2026-12-18 公開のものです（AWS Control Tower AFT 1.25.0 の European Sovereign Cloud 対応、Amazon Aurora DSQL の PostgreSQL トリガー対応、Apache Iceberg マテリアライズドビューによるデータレイクパイプライン構築など）。</p>
+<h3>☁️ Google Cloud</h3>
+<p>対象期間内のリリースノート更新は確認されませんでした。直近の更新は 2026-12-18 付です。</p>
+<h3>☁️ Azure</h3>
+<p>対象期間内のアップデートフィードを取得できませんでした（Microsoft 側の更新フィードが JavaScript 依存で機械取得できないため）。次回以降の実行で再確認いたします。</p>
+<h3>⚛️ React</h3>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は v19.3.1（2026-10-14 09:06 JST 公開）です。</p>
+<h3>🐍 Python / Django / Java / Spring Boot / Hono / Claude API・SDK</h3>
+<p>対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+<p class="empty-notice">対象期間が土日（2026-12-20 〜 12-21）にあたるため、クラウド各社およびフレームワークの安定版リリースは乏しい状況ですわ。Hermes Agent と Orca のデスクトップアプリ更新が主な話題となります。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
