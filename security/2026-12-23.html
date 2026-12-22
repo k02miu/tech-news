@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-23 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-23 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 2026-12-22 08:00 〜 2026-12-23 08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>Apple「iOS 27.3.1」「iPadOS 27.3.1」- MobileBackup のゼロデイを修正 <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>iOS / iPadOS（iPhone・iPad）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-145459（MobileBackup）／CVE-2026-114015（BoringSSL）／CVE-2026-145443（WebKit）</td></tr>
+<tr><th>深刻度</th><td>悪用が確認された可能性あり（ゼロデイ）</td></tr>
+<tr><th>公開日</th><td>2026-12-21（現地時間、Apple）／Security NEXT 2026/12/22</td></tr>
+<tr><th>対策</th><td>iOS 27.3.1／iPadOS 27.3.1 へ更新。旧機種は iOS 18.7.13、iPadOS 26.7.5／18.7.13／17.7.12</td></tr>
+</table>
+<ul>
+<li>CVE-2026-145459 はバックアップ機能「MobileBackup」の脆弱性。細工した SQLite データベースを処理すると任意のコードを実行されるおそれがあり、「iOS 27.3」より前のバージョンを標的とした高度な攻撃で悪用された可能性がある。</li>
+<li>CVE-2026-114015 は暗号化通信ライブラリ「BoringSSL」の証明書検証に関する不備。CVE-2026-145443 は WebKit の脆弱性で、「プライベートリレー」を有効にしていてもアクセス先サイトに利用者の IP アドレスを把握されるおそれがある。</li>
+<li>12月14日の iOS 27.3 に続く追加アップデートで、異なる脆弱性に対処したもの。</li>
+</ul>
+
+<h3>IBM「Netezza Appliance」- 200件超の脆弱性を修正 <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>IBM Netezza Appliance</td></tr>
+<tr><th>CVE</th><td>CVE-2026-128891（書式文字列処理）／CVE-2026-74705（Linux カーネル 解放後メモリ使用）ほか多数</td></tr>
+<tr><th>深刻度</th><td>CVE-2026-74705: CVSS 10.0／CVE-2026-128891: CVSSv3.1 9.8（9.0 以上は56件）</td></tr>
+<tr><th>公開日</th><td>IBM アドバイザリ 2026-12-18（現地時間）／Security NEXT 2026/12/22</td></tr>
+<tr><th>対策</th><td>IBM セキュリティアドバイザリに従いアップデートを適用</td></tr>
+</table>
+<ul>
+<li>CVE-2026-128891 は書式指定子に長さ上限を設けていない書式文字列処理の不備で、リモートから任意のコードを実行されるおそれがある（CVSSv3.1 9.8）。</li>
+<li>CVE-2026-74705 は UDP トンネルのパケット分割処理における Linux カーネルの解放後メモリ使用で、CVSS 基本値は最高値の 10.0。</li>
+<li>製品固有の脆弱性に加え、Linux カーネルやサードパーティ製ライブラリ由来の脆弱性も含め 200 件以上に対応している。CVSSv3.1 で 9.0 以上は 56 件、CVSSv4.0 で 9.0 以上が 2 件。</li>
+</ul>
+
+<h3>Movable Type - 悪用確認済みのコードインジェクション（今月2度目） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Movable Type 9.3.2以下／9.0.12以下／8.8.8以下、Movable Type Premium 9.3.2以下／9.0.12以下／2.20以下（各 Advanced Edition 含む）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-139968（コードインジェクション、CVSSv4.0 9.3／CVSSv3.0 9.8）、CVE-2026-144980（情報漏えい、8.7／7.5、悪用確認済み）、CVE-2026-150519、CVE-2026-154040（SQLi）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span></td></tr>
+<tr><th>公開日</th><td>JVN#87281170／シックス・アパート告知 2026-12-22 11:00</td></tr>
+<tr><th>対策</th><td>9.3.3／9.0.13／8.8.9（Premium は 9.3.3／9.0.13／2.21）へ更新。クラウド版は 2026-12-22 のメンテナンスで修正済み</td></tr>
+</table>
+<ul>
+<li>CVE-2026-139968 はコンテンツ一覧表示処理のコードインジェクションで、未認証の遠隔攻撃者に任意の Perl コードを実行されるおそれがある。</li>
+<li>CVE-2026-144980 は Data API の一覧情報取得処理の不備で、未認証で機微な情報を取得されるおそれがあり、悪用が確認されている。</li>
+<li>12月1日の対応に続く今月2度目のセキュリティアップデートとなり、あらためて更新が必要。</li>
+</ul>
+
+<h3>Webmin - miniserv の認証回避で root 権限のコマンド実行 <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Webmin 2.680 および以前</td></tr>
+<tr><th>CVE</th><td>CVE-2026-156569</td></tr>
+<tr><th>深刻度</th><td>CVSSv3.1 9.8／CVSSv4.0 9.3 <span class="badge-critical">Critical</span></td></tr>
+<tr><th>公開日</th><td>VulnCheck 公開 2026-12-21／Security NEXT 2026/12/22</td></tr>
+<tr><th>対策</th><td>修正は 2.690 に盛り込まれる見込み。修正版の適用を待つ間は外部公開を避ける</td></tr>
+</table>
+<ul>
+<li>内蔵ウェブサーバ「MiniServ」において、PAM（Pluggable Authentication Modules）を用いた対話型認証処理に不備がある。</li>
+<li>特定の認証設定が有効な場合、細工したリクエストにより認証失敗を成功として処理させることができ、認証情報なしに root 権限で OS コマンドを実行されるおそれがある。</li>
+</ul>
+
+<h3>ConnectWise「R1Soft Server Backup Manager」「Continuity Backup」- エージェント認証回避 <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>R1Soft Server Backup Manager／Continuity Backup の Windows・Linux 向けエージェント</td></tr>
+<tr><th>CVE</th><td>CVE-2026-155756</td></tr>
+<tr><th>深刻度</th><td>CVSSv3.1 9.8 <span class="badge-critical">Critical</span></td></tr>
+<tr><th>公開日</th><td>ConnectWise アドバイザリ 2026-12-18（現地時間）／Security NEXT 2026/12/21</td></tr>
+<tr><th>対策</th><td>R1Soft 6.18.8.275 へ更新し、エージェントを Linux 6.18.8.275 以降／Windows 6.18.8.274 以降へ。TCP 1167 を信頼できる管理ネットワークに限定</td></tr>
+</table>
+<ul>
+<li>認証処理で用いる疑似乱数生成器のシード値を予測できる脆弱性。ネットワーク経由でエージェントに到達できる場合、正規のバックアップ管理システムになりすまして認証を通過し、エージェントの権限でコマンドを実行されるおそれがある。</li>
+<li>ベンダーは攻撃の標的となるリスクが高いとし、数日以内の早急な適用を求めている。</li>
+</ul>
+
+<h3>Dell ThinOS - 103件の脆弱性、うち 23 件が CVSS 9.0 以上 <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Dell ThinOS（シンクライアント向け OS）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-138734（CVSSv3.1 9.9）、CVE-2026-101256（域外メモリ書き込み、9.8）ほか OS コマンドインジェクション5件など</td></tr>
+<tr><th>深刻度</th><td>最大 CVSSv3.1 9.9 <span class="badge-critical">Critical</span></td></tr>
+<tr><th>公開日</th><td>Dell アドバイザリ DSA-2026-477（2026-12-15 現地時間）／Security NEXT 2026/12/21</td></tr>
+<tr><th>対策</th><td>Dell ThinOS 10 2609_10.3096（2026-10-16 リリース）以降へ更新</td></tr>
+</table>
+<ul>
+<li>CVE-2026-138734 は暗号署名の検証不備で、低い権限の第三者にリモートから保護機能を回避され任意のコードを実行されるおそれがある。</li>
+<li>9.8 の 7 件はいずれも認証不要でリモートから悪用が可能。域外メモリ書き込みや OS コマンドインジェクション 5 件が含まれる。</li>
+</ul>
+
+<h3>WordPress 用プラグイン「Yoast SEO Free」- 非公開コンテンツの漏えい <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Yoast SEO Free 28.9 未満</td></tr>
+<tr><th>CVE</th><td>CVE-2026-120413（JVN#76673568）</td></tr>
+<tr><th>深刻度</th><td>権限チェック欠如（CWE-862） <span class="badge-medium">Medium</span></td></tr>
+<tr><th>公開日</th><td>JVN 2026-12-22</td></tr>
+<tr><th>対策</th><td>28.9 以降へアップデート</td></tr>
+</table>
+<ul>
+<li>プライベートポスト・ページ・カスタムポストタイプアイテムの URL を知る／推測できる未認証の遠隔ユーザーが、タイトル・著者・公表日・コンテンツの抜粋を読み取られるおそれがある。</li>
+<li>報告者は野口由伎氏（情報セキュリティ早期警戒パートナーシップ）。</li>
+</ul>
+
+<h3>FastAPI Guard（fastapi-guard）8.1.0〜8.1.2未満 - リクエスト本文の無制限バッファリング <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>fastapi-guard（Python / FastAPI）8.1.0 以上 8.1.2 未満</td></tr>
+<tr><th>CVE</th><td>CVE-2026-156533</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 8.7 <span class="badge-high">High</span></td></tr>
+<tr><th>公開日</th><td>NVD 公開 2026-12-22</td></tr>
+<tr><th>対策</th><td>8.1.2 以降へアップデート</td></tr>
+</table>
+<ul>
+<li>PureASGISecurityMiddleware がリクエスト本文を無制限にバッファリングするため、攻撃者が資源を枯渇させサービス拒否に至らしめるおそれがある。</li>
+</ul>
+
+<h3>Node.js ライブラリ - node-canvas のヒープBOF、css-select の ReDoS <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Automattic node-canvas 4.0.0-rc1〜rc5／css-select 6.0.0〜7.0.0</td></tr>
+<tr><th>CVE</th><td>CVE-2026-156568（node-canvas、CVSSv4.0 8.8）／CVE-2026-156578（css-select、8.7）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-high">High</span></td></tr>
+<tr><th>公開日</th><td>NVD 公開 2026-12-22</td></tr>
+<tr><th>対策</th><td>node-canvas は修正版へ、css-select は修正版へ更新</td></tr>
+</table>
+<ul>
+<li>CVE-2026-156568 は Context2d の UTF-16 テキストバッファでバイトサイズを誤って渡すことによるヒープベースのバッファオーバーフロー。</li>
+<li>CVE-2026-156578 は子孫結合子の照合における計算量の不備で、細工したセレクタによりイベントループを阻害されるおそれがある。</li>
+</ul>
+
+<h3>MCP／AI ツール - gpt4free の /mcp 無認証 RCE、TeamCP のセッション乗っ取り <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>gpt4free 9.2.8 以下／TeamCP（aeb3df9 以前）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-156570（gpt4free、CVSSv4.0 9.3）／CVE-2026-156571（TeamCP、7.6）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> / <span class="badge-high">High</span></td></tr>
+<tr><th>公開日</th><td>NVD 公開 2026-12-22</td></tr>
+<tr><th>対策</th><td>それぞれ修正版・修正コミット以降へ更新し、外部公開を避ける</td></tr>
+</table>
+<ul>
+<li>CVE-2026-156570 は POST /mcp の JSON-RPC エンドポイントに認証がなく、未認証の遠隔攻撃者が任意のコードを実行できるおそれがある。</li>
+<li>CVE-2026-156571 は handleStreamableHttp の認可不備で、認証済みメンバーが他メンバーの MCP セッションを乗っ取れるおそれがある。</li>
+</ul>
+
+<h3>その他の注目脆弱性（2026-12-22 公開分） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Alerta／EnvKit／Nginx UI／Daptin／Guard Core／OpenPanel／Apache Druid</td></tr>
+<tr><th>CVE</th><td>CVE-2026-156577（Alerta、9.3）、CVE-2026-156561（EnvKit、8.7）、CVE-2026-156548（Nginx UI、8.7）、CVE-2026-156554（Daptin、9.3）、CVE-2026-156537（Guard Core、9.3）、CVE-2026-156532／156530／156535（OpenPanel、9.5／9.4／8.7）、CVE-2026-111799（Apache Druid、8.8）</td></tr>
+<tr><th>深刻度</th><td>最大 CVSSv4.0 9.5 <span class="badge-critical">Critical</span></td></tr>
+<tr><th>公開日</th><td>NVD 公開 2026-12-22</td></tr>
+<tr><th>対策</th><td>各製品の修正版へアップデート</td></tr>
+</table>
+<ul>
+<li>Alerta 8.6.0〜9.1.1 は権限デコレータの認可不備で、未認証の攻撃者が書き込み API に到達できる（9.3）。</li>
+<li>EnvKit 1.0.13 未満は悪意ある envkit.json を供給されコマンドを実行される（8.7）。Nginx UI 2.9.0 未満はクラスタノードプロキシで認可を回避される（8.7）。</li>
+<li>Daptin 0.13.85 未満は管理者なりすまし（9.3）、Guard Core 3.13.0 未満は require_auth／api_key_auth の認証回避（9.3）。</li>
+<li>OpenPanel は 3.38.0 未満で Webhook テンプレート検証のサンドボックス脱出（9.4）、3.16.2 未満で /misc/og・/misc/favicon の画像デコードに起因する問題（9.5）、3.0.0 未満で保護付き共有リンクの認証回避（8.7）。</li>
+<li>Apache Druid 37.0.0〜38.0.0 は MSQ タスクエンジンの構成設定の外部制御（8.8）。</li>
+</ul>
+
+<h3>Claude Code v2.1.354 - サンドボックスのパス許可プロンプトを追加</h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Claude Code（CLI／VS Code／デスクトップ）</td></tr>
+<tr><th>バージョン</th><td>2.1.354（npm 公開 2026-12-21 18:16 UTC ＝ 2026-12-22 03:16 JST）、2.1.355（12-22 14:44 JST）、2.1.356（12-23 03:39 JST）</td></tr>
+<tr><th>深刻度</th><td>セキュリティ特化のリリースではない（脆弱性記載なし）</td></tr>
+<tr><th>公開日</th><td>2026-12-22</td></tr>
+<tr><th>対策</th><td>最新版へ更新</td></tr>
+</table>
+<ul>
+<li>v2.1.354 で <code>sandbox.filesystem.ask</code> を追加。サンドボックス内コマンドが開けないパスを、利用者がプロンプトで許可するまで遮断できる。</li>
+<li>あわせて、ファイル転送をサポートするコネクタへのローカルファイル送信（初回は確認あり）や、コネクタが提示するファイルの保存に対応した。</li>
+<li>v2.1.355・v2.1.356 は不具合修正および信頼性向上のみで、セキュリティに関する記載はない。</li>
+</ul>
+
+<h3>Hermes Agent canary.20261222T064612Z-v1.0.8 - サンドボックス権限の剥奪を強化</h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Hermes Agent（canary／pre-release）</td></tr>
+<tr><th>バージョン</th><td>canary.20261222T064612Z-v1.0.8</td></tr>
+<tr><th>深刻度</th><td>CVE 等の明記なし（承認・権限まわりの強化）</td></tr>
+<tr><th>公開日</th><td>2026-12-22 公開</td></tr>
+<tr><th>対策</th><td>canary チャネル利用者は更新を検討</td></tr>
+</table>
+<ul>
+<li>Docker ワークスペースコンテナの削除前にサンドボックス権限を剥奪する修正（70c177ba、@c2h5oh）。</li>
+<li>Gateway の並行処理まわりの不具合修正（放棄されたプロンプト所有権の整理、遅延ワーカーが次ターンのプロンプトを上書きしないようにする修正など）を多数含む。</li>
+</ul>
+
+<h3>OpenClaw 2026.12.18（安定版）- 承認・権限まわりを強化</h3>
+<table class="cve-table">
+<tr><th>製品</th><td>OpenClaw</td></tr>
+<tr><th>バージョン</th><td>2026.12.18（安定版、2026-12-22 公開）／2026.12.21-beta.1（2026-12-22 公開）</td></tr>
+<tr><th>深刻度</th><td>CVE 等の明記なし（権限・承認の硬化）</td></tr>
+<tr><th>公開日</th><td>2026-12-22</td></tr>
+<tr><th>対策</th><td>安定版 2026.12.18 以降へ更新</td></tr>
+</table>
+<ul>
+<li>Telegram および Feishu が転送されたテキストを送信者からのコマンドとして扱わないよう修正。Slack・Telegram の承認カードはコマンド文字列をリテラル表示する（#224659／#224456）。</li>
+<li>Codex・Copilot・リモートワーカーがツール単位で付与された権限を遵守するよう修正（#218987／#218988）。</li>
+<li>自動化スクリプトが組み込みツールについて <code>toolsAllow</code> を遵守し、トリガーが必要とするツールを編集で削除できないよう修正（#228738／#228811）。</li>
+<li>LanceDB が <code>memory_store</code> 権限のないエージェントで記憶を自動保存しないよう修正（#229067）。運用者は恒久的なコマンド承認を無効化でき、承認・拒否時にレビュアーがメモを残せる（#216487／#225450）。</li>
+<li>2026.12.21-beta.1 は Side Chat、リモートワーク、ライブ映像など主に機能追加で、セキュリティ特化の記載はない。</li>
+</ul>
+
+<hr>
+<p class="empty-notice">Next.js / Java / SpringBoot / Hono / GCP / AWS / Azure / React / Python（Django）について、本対象期間に直接関連する新規セキュリティ情報（該当 CVE・ベンダーアドバイザリ）は確認されませんでした。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>三井住友信託銀行 - 確定拠出年金の案内システム侵害、約360万件＋約17万件が流出の可能性</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>三井住友信託銀行</td></tr>
+<tr><th>事象</th><td>「三井住友信託ライフガイド」および関連システムの侵害、個人情報流出の可能性</td></tr>
+<tr><th>規模</th><td>確定拠出年金加入者等 約360万件（うち約21万件は給付金額・振込先口座番号）、積立貯蓄申込顧客 約17万件（うち850件はキャッシュカード暗証番号）</td></tr>
+<tr><th>検知</th><td>2026-12-18 侵害を検知</td></tr>
+<tr><th>出典</th><td>Security NEXT 2026/12/22</td></tr>
+</table>
+<ul>
+<li>同行は、確定拠出年金の資産残高・運用商品情報の案内や積立貯蓄の申し込みに提供する「三井住友信託ライフガイド」および関連システムが侵害されたと公表した。</li>
+<li>2026年12月18日に侵害を検知して調査したところ、同システムで管理する情報の一部が流出した可能性が判明したもの。</li>
+<li>氏名・生年月日・基礎年金番号などが対象で、給付金額や振込先口座番号、キャッシュカード暗証番号も含まれる。</li>
+</ul>
+
+<h3>トーハン「全国書店ネットワークe-hon」- 会員約300万人の情報流出の可能性</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>トーハン（出版物取次）運営「全国書店ネットワークe-hon」</td></tr>
+<tr><th>事象</th><td>第三者によるアクセス、会員情報が書き出された痕跡を確認</td></tr>
+<tr><th>規模</th><td>会員 約300万人分（氏名・住所・電話番号・生年月日・性別・メールアドレス・ログインパスワード）</td></tr>
+<tr><th>検知</th><td>2026-12-22 公表</td></tr>
+<tr><th>出典</th><td>Security NEXT 2026/12/22</td></tr>
+</table>
+<ul>
+<li>同社は個人情報保護委員会へ報告し、対象会員に順次メールで案内している。</li>
+<li>侵害原因や影響範囲について調査を継続するとともに、システム設定の見直しなどを行っている。</li>
+</ul>
+
+<h3>りそな銀行「りそな振込承認サービス」- サイバー攻撃で情報流出のおそれ、サービス停止</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>りそな銀行</td></tr>
+<tr><th>事象</th><td>マンション管理会社・管理組合向け「りそな振込承認サービス」へのサイバー攻撃</td></tr>
+<tr><th>規模</th><td>管理会社10社、管理組合4077組合の登録情報。支払先金融機関名・支店名・口座番号・口座名義・支払金額など 約3万件が参照されたおそれ</td></tr>
+<tr><th>検知</th><td>2026-12-10 第三者によるアクセス、2026-12-11 サービス停止</td></tr>
+<tr><th>出典</th><td>Security NEXT 2026/12/22</td></tr>
+</table>
+<ul>
+<li>同サービスは、マンション管理組合の支払について管理会社が作成した支払データを組合がインターネット上で確認・承認するためのもの。</li>
+<li>不正アクセスの原因やシステムへの影響について調査を進めている。</li>
+</ul>
+
+<h3>ラコステジャパン - 公式オンラインストアで個人情報流出、2万6701人</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ラコステジャパン</td></tr>
+<tr><th>事象</th><td>公式オンラインストアへの第三者アクセス、顧客の個人情報流出</td></tr>
+<tr><th>規模</th><td>2万6701人（うち1万9612人はカード下4桁・ブランド名・名義人、8件はセキュリティコードも）</td></tr>
+<tr><th>検知</th><td>2026-12-08 流出を確認</td></tr>
+<tr><th>出典</th><td>Security NEXT 2026/12/21</td></tr>
+</table>
+<ul>
+<li>対象期間は2011年5月9日〜2026年11月1日に購入した顧客で、流出したデータの約99%は2011年〜2013年の注文に関するもの。</li>
+<li>同社は不正アクセス元からの通信を遮断し、攻撃を受けたシステムの機能を停止。個人情報保護委員会や決済代行会社へ報告し、対象顧客に案内と謝罪を行っている。</li>
+</ul>
+
+<h3>エスエスボディーガード（防犯グッズの販売店ボディーガード）- 決済アプリ改ざん、634人のカード情報流出</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>エスエスボディーガード</td></tr>
+<tr><th>事象</th><td>通販サイトがシステム脆弱性を突く不正アクセスを受け、決済アプリケーションが改ざん</td></tr>
+<tr><th>規模</th><td>2026年6月12日〜8月7日にカード決済を利用した顧客634人のクレカ情報（名義・番号・有効期限・セキュリティコード）</td></tr>
+<tr><th>検知</th><td>2026-08-07 警察から連絡、2026-10-22 調査終了・流出判明、2026-12-22 公表</td></tr>
+<tr><th>出典</th><td>Security NEXT 2026/12/22</td></tr>
+</table>
+<ul>
+<li>流出したカード情報の一部が不正利用された可能性がある。</li>
+<li>同社は8月7日にカード決済を停止し、8月12日に個人情報保護委員会へ報告。対象顧客にはメールで連絡する。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
