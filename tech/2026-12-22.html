@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-22 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-22 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 対象期間内の新規リリースなし（最新 v2.1.353）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは v2.1.353（2026-12-19 09:08 JST 公開）です。次の更新は RSS フィード（<code>code.claude.com/docs/en/changelog/rss.xml</code>）で引き続き監視いたします。</p>
+<p>なお、前回リリース v2.1.353 では MCP サーバー提供の Skills が一般提供（GA）となり、<code>claude -p --output-format json</code> に <code>earlier_results</code> が追加されております。Claude Opus 4.1 の退役予告（Bedrock は 2027-01-08、Vertex は 2026-09-14 済み）も含まれておりますので、該当モデルをご利用の場合は <code>/model</code> での切り替えをご検討くださいませ。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a></p>
+
+<h2>🤖 Hermes Agent — canary.20261221T065238Z-v1.0.8</h2>
+<p>2026-12-21 16:32 JST 公開の canary ビルドです（v1.0.8 系）。安定版の最新は v1.0.8（2026-12-20 17:07 JST 公開）で、対象期間内の安定版リリースは確認されませんでした。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Approvals の強化</strong>: ツールポリシーを対象指定で設定できるようになり、競合時は最も厳しいルールが優先されます。期限切れの承認プロンプトからルールを保存し、次回に活かすことも可能になりました。</li>
+  <li><strong>承認カードの可視性</strong>: コネクタの承認カードに実際の送信先・対象が表示され、1 回限りの承認の再利用は拒否されます。デスクトップの承認カードにはコマンドのサンドボックス到達範囲も表示されます。</li>
+  <li><strong>Computer-use</strong>: 起動フラグなしで通常のチャットからデスクトップアプリを操作できるようになり、既存の入力アクションを <code>run_steps</code> で順序付きバッチ実行できます。</li>
+  <li><strong>チャットモード</strong>: 承認済み操作のみを実行する「preapproved-only」モードと、スキップした操作の報告機能が追加されました。</li>
+  <li><strong>プライバシー保護</strong>: 共有チャットでは <code>/billing</code> と <code>/topup</code> の残高表示を伏せるようになりました。グループメンバーの記憶検索を自分のセッションに限定する <code>recall_scope</code>（オプトイン）も追加されています。</li>
+  <li><strong>デスクトップ</strong>: 通知トレイがピクセルバッジ・既読状態・CMS 対応カードで刷新されました。</li>
+</ul>
+<h3>🐛 主な修正</h3>
+<ul>
+  <li>Computer-use: キャプチャ後にコントロールが移動した場合、前面要素のクリックを拒否するように修正。</li>
+  <li>SSH ゲートウェイの応答が遅い場合、リトライ前に復帰を待つよう修正。</li>
+  <li>承認の送信先アドレス抽出を線形時間化し、長さ上限のバイパスを防止。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases">Hermes Agent Releases</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.17 / v2026.11.34</h2>
+<p>対象期間内に安定版 2 件とプレリリース 1 件が公開されました。</p>
+<h3>🔧 v2026.12.17（2026-12-21 20:27 JST 公開）</h3>
+<p>チャットの継続・メッセージ配信・アップデートの信頼性に焦点を当てたパッチリリースです（199 PR / 85 コントリビューター）。</p>
+<ul>
+  <li><strong>Side chat</strong>: 会話の横にサイドチャットを開き、そこまでの履歴と通常のコンポーザーで質問できます。元の下書きは保持され、権限は通常チャットと同じ扱いです。</li>
+  <li><strong>推論強度の復元</strong>: Speed のみ表示されていたチャットを再度開いた際、選択していた reasoning effort とスライダーが復元されます。</li>
+  <li><strong>Stop 後の復帰</strong>: 応答完了後に Stop のまま固まる問題、Stop 時の部分保存で以前の文脈が失われる問題を修正。</li>
+  <li><strong>インストーラ</strong>: 新しいパッケージで再インストールした際、Gateway が旧リリースで再起動してしまう問題を修正。</li>
+</ul>
+<h3>🔧 v2026.11.34（2026-12-22 08:55 JST 公開）</h3>
+<p>11 月末時点の OpenClaw に重要なセキュリティ更新・信頼性/性能修正・新モデル対応を加えた <code>extended-stable</code>（LTS 相当）リリースです。</p>
+<ul>
+  <li><strong>リセットの安全性</strong>: 設定のみのリセットや認証情報・セッションの消去時に、ワークスペースファイルとエージェント DB が保護されるようになりました。</li>
+  <li><strong>Google AI Ultra 対応</strong>: 対応 Gemini モデルとのチャット、月次枠の確認、Gemini Web 検索を API キーなしで利用可能（パイロット提供範囲）。</li>
+  <li><strong>GPT-6.3 Astra</strong>: 既存の OpenAI / Codex 経路から利用でき、Persistent / Fast に対応。バンドル版 Codex は app-server 0.179.0 を使用します。</li>
+  <li><strong>音声・メディア</strong>: Gemini 4 Live による Talk 会話と音声翻訳、MiniMax の Music 3.0・H3 動画/画像、音声モデルの順序付きフォールバックに対応。</li>
+  <li><strong>実行環境</strong>: 署名済み Bun 1.4.5 ランタイムを同梱。推奨 Node.js は 24.24.0 / 26.15.1 に更新。</li>
+</ul>
+<ul>
+  <li>プレリリース <code>v2026.12.18-beta.3</code>（2026-12-21 17:31 JST 公開）も同時期に確認されております。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">openclaw/openclaw Releases</a> ／ <a href="https://docs.openclaw.ai/releases/2026.12.17">v2026.12.17 リリースノート</a></p>
+
+<h2>🐋 Orca — v1.4.317</h2>
+<p>2026-12-22 01:01 JST 公開。Items パネルからのボット応答と、Bitbucket / Azure DevOps / Gitea の Checks 対応が中心のリリースです。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>💬 Bots / Items</strong>: 「Needs you」項目にホバーするとカード上でそのままボットへ回答でき、<code>Cmd+F</code> / <code>Ctrl+F</code> で Items パネルを検索できます。Connectors ページからボットのツール名を変更でき、Backspace で「Replying to」タグを外せます。</li>
+  <li><strong>🔀 Checks タブ</strong>: Orca から作成した Bitbucket・Azure DevOps・Gitea のプルリクエストを Checks タブに表示。拒否された push はサーバー側の理由を表示し、中断された cherry-pick / revert は進行中として表示されます。</li>
+  <li><strong>🐧 WSL</strong>: 停止した WSL ディストロは、バックグラウンドの Git・Tasks・GitHub・GitLab 確認では起動せず、プロジェクトを開くか Refresh / Retry した時のみ起動するようになりました。</li>
+  <li><strong>🔎 チャット履歴レール</strong>: ホイールや矢印キーで過去のプロンプトを遡り、同じプレビュー内で検索して目的のメッセージへ直接ジャンプできます。</li>
+  <li><strong>🔑 サインイン・使用量</strong>: サインアウトした Codex アカウントは「Sign in again」を表示し、チャット側も新しいサインインを即座に反映。Mistral Vibe の使用量メーター、Claude チャットの Fable 使用量上限表示も追加されました。</li>
+  <li><strong>📱 モバイル</strong>: Home に未読数付きの Activity タブが追加（Usage は More から1タップ）。この Home の変更はアプリ更新が必要で、OTA では配信されません。Android APK は即時、App Store / Google Play は審査待ちで 1〜2 日かかる場合があります。</li>
+</ul>
+<h3>📱 その他のビルド</h3>
+<ul>
+  <li>Orca Mobile iOS symbols <code>v0.0.82</code>（2026-12-22 02:49 JST 公開）</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.317">Orca v1.4.317 リリースノート</a></p>
+
+<h2>🔧 その他のトピック</h2>
+<h3>☁️ AWS — Claude Sonnet 5.6 / Opus 5.6 が Bedrock で提供開始</h3>
+<p>2026-12-22 00:00 JST 公開。Claude Sonnet 5.6（一般提供）と Claude Opus 5.6（対象顧客向け）が Amazon Bedrock および Claude Platform on AWS で利用可能になりました。Opus 5.6 は大規模コードベースの監査や障害の根本原因追跡など長時間の作業を想定し、視覚・空間認識の改善により物理シミュレーションや 3D・動画生成にも強みを持つと説明されています。Sonnet 5.6 は日常業務・エージェント用途を担い、上位モデルから定型タスクを委譲することでコストを抑える使い方が想定されています。あわせて AWS GovCloud (US) でも同日 05:25 JST に提供が開始されました。</p>
+<h3>☁️ AWS — OpenAI Voyager プログラムが gated preview で提供</h3>
+<p>2026-12-22 01:06 JST 公開。OpenAI の Voyager プログラムが AWS 顧客向けに gated preview で提供開始。第1弾モデル <code>GPT-Ada</code> が Amazon Bedrock で利用できます（参加は OpenAI 側で管理・招待制）。</p>
+<h3>☁️ AWS — その他のアップデート</h3>
+<ul>
+  <li><strong>Amazon SQS</strong>: 1 メッセージあたりのメッセージ属性が 10 件から 100 件に拡張（2026-12-21 17:00 JST 公開）。SNS の raw message delivery 経由でも同様に対応。</li>
+  <li><strong>AWS Storage Gateway</strong>: S3 File Gateway の SMB ファイル共有で、Active Directory 接続に LDAPS を利用可能に（2026-12-21 22:00 JST 公開）。CA 証明書の失効 30 日前にヘルス通知を送信します。</li>
+  <li><strong>Amazon Connect Customer</strong>: エージェント型セルフサービス向けに 50 の新音声（36 ロケール、計 200 以上）と 4 新ロケールを追加。Cases API の簡素化、Customer Profiles のグローバルレジリエンシー対応も発表されました。</li>
+</ul>
+<h3>☁️ Google Cloud — Model Garden に Claude Opus 5.6 / Sonnet 5.6</h3>
+<p>2026-12-21 17:00 JST 付のリリースノート。Claude Opus 5.6（<code>claude-opus-5-6</code>）が Gemini Enterprise Agent Platform の Model Garden で一般提供（GA）となり、fast mode（<code>"speed": "fast"</code>）にも対応。Claude Sonnet 5.6（<code>claude-sonnet-5-6</code>）も Model Garden で利用可能になりました。</p>
+<h3>☁️ Google Cloud — その他のアップデート</h3>
+<ul>
+  <li><strong>AlloyDB for PostgreSQL</strong>: 最適化された AI 関数が GA。オンライン（ブロッキング）トレーニングが既定で有効化され、サンプリング戦略（<code>auto</code> / <code>random</code> / <code>stratified</code>）を設定可能に。</li>
+  <li><strong>BigQuery</strong>: 生成 AI 関数が <code>gemini-helium</code> モデルに対応（GA）。</li>
+  <li><strong>Vertex AI Search</strong>: Agent Search で <code>EXISTS</code> フィルタ（フィールドに値がある文書のみ返す）が GA。</li>
+  <li><strong>Knowledge Catalog</strong>: Palantir Foundry Ontology コネクタ、メタデータ変更履歴（Preview）を追加。</li>
+</ul>
+<h3>⚡ Next.js</h3>
+<p>対象期間内に安定版リリースは確認されませんでした。最新のカナリアは <code>v16.6.0-canary.28</code>（2026-12-21 08:41 JST 公開、対象期間開始の直前）です。</p>
+<h3>⚛️ React</h3>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は v19.3.1（2026-10-14 09:06 JST 公開）です。</p>
+<h3>🐍 Python / Django / Java / Spring Boot / Hono</h3>
+<p>対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+<h3>🔌 Claude API / SDK</h3>
+<p>Claude Sonnet 5.6 / Opus 5.6 の各クラウド展開（AWS Bedrock・Google Cloud Model Garden）が発表されました。SDK 側の新規リリースは対象期間内には確認されませんでした。</p>
+
+<p class="empty-notice">週明けの月曜日らしく、クラウド側は Claude 5.6 系モデルの各プラットフォーム展開が中心の一日となりましたわ。Claude Code 本体は金曜以降の更新がなく、OpenClaw と Orca のエージェント系ツールが活発に動いております。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
