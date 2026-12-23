@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-23 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-23 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.354 / v2.1.355</h2>
+<p>対象期間内に 2 件のリリースが確認されました。v2.1.354（2026-12-22 09:10 JST 公開）が Claude Opus 5.6 と Claude Sonnet 5.6 の追加を含む大型更新、v2.1.355（2026-12-22 15:10 JST 公開）はバグ修正と信頼性向上のためのパッチです。最新バージョンは v2.1.355 です。</p>
+
+<h3>🔧 v2.1.354 — 新機能・改善</h3>
+<ul>
+  <li><strong>Claude Opus 5.6 を追加</strong>: <code>claude-opus-5-6</code>。多くのプラン・プロバイダで既定の Opus モデルとなり、1M コンテキスト、$4/$20 per Mtok。</li>
+  <li><strong>Claude Sonnet 5.6 を追加</strong>: <code>claude-sonnet-5-6</code>。多くのプラン・プロバイダで既定の Sonnet モデルとなり、1M コンテキスト、$2/$10 per Mtok。</li>
+  <li><strong>fast mode の拡張</strong>: Google Cloud の Agent Platform（Vertex）および Anthropic マネージドの Google Cloud 上の Claude で Opus 5.6 の fast mode に対応。</li>
+  <li><strong>コネクタへのローカルファイル送信</strong>: 対応コネクタへローカルファイルを送信できるようになりました（ターミナル・VS Code・デスクトップアプリ、<code>-p</code> は対象外）。初回はファイルごとに確認があります。</li>
+  <li><strong>コネクタからのファイル保存</strong>: コネクタが提示したファイルを <code>~/.claude/projects</code> 配下の <code>connector-downloads</code> に保存可能に。</li>
+  <li><strong>推論強度の切り替え</strong>: <code>Shift+Up/Down</code> で effort を設定可能に（クラウド上の最新モデルのみ。Apple Terminal では Ctrl+X に続けて = または -）。</li>
+  <li><strong><code>sandbox.filesystem.ask</code></strong>: サンドボックス内のコマンドが開く前に許可を求めるパスを指定できるようになりました。</li>
+  <li><strong>UX の改善</strong>: デスクトップアプリ等で同じ会話を開いている場合の再開時通知、auto memory の <code>MEMORY.md</code> が 200 行 / 25KB の上限を超えた際の起動時警告と <code>/status</code> 表示、フルスクリーンでの横スクロール対応、iTerm2 3.7.9 以降での画像サムネイル表示を追加。</li>
+  <li><strong>Code Review</strong>: リポジトリごとの月次支出上限を管理設定で設定可能に（既定値と個別指定の両方に対応）。</li>
+</ul>
+
+<h3>🔧 v2.1.354 — 重要な変更点</h3>
+<ul>
+  <li><strong>既定モデルの移行</strong>: アカウントに保存された Opus 5.5 / Sonnet 5.5 の選択が 5.6 に移行します（Enterprise は管理者が許可後に反映）。Settings 内のモデル ID は維持され、<code>/model claude-opus-5-5</code> で戻せます。</li>
+  <li><strong>effort の初期値</strong>: Opus 5.6 / Sonnet 5.6 では medium から開始し、5.5 の保存値は引き継がれません。<code>/effort</code> または <code>/autocompact</code> で再設定が必要です。</li>
+  <li><strong>Amazon Bedrock の地域制限</strong>: EU・日本・オーストラリアでは 5.6 のプロファイルが用意されるまで従来の Opus / Sonnet が使われます。<code>ANTHROPIC_BEDROCK_REGION_PREFIX=global</code> で全モデルを global プロファイルに切り替え可能です。</li>
+  <li><strong>データ保持要件</strong>: 既定の Opus がデータ保持を必須とするモデルに変更されました（ゼロデータ保持の確認済み組織を除く）。Opus 5.5 を維持する場合は <code>ANTHROPIC_DEFAULT_OPUS_MODEL</code> を設定してください。</li>
+  <li><strong>その他の既定変更</strong>: Microsoft Foundry の既定は Sonnet 5.6 に、Claude apps gateway は 5.5 系に留まります。破壊的変更として、<code>CLAUDE_CODE_EXTRA_BODY</code> で thinking を <code>disabled</code> / <code>between_tools</code> に設定していると Sonnet 5.6 がエラーを返します。</li>
+  <li><strong>MCP サインイン・フック</strong>: ブラウザ起点の MCP サインインは再びブラウザで完結。2.1.353 で追加された <code>SubagentStop</code> フックによる構造化出力の読み取り/阻止は撤回されました（<code>PreToolUse</code> フックを使用します）。</li>
+</ul>
+
+<h3>✨ v2.1.355</h3>
+<p>バグ修正と信頼性の向上のみを内容とするパッチリリースです（2026-12-22 15:10 JST 公開）。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-354">Claude Code changelog（v2.1.354）</a> ／ <a href="https://code.claude.com/docs/en/changelog#2-1-355">v2.1.355</a></p>
+
+<h2>🤖 Hermes Agent — canary.20261222T064612Z-v1.0.8</h2>
+<p>2026-12-22 16:29 JST 公開の canary ビルドです（v1.0.8 系）。安定版の最新は v1.0.8（2026-12-20 17:07 JST 公開）で、対象期間内の安定版リリースは確認されませんでした。</p>
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>モデル対応</strong>: Claude Opus 5.6 と Claude Sonnet 5.6 を追加しました。</li>
+  <li><strong>認証の監視</strong>: OAuth プロバイダの死活をリアルタイムに通知し、CLI・TUI・Desktop のいずれからもワンクリックで再認証（refresh）できるようになりました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases">Hermes Agent Releases</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.18 / v2026.12.21-beta.1</h2>
+<p>対象期間内に安定版 1 件とプレリリース 1 件が公開されました。最新版は v2026.12.18（2026-12-23 02:47 JST 公開）です。</p>
+<h3>🔧 v2026.12.18（2026-12-23 02:47 JST 公開）</h3>
+<ul>
+  <li><strong>Knowledge へのメモリ移行</strong>: Knowledge へ切り替える際、全エージェントの保存済みメモリを一括で取り込めます。LanceDB のメモリは単一エージェント向けに取り込めます。</li>
+  <li><strong>ゲストのツール承認</strong>: セッション作成者が、ゲストのツール呼び出しを「一度だけ承認」「セッション終了まで許可」「ロールへ保存」のいずれかで扱えるようになりました。</li>
+  <li><strong>自動化の提案</strong>: 過去の実行結果を参照し、次回に向けたスクリプトやより明確な指示を OpenClaw が提案します。</li>
+  <li><strong>エージェント間の質問</strong>: エージェントが別の対象チャットへ質問を投げ、そのチャットの既存セッションに回答させることが可能になりました。</li>
+  <li><strong>Systems ページ</strong>: Gateway と各ペアリング済みマシンの負荷・メモリ使用量をリアルタイム表示し、履歴チャートも表示します。</li>
+  <li><strong>既定モデル</strong>: Anthropic API / Claude CLI の新規セットアップは Opus 5.6 を使用し、<code>opus</code> / <code>sonnet</code> エイリアスも 5.6 を選択します（常時 thinking）。明示指定のバージョンとカスタムエイリアスは変更されません。Opus 5.6 は 30 日保持が必須です。</li>
+  <li><strong>長期チャットの改善</strong>: スクロールが滑らかになり、コンパクション後の次応答準備時間が短縮されました。</li>
+</ul>
+<h3>🔧 v2026.12.21-beta.1（2026-12-23 01:56 JST 公開・プレリリース）</h3>
+<ul>
+  <li><strong>OpenClaw ID v2</strong>: Control UI から v2 へオプトイン可能に。リモートアクセス更新時にアドレスを保持し、復旧キットを 1Password へ保存できます。</li>
+  <li><strong>Side Chat</strong>: メイン会話の横で、履歴と要約を保ったまま別の質問を検討できます。</li>
+  <li><strong>リモート実行</strong>: ペアリング済みデバイスやクラウドワーカー上でチャットを実行し、<code>/devices</code> から SSH マシンを指定できます。</li>
+  <li><strong>Automations</strong>: チャット単位の自動化をワンクリックで一時停止・再開でき、影響するスケジュールをまとめて確認してから復元できます。</li>
+  <li><strong>モデル</strong>: Claude Opus 5.6 / Sonnet 5.6、および Kimi Code 会員向けの Kimi K3.2 Flash を選択可能に。</li>
+  <li><strong>ライブ映像</strong>: iOS / Android のリアルタイム会話でカメラ共有に対応（GPT-Live-1.2 の WebRTC 入力、ブラウザ通話の Gemini Duplex）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases">openclaw/openclaw Releases</a></p>
+
+<h2>🐋 Orca — v1.4.319 / Android v0.0.82</h2>
+<p>対象期間内に安定版 1 件とモバイルのプレリリース 1 件が公開されました。デスクトップの最新版は v1.4.319（2026-12-22 20:31 JST 公開）、公開時刻が最も新しいビルドは Orca Mobile Android v0.0.82（2026-12-23 07:20 JST 公開）です。</p>
+<h3>🔧 v1.4.319（2026-12-22 20:31 JST 公開）</h3>
+<ul>
+  <li><strong>🔄 エージェント CLI の自動更新</strong>: macOS / Linux のネイティブインストールでは、Claude がアイドルの間に Orca が Claude Code の更新を適用します。他のエージェントやインストールについては更新を通知します。保存済みの設定とチームポリシーは引き続き適用されます。</li>
+  <li><strong>🧵 Threads（実験的）</strong>: 左サイドバーから手軽に会話を開始でき、全ワークスペースのエージェント会話を 1 つのリストで確認できます。Settings で <strong>Threads</strong> を検索して有効化します。</li>
+  <li><strong>🖼️ ボット画像のプレビュー</strong>: 生成されたボット画像がピッカーに待機し、<strong>Use</strong> / <strong>Discard</strong> / <strong>Try again</strong> で確認してから保存できます。</li>
+  <li><strong>⌨️ Items 検索のキーボード操作</strong>: Items パネルの検索で上下キーによりステータスグループをまたいで候補を移動し、Enter で開けます。</li>
+  <li><strong>🔑 DeepSeek Harness の権限修正</strong>: <strong>Full access</strong> に設定した保存済み DSH チャットが開いて動作を継続します（Ask と Full access を切り替えたチャットも含む）。</li>
+  <li><strong>📱 Telegram グループのメディア</strong>: Telegram ボットがグループ内のメディアを保持して扱えるようになりました。</li>
+</ul>
+<h3>📱 Orca Mobile Android v0.0.82（2026-12-23 07:20 JST 公開・プレリリース）</h3>
+<ul>
+  <li><strong>📁 ボットフォルダの統一</strong>: デスクトップのボットフォルダ（カスタムアイコン・カラー）がスマホの Bots タブへそのまま反映されます。</li>
+  <li><strong>🔔 Activity / Tasks</strong>: Activity がメインタブバーの 4 番目に追加され、Tasks は GitHub・Linear・Jira を横断して自分の項目を表示します。</li>
+  <li><strong>✨ インターフェース刷新</strong>: Sessions・Workspaces・Tasks の画面を整理し、Feed と大きな差分のスクロールを滑らかに、メモリ使用量も削減。</li>
+  <li><strong>🛡️ クラッシュレポート</strong>: 端末内に保存し、送信前に確認を求めます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.319">Orca v1.4.319 リリースノート</a></p>
+
+<h2>🔧 その他のトピック</h2>
+
+<h3>☁️ AWS — Amazon Cognito が共有マネージドログインブランディングに対応</h3>
+<p>2026-12-23 04:00 JST 公開。1 つのマネージドログインブランディングスタイルと規約文書を、ユーザープール内の最大 100 のアプリクライアントに割り当てられるようになりました。スタイルを 1 度更新すれば全クライアントに反映され、既存スタイルを削除せずに別のスタイルへ切り替えられます。Cognito マネージドログインが利用可能な全リージョンで提供されます。</p>
+
+<h3>☁️ AWS — Amazon S3 Files が AWS European Sovereign Cloud で利用可能に</h3>
+<p>2026-12-23 03:24 JST 公開。Amazon EFS 上に構築された共有ファイルシステムで、S3 のデータをファイルシステムとして扱えます。ファイルベースのアプリケーションやエージェントが既存のツールで S3 データにアクセスできるようになります。</p>
+
+<h3>☁️ AWS — その他のアップデート</h3>
+<ul>
+  <li><strong>Amazon RDS for PostgreSQL</strong>: Extended Support のマイナーバージョン <code>13.23-rds.20261112</code>、<code>12.22-rds.20261113</code>、<code>11.22-rds.20261202</code> を発表（2026-12-23 02:00 JST 公開）。Blue/Green デプロイ、インプレースアップグレード、スナップショットからの復元で適用できます。</li>
+  <li><strong>Amazon RDS Custom for SQL Server</strong>: SQL Server 2019 CU32+GDR（KB5132745、RDS バージョン 15.00.4510.2.v1）と SQL Server 2022 CU27+GDR（KB5129300、16.00.4315.2.v1）に対応（2026-12-22 17:30 JST 公開）。</li>
+  <li><strong>AWS Organizations</strong>: 管理アカウントのプライマリメールアドレス変更に多者承認（Multi-party approval）を追加（2026-12-22 17:00 JST 公開）。IAM Identity Center の承認チームを設定し、複数の承認を必須にできます。24 時間以内に承認がない場合は変更されず、全商用リージョンで追加料金なしで利用できます。</li>
+</ul>
+
+<h3>☁️ Google Cloud — GKE 1.38 以降、DNS ベースのコントロールプレーンエンドポイントが既定に</h3>
+<p>2026-12-22 付。GKE 1.38 以降で IP 関連フラグを指定せずにクラスタを作成すると、DNS ベースのコントロールプレーンエンドポイント（<code>--enable-dns-access</code>）が有効になり、IP ベースのアクセス（<code>--no-enable-ip-access</code>）が無効になります。DNS エンドポイントへの接続には <code>container.clusters.connect</code> IAM 権限が必要で、エンドポイントは IPv4 アドレスではなく <code>*.gke.goog</code> のホスト名を返します。Terraform を使う場合は terraform-provider-google 8.13.0 以降への更新が必要です。既存クラスタには影響しません。</p>
+
+<h3>☁️ Google Cloud — その他のアップデート</h3>
+<ul>
+  <li><strong>Essential Contacts</strong>: 作成から 90 日を超える組織・単独プロジェクトは、Security および Technical の通知カテゴリに連絡先を設定することが必須になりました（All カテゴリへの 1 件の連絡先でも可）。</li>
+  <li><strong>ABAP SDK for Google Cloud v1.16</strong>: GA となり、API リクエストの自動 URL エンコード、RFC 宛先の認可チェック（認可オブジェクト <code>S_RFC_ADM</code>）、Cloud Storage をコンテンツリポジトリとする際の非 ASCII ファイル名保持などが追加されました。</li>
+  <li><strong>耐量子暗号（PQC）</strong>: SAP システムと Google Cloud 間の TLS 接続で PQC が利用可能になりました（SAP Kernel 793 以降、CommonCryptoLib 8.6.2 以降、TLS 1.3）。コード変更や製品アップグレードは不要です。</li>
+</ul>
+
+<h3>☁️ Azure</h3>
+<p>公式のアップデートフィードからの取得に失敗いたしましたため、対象期間内の新着は確認できませんでした。次回の実行で改めて確認いたします。</p>
+
+<h3>⚡ Next.js</h3>
+<p>対象期間内に安定版リリースは確認されませんでした。カナリアは <code>v16.6.0-canary.30</code>（2026-12-22 22:09 JST 公開）と <code>v16.6.0-canary.31</code>（2026-12-23 06:08 JST 公開）が公開されています。</p>
+
+<h3>⚛️ React</h3>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は v19.3.1（2026-10-14 09:06 JST 公開）です。</p>
+
+<h3>🐍 Python / Django / Java / Spring Boot / Hono</h3>
+<p>対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+<h3>🔌 Claude API / SDK</h3>
+<p>Claude Code v2.1.354 に伴い、Claude Opus 5.6（<code>claude-opus-5-6</code>、1M コンテキスト、$4/$20 per Mtok）と Claude Sonnet 5.6（<code>claude-sonnet-5-6</code>、1M コンテキスト、$2/$10 per Mtok）が既定モデルとして追加されました。SDK 単体の新規リリースは対象期間内には確認されませんでした。</p>
+
+<p class="empty-notice">Claude 5.6 系モデルの時代が本格的に始まった一日となりましたわ。Claude Code・OpenClaw・Hermes Agent の Canary がいずれも 5.6 対応を揃えております。特に Amazon Bedrock の日本リージョンは 5.6 プロファイル未提供のため従来モデルが使われる点、データ保持要件が必須になった点はご留意くださいませ。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
