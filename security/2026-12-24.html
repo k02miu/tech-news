@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-24 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-24 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>日立「Hitachi Replication Manager」- OSコマンドインジェクション・認証欠如など9件、8件が Critical <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Hitachi Replication Manager（Windows版）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-140454（OSコマンドインジェクション）／CVE-2026-140457（重要な機能における認証の欠如）／CVE-2026-140455・140456（バッファオーバーフロー）、ほかパストラバーサル2件・ファイル名の外部制御3件で計9件</td></tr>
+<tr><th>深刻度</th><td>CVSSv3.1 9.8 が6件、残り3件が 9.4／9.1／7.5（8件が Critical 相当、1件が High）</td></tr>
+<tr><th>公開日</th><td>日立製作所アドバイザリ 2026-12-22（Security NEXT 2026/12/23）</td></tr>
+<tr><th>対策</th><td>修正版「Hitachi Replication Manager 9.0.3-00」へ更新</td></tr>
+</table>
+<ul>
+<li>ストレージ間のデータ複製時に運用管理機能を提供するソフトウェア。OSコマンドインジェクションや認証欠如、バッファオーバーフロー、パストラバーサル、ファイル名の外部制御など9件の脆弱性が公表されましたの。</li>
+<li>CVSSv3.1 のベーススコアは6件が 9.8、残る3件が 9.4／9.1／7.5 で、8件が「クリティカル（Critical）」相当ですわ。</li>
+</ul>
+
+<h3>EC-CUBE 3系 - 代替パス／チャネルを用いた認証回避で管理画面を無認証操作（JVN#03446866） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>EC-CUBE 3系（3.0.2 〜 3.0.18-p7）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-154041（CWE-288 代替パスまたはチャネルを使用した認証回避）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 基本値 8.3／CVSSv3.0 基本値 6.5</td></tr>
+<tr><th>公開日</th><td>JVN 公開日 2026/12/23</td></tr>
+<tr><th>対策</th><td>開発者が提供する修正ファイルを適用</td></tr>
+</table>
+<ul>
+<li>遠隔の第三者によって認証なしで管理画面の機能を操作され、データを閲覧されたり改ざんされたりするおそれがあります。</li>
+<li>開発者が JPCERT/CC に報告し、同時期に情報セキュリティ早期警戒パートナーシップに基づき株式会社パソナ 山田正樹氏が IPA に報告されました。</li>
+</ul>
+
+<h3>GROWI - OpenTelemetry トレースの匿名化不備でユーザーの機微情報が漏えい（JVN#29322985） <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>GROWI v7.2.9 〜 v8.0.12</td></tr>
+<tr><th>CVE</th><td>CVE-2026-155469（CWE-200 情報漏えい）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 基本値 6.9／CVSSv3.0 基本値 5.3</td></tr>
+<tr><th>公開日</th><td>JVN 公開日 2026/12/23</td></tr>
+<tr><th>対策</th><td>GROWI v8.0.13 へアップデート</td></tr>
+</table>
+<ul>
+<li>OpenTelemetry のトレースに記録する情報を匿名化する機能に不備があり、トレース情報からユーザーの機微な情報が漏えいする可能性があります。</li>
+</ul>
+
+<h3>キーエンス「Safety Device Configurator」- XML外部エンティティ参照（XXE）の不適切な制限（JVNVU#92853521） <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Safety Device Configurator Ver.3.5.2.1 およびそれ以前</td></tr>
+<tr><th>CVE</th><td>CVE-2026-156479（CWE-611 XML外部エンティティ参照の不適切な制限）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 基本値 6.7／CVSSv3.1 基本値 5.5</td></tr>
+<tr><th>公開日</th><td>JVN 公開日 2026/12/23</td></tr>
+<tr><th>対策</th><td>Ver.3.5.3.0 以降へアップデート。信頼できない設定ファイルを開かない</td></tr>
+</table>
+<ul>
+<li>攻撃者によって細工された設定ファイルを利用者が開くことで、当該製品がインストールされたシステムにある機微な情報が漏えいするおそれがあります。</li>
+<li>報告者は Michael Heinzl 氏ですわ。</li>
+</ul>
+
+<h3>WordPress用プラグイン「Ninja Forms」- 未認証で非公開情報の取得・メール内容の改ざん（JVN#15964389） <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Ninja Forms v3.15.7 より前のバージョン</td></tr>
+<tr><th>CVE</th><td>CVE-2026-154833（CWE-1336 テンプレートエンジンによる特殊要素の不適切な無害化）／CVE-2026-154834（CWE-116 出力に対する不適切なエスケープ処理）</td></tr>
+<tr><th>深刻度</th><td>いずれも CVSSv4.0 基本値 6.9／CVSSv3.0 基本値 5.3</td></tr>
+<tr><th>公開日</th><td>JVN 公開日 2026/12/23</td></tr>
+<tr><th>対策</th><td>最新版へアップデート</td></tr>
+</table>
+<ul>
+<li>CVE-2026-154833 では未認証の攻撃者により、本来参照権限のない管理者メールアドレスや非公開投稿の情報などが取得されます。</li>
+<li>CVE-2026-154834 では未認証の攻撃者により、当該サイトから送信されるメールの内容が改ざんされるおそれがあります。報告者は三井物産セキュアディレクション株式会社 佐藤元氏ですわ。</li>
+</ul>
+
+<h3>Samba 4.25.4 - svcctl の域外メモリ読み取りと 64bit AD DC の LDAP ヒープBOF <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Samba（Samba 4.25.4 で修正）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-125632（svcctl の域外メモリ読み取り）／CVE-2026-135113（64bit AD DC の LDAP サーバのヒープオーバーフロー）</td></tr>
+<tr><th>深刻度</th><td>既定設定で認証不要（CVE-2026-125632）。ドメイン乗っ取りや root 権限のコード実行につながるおそれ</td></tr>
+<tr><th>公開日</th><td>Samba 公開 2026-12-17（Security NEXT 2026/12/23）</td></tr>
+<tr><th>対策</th><td>Samba 4.25.4 へアップデート（同月10日の4件とは別の15件を修正）</td></tr>
+</table>
+<ul>
+<li>Windows のサービス管理機能に対応する RPC サービス「svcctl」に域外メモリ読み取りがあり、既定設定では認証不要でパスワードのハッシュ値や SMB のセッションキーなどを取得されるおそれがあります。Active Directory ドメインコントローラではドメイン乗っ取りに至る可能性がありますわ。</li>
+</ul>
+
+<h3>Apple「macOS Golden Gate 27.3.1」「Safari」- BoringSSL の証明書検証不備と WebKit の IP 漏えい <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>macOS Golden Gate 27.3.1／Safari</td></tr>
+<tr><th>CVE</th><td>CVE-2026-114015（BoringSSL の証明書検証不備）／CVE-2026-145443（WebKit の情報漏えい）</td></tr>
+<tr><th>深刻度</th><td>CVSSv3.1 8.1（High 相当）／6.5（Medium 相当）</td></tr>
+<tr><th>公開日</th><td>Apple 公開 2026-12-21（現地時間、Security NEXT 2026/12/23）</td></tr>
+<tr><th>対策</th><td>macOS 27.3.1／Safari の更新版へアップデート</td></tr>
+</table>
+<ul>
+<li>CVE-2026-114015 は暗号化通信ライブラリ BoringSSL の証明書検証処理の不備で、ネットワーク上で有利な位置を確保した第三者に通信を傍受されるおそれがあります。</li>
+<li>CVE-2026-145443 は WebKit の情報漏えいで、「プライベートリレー」を有効にしていてもアクセス先のウェブサイトに利用者の IP アドレスを把握される可能性があります。</li>
+</ul>
+
+<h3>NVIDIA「Dynamo」- 信頼できないデータのデシリアライズなど13件、認証欠如・サプライチェーン経由のインジェクションも <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>NVIDIA Dynamo（AI推論処理用の分散型フレームワーク）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-67467（信頼できないデータのデシリアライズ）／CVE-2026-67470（Dynamo ModelExpress の認証欠如）／CVE-2026-67463（サードパーティのワークフローアクション参照に起因するコードインジェクション）、計13件</td></tr>
+<tr><th>深刻度</th><td>CVE-2026-67467 は CVSSv3.1 9.8（Critical）、5件が High</td></tr>
+<tr><th>公開日</th><td>NVIDIA アドバイザリ 2026-12-22（Security NEXT 2026/12/23）</td></tr>
+<tr><th>対策</th><td>2026年10月〜11月に提供されたアップデートを適用</td></tr>
+</table>
+<ul>
+<li>CVE-2026-67467 は認証を必要とせず、ネットワーク経由でコードを実行されデータ改ざん・サービス妨害・情報漏えいに至るおそれがあります。</li>
+<li>CVE-2026-67463 はサプライチェーン経由のコードインジェクションで、ワークフロー定義の参照方法に起因します。</li>
+</ul>
+
+<h3>OpenClaw 2026.12.21-beta.2 - 承認前の権限再確認や GitHub 公開先の限定 <span class="badge-medium">Update</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>OpenClaw 2026.12.21-beta.2（pre-release、2026-12-23 公開）</td></tr>
+<tr><th>区分</th><td>セキュリティ関連の修正・強化を含むアップデート</td></tr>
+<tr><th>公開日</th><td>2026-12-23</td></tr>
+<tr><th>対策</th><td>最新の beta へ更新（安定版の適用は検証のうえで）</td></tr>
+</table>
+<ul>
+<li>委譲された呼び出し元の権限を承認前に再確認し、セッション間に保留中のメッセージがあっても権限が取り消されていれば通さないようになりました。</li>
+<li>Gateway が GitHub への公開を、意図した HTTPS の宛先に限定するようになりました。</li>
+<li>プラグイン／skill の強制インストールが、元のソースフォルダやアーカイブ（それらへのリンクを含む）を削除してしまう場合は置換前に停止します（#226020 関連）。</li>
+<li>未監視コマンドがプロンプト無効時に deny のフォールバックを尊重し、引用されたテキストが不要な承認プロンプトを誘発しないよう修正。キャンセルされたコマンドはノード再接続後もキャンセルのままで、ACP はキャンセルされた権限要求を一度だけ拒否します。</li>
+</ul>
+
+<h3>Hermes Agent v1.1.0 - ツール単位の allow／ask／deny とプラグイン更新の承認制 <span class="badge-medium">Update</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Hermes Agent v1.1.0（安定版、2026-12-23 公開）</td></tr>
+<tr><th>区分</th><td>セキュリティ特化ではないが、権限・承認・プラグイン更新に関する強化を含む</td></tr>
+<tr><th>公開日</th><td>2026-12-23</td></tr>
+<tr><th>対策</th><td>About &amp; Updates 等から v1.1.0 へ更新</td></tr>
+</table>
+<ul>
+<li>任意のツールについて allow／ask／deny を、受信者やアクション単位まで細かく設定できるようになりました。あらかじめ承認済みの操作のみを実行させ、スキップした操作を一覧表示するチャットモードも追加されています。</li>
+<li>プラグインの自動更新は安全なもののみを日次で適用し、追加の権限を要する更新は利用者の承認を待ちます（公式プラグインは例外、<code>hermes plugins auto-update off</code> で無効化可）。</li>
+<li>リモート／Cloud のエージェントが手元のコンピュータに最初に触れようとした際には確認カードが表示され、許可するまで何も実行されません。</li>
+<li>本リリースは v1.0.1〜v1.0.8 のパッチタグをロールアップしたもので、CVE 等の明記はありません。</li>
+</ul>
+
+<h3>Claude Code v2.1.357 - 不具合修正と信頼性向上のみ</h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Claude Code v2.1.357</td></tr>
+<tr><th>区分</th><td>セキュリティに関する記載なし</td></tr>
+<tr><th>公開日</th><td>2026-12-23</td></tr>
+<tr><th>対策</th><td>通常の更新で差し支えありません</td></tr>
+</table>
+<ul>
+<li>v2.1.355／356／357 はいずれも「不具合修正と信頼性向上」のみで、セキュリティに関わる変更の記載はありません。なお v2.1.354 で追加された <code>sandbox.filesystem.ask</code>（サンドボックス内コマンドが開けないパスを許可するまで遮断）は前日の朝刊でお伝えしたとおりですわ。</li>
+</ul>
+
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>ユナイテッドアローズ - 業務システム侵害で顧客約542万人分の個人情報が流出 <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ユナイテッドアローズ（アパレル）</td></tr>
+<tr><th>事象</th><td>業務システムが外部より侵害され、サーバ内の情報が持ち出された</td></tr>
+<tr><th>影響</th><td>オンラインストア管理システムの約267万人分＋分析システムの約411万人分、重複約136万人を除き合計約542万人</td></tr>
+<tr><th>発生</th><td>2026-12-05〜12-06 に侵害（2026-12-23 公表）</td></tr>
+<tr><th>対策</th><td>不正通信の遮断、接続元の制限、関連する認証情報の無効化</td></tr>
+</table>
+<ul>
+<li>管理システムに保存されていた情報には、氏名・住所・電話番号・生年月日・性別・メールアドレス・ハッシュ化されたパスワード・会員番号、およびクレジットカードの名義・有効期限・カード番号の一部が含まれます。</li>
+<li>分析システムからは、識別情報・サイト閲覧履歴・購入履歴・利用端末やOS・ブラウザ・サイト内での操作情報などが窃取されました。</li>
+<li>業務システムを管理している外部事業者から侵害された可能性について報告があり、調査の結果として判明しました。同社は個人情報保護委員会へ報告し、対象顧客へ順次メールで連絡しています。</li>
+</ul>
+
+<h3>NHK - 配信サービス「NHK ONE」への不正アクセス、1,871件の個人情報漏えいと1,937件のパスワード不正再設定 <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>NHK</td></tr>
+<tr><th>事象</th><td>「NHK ONE」のアカウント管理システムへの不正アクセス</td></tr>
+<tr><th>影響</th><td>1,871件のアカウントで個人情報が不正取得、1,937件でパスワードが不正に再設定</td></tr>
+<tr><th>発生</th><td>2026-12-21 深夜から特定 IP アドレスからのアクセスが急増（2026-12-22 公表）</td></tr>
+<tr><th>対策</th><td>パスワード再設定機能とメールアドレス変更機能を一時停止、対象アカウントを削除</td></tr>
+</table>
+<ul>
+<li>漏えいしたのは、登録されている電話番号・メールアドレス・ログインID・お気に入り登録した番組・視聴した番組の URL などです。</li>
+<li>受信料アカウントのシステムにおける侵害や情報流出は確認されておらず、番組のネット配信への影響も確認されていません。復旧時期は未定で、対象者はアカウントを再作成する必要があります。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
