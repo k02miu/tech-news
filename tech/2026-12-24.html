@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-24 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-24 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.356 / v2.1.357</h2>
+<p>対象期間内に 2 件のパッチリリースが公開されました。v2.1.356（2026-12-23 09:11 JST 公開）と v2.1.357（2026-12-23 15:09 JST 公開）はいずれもバグ修正と信頼性向上のみを内容としています。最新バージョンは v2.1.357 です。</p>
+
+<h3>🐛 v2.1.356 — バグ修正・信頼性向上</h3>
+<ul>
+  <li><strong>修正内容</strong>: バグ修正と信頼性の向上（Bug fixes and reliability improvements）。個別の変更点の記載はありません。</li>
+</ul>
+
+<h3>🐛 v2.1.357 — バグ修正・信頼性向上</h3>
+<ul>
+  <li><strong>修正内容</strong>: バグ修正と信頼性の向上（Bug fixes and reliability improvements）。個別の変更点の記載はありません。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-357">Claude Code changelog（v2.1.357）</a> ／ <a href="https://code.claude.com/docs/en/changelog#2-1-356">v2.1.356</a></p>
+
+<h2>🤖 Hermes Agent — v1.1.0「The Marquee Release」</h2>
+<p>2026-12-24 05:36 JST 公開の安定版 v1.1.0 です。v1.0.0 以降の約 9,880 コミット・約 2,250 マージ PR を集約し、v1.0.1〜v1.0.8 のパッチタグをすべて収録しています。あわせて canary.20261223T203905Z-v1.1.0（2026-12-24 06:26 JST 公開・プレリリース）も公開されています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>動画の直接制作</strong>: 人物・製品・場所の写真を渡すと、それらを登場させた動画を生成できます。参照クリップや音声、先頭・末尾フレーム、カメラワーク、最大 6 ショットのストーリーボード、顔写真と音声からのトーキングアバターに対応。既存映像の人物・物体の差し替えやリスタイル、延長も可能です。FAL の動画モデルは 21 種から 49 種に拡大（Seedance 2.6、Muse Video 2、Kling 4.5 Preview、HappyWan など）。<code>hermes tools</code> → Video Generation から有効化します。</li>
+  <li><strong>Hermes Plugin SDK（ベータ）</strong>: Python パッケージ <code>hermes_sdk</code> を提供開始。1 つのデコレータで通常の関数を Hermes のツール化でき、フック・コマンド・チャットプラットフォーム・プロバイダも対象に。プラグインごとの設定とストレージ、オフライン実行用の <code>TestHost</code> も用意され、既存プラグインは引き続き動作します。</li>
+  <li><strong>Computer Use の多段実行</strong>: クリックのたびにモデルへ戻らず、複数のクリック・キー入力を連続して計画し、各コントロールの確認や遅い画面の待機を行います。Linux での比較テストでフリーハンド描画が 337 秒から 132 秒に短縮、事務タスク 3 種で 17% 高速化・API コスト 19% 削減。<code>hermes machines add</code> で SSH マシンを名前付き登録し、1 つのチャットから複数マシンを操作できる機能も追加されました。</li>
+  <li><strong>Voice Chat の応答高速化</strong>: GPT-Live・Grok Voice・Gemini Live・ElevenLabs Realtime に対応し、発話終了から最初の応答までの時間が 8.8〜12.5 秒から 1.2〜2.2 秒に短縮。会話中に調査・コード修正・中断・キャンセルも可能です。</li>
+  <li><strong>コンパクションの待ち時間解消</strong>: 長い会話の要約を事前にバックグラウンド生成し、準備済みであればコンパクションが約 0.1 秒で完了します（既定で有効、<code>/compress</code> も同様）。Codex サインインでは OpenAI 側のコンパクションを使用します。</li>
+  <li><strong>耐障害性とゴール実行</strong>: ネットワーク切断時は最大 6 時間待機して同じリクエストを再開。<code>/goal</code> は 20 ターンから最大 250 ターンまで実行し、止まっていたゴールは返信で再開します。</li>
+  <li><strong>権限のきめ細かな設定</strong>: ツールごとに allow / ask / deny を設定でき、宛先やアクション単位まで指定可能。エージェントごとに Gmail の利用可否を分けるといった制御もできます。</li>
+  <li><strong>デスクトップとプラグイン</strong>: 次の候補文のゴーストテキスト表示（Tab で確定）、過去プロンプトの補完、特定メッセージへの返信、70 エージェント時の切替を約 365ms から約 70ms に改善。プラグインは毎日安全な更新が配信され、権限追加を要する更新は確認待ちとなります（<code>hermes plugins auto-update off</code> で停止）。</li>
+  <li><strong>新モデル</strong>: Claude Opus 5.6・Sonnet 5.6、Gemini Helium、音声・映像を直接扱う GPT-6.3 Astra、16GB GPU 向けローカルモデル Inkling 2 Mini を追加しました。</li>
+</ul>
+
+<h3>⚠️ 注意すべき変更点</h3>
+<ul>
+  <li><strong>スキル取得元の変更</strong>: skills.sh と ClawHub からの検索・インストール・更新を廃止しました。既存の導入済みスキルは動作しますが更新されません。GitHub 経由の <code>hermes skills install owner/repo/path-to-skill</code> を使用します。</li>
+  <li><strong>既定動作の変更</strong>: スケジュールジョブの提案が既定で有効（<code>cron.proactive: false</code> で無効）、Linux / macOS のエージェントコマンドは低い CPU 優先度で実行、言語サーバはオフにリセット（<code>hermes config set lsp.enabled true</code> で復帰）、次プロンプト候補の表示が既定で有効です。</li>
+  <li><strong>認証情報の扱い</strong>: ターミナルコマンドから Hermes・プラグイン・MCP ヘッダのシークレットが見えなくなりました。プラグイン用の変数は <code>terminal.env_passthrough</code> で許可します。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0">Hermes Agent v1.1.0 リリースノート</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.19 / v2026.12.21-beta.2</h2>
+<p>対象期間内に安定版 v2026.12.19（2026-12-24 08:44 JST 公開）とプレリリース v2026.12.21-beta.2（2026-12-23 23:11 JST 公開）が公開されました。公開時刻が最も新しいのは v2026.12.19 です。</p>
+
+<h3>🔧 v2026.12.19（2026-12-24 08:44 JST 公開）</h3>
+<ul>
+  <li><strong>ロールバック時のチャット保持</strong>: アップグレードがロールバックしても、再試行に必要なチャットファイルを破棄せず保持します。</li>
+  <li><strong>Gateway 再起動後の処理順</strong>: 新しいチャットメッセージを即座に保存し、コマンドやサブエージェントの結果の待ち行列より先に実行できるようになりました。</li>
+  <li><strong>キューとコンパクション</strong>: 再起動後も送信待ちメッセージが順序どおり届くようになり、非常に長い会話でもコールスタック上限に達せずコンパクションが完了します。</li>
+  <li><strong>モデルのフォールバック</strong>: 応答途中でモデルが無反応になった場合、代替モデルが会話を引き継いで回答を完成させます。</li>
+  <li><strong>メモリ検索</strong>: 短い語（中国語を含む）でも検索でき、2 つの検索語に一致する項目を 1 つの稀な語より上位に並べます。</li>
+  <li><strong>NFS 対応</strong>: データを NFS 上に置いた起動が可能になり、Doctor は修復前に復旧コピーを保存します。</li>
+  <li><strong>その他の変更</strong>: 同梱の Codex CLI / ACP を Codex 0.180.0 に更新、<code>omp pass</code>（Stencil Cloud）の接続と使用量確認、OpenAI カタログへの <code>openai/gpt-6.2-cyber</code> 追加、Kimi Code の Kimi K3.2 Flash 対応などがあります。</li>
+</ul>
+
+<h3>🔧 v2026.12.21-beta.2（2026-12-23 23:11 JST 公開・プレリリース）</h3>
+<ul>
+  <li><strong>設定ファイルの保護</strong>: <code>openclaw.json</code> の編集がファイル縮小時にある古いコピーで上書きされる問題を修正しました。</li>
+  <li><strong>旧チャットの保持</strong>: 失敗したアップグレードがロールバックした際、DB に存在しないアーカイブ済みチャットを自動更新のクリーンアップが保持するようになりました。</li>
+  <li><strong>実行順とモデル切替</strong>: 再起動後は受信メッセージを即時保存し待機中のユーザーメッセージを先に処理、モデル切替も確定後にすぐ送信できるようになりました。</li>
+  <li><strong>その他</strong>: <code>openclaw models status --check</code> が既定モデル未設定時にエラー終了、Claude Code がサンドボックス外で動作している場合の表示などが加わりました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.19">OpenClaw v2026.12.19 リリースノート</a></p>
+
+<h2>🐋 Orca — v1.4.320 / v1.4.321</h2>
+<p>対象期間内に安定版 2 件が公開されました。v1.4.320（2026-12-23 12:52 JST 公開）と v1.4.321（2026-12-23 20:59 JST 公開）で、最新版は v1.4.321 です。なお Orca Mobile iOS symbols v0.0.83（2026-12-24 06:18 JST 公開・プレリリース）も公開されています。</p>
+
+<h3>🔧 v1.4.320（2026-12-23 12:52 JST 公開）</h3>
+<ul>
+  <li><strong>サイドバーセクションのカスタマイズ</strong>: <strong>Projects</strong>・<strong>Bots</strong>・<strong>Threads</strong>（実験的、既定オフ）を Settings → Appearance で表示・非表示にでき、最低 1 つは表示する必要があります。</li>
+  <li><strong>ターミナルペインのタブ間ドラッグ</strong>: タブ唯一のペインも含め、アイコンや中央のつまみから別ターミナルタブへドラッグでき、セッション・チャット・下書きが引き継がれます。</li>
+  <li><strong>アカウント切替の継続実行</strong>: Auto-switch（ベータ）を有効にすると、ホストアカウントを切り替えても利用上限のチャットやターミナルをその場で継続できます。</li>
+  <li><strong>ズームとボット改善</strong>: ブラウザタブ・HTML プレビューのピンチズーム、Items でのボットの実況表示、グループチャットの <code>/compact</code>、Telegram / Discord / Feishu・Lark でのスレッド退出に対応。</li>
+  <li><strong>モバイル（オーバー・ジ・エア）</strong>: ストリーミング応答のフェード表示、送信メッセージの上部ピン留め、Tasks が GitHub・Linear・Jira・GitLab 横断で自分の項目を表示。</li>
+</ul>
+
+<h3>🔧 v1.4.321（2026-12-23 20:59 JST 公開）</h3>
+<ul>
+  <li><strong>ボットのサイドチャットを CLI から閉じる</strong>: <code>orca bot chats close &lt;chat-id&gt;...</code> で最大 100 件のサイドチャットを一括で閉じられます。使用中のチャットは開いたまま履歴も保持され、<code>orca bot chats open &lt;chat-id&gt;</code> で再表示できます。デスクトップとスマホのチャット一覧は開いているものの優先順に並び替わります。</li>
+  <li><strong>ワーカー行のエージェントロゴ</strong>: サイドバーのアシスタント配下のワーカーに、実行中のエージェント（Claude、Codex、Antigravity など）のロゴが名前の前に表示されます。</li>
+  <li><strong>バグ修正</strong>: 折りたたんだアシスタント行に <strong>Needs you</strong>・<strong>Working</strong>・時刻を表示し、失敗したワーカーは自力行で示されます。detached HEAD のツールチップは 1 行になりました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.321">Orca v1.4.321 リリースノート</a></p>
+
+<h2>🔧 その他のトピック</h2>
+
+<h3>☁️ Google Cloud — 2026-12-23 付の主な更新</h3>
+<ul>
+  <li><strong>Cloud Data Fusion 6.11.2</strong>: GA となり、重大なセキュリティ脆弱性を修正しました。アップグレード前に実行中のパイプラインを停止し、スケジュールと上流トリガーを無効化する必要があります。</li>
+  <li><strong>Gemini Helium for cyber</strong>: <code>gemini-helium-cyber-permissive</code> が GA となりました。高ボリュームの防御的セキュリティ業務向けモデルで、Fairwind Program の許可リスト経由で global / us エンドポイントのみ提供されます。</li>
+  <li><strong>Cluster Toolkit v1.111.0</strong>: gprov libfabric プロバイダを追加し、負荷とノード数に応じた RDMA トランスポートの自動選択が可能になりました。</li>
+  <li><strong>Cloud SDK 596.0.2</strong>: nomos 1.26.1-rc.1、cbt 1.25.14、cloud-sql-proxy 2.28.4、spanner-migration-tool 4.0.11 などを更新しました。</li>
+  <li><strong>Apigee hybrid v1.17.9</strong>: パッチリリースが公開されました（Helm chart 経由のアップグレードでイメージも更新されます）。</li>
+  <li><strong>Google Kubernetes Engine</strong>: Ubuntu ノードかつ GKE 1.38.0-gke.6567002 以降で standby capacity buffers が正しく動作しない既知の問題が案内されています。修正までは GKE 1.37、Container-Optimized OS、または active capacity buffers の利用が推奨されます。</li>
+  <li><strong>Google SecOps</strong>: TemplateEngine 27.0 で Jinja2 のサンドボックス実行が導入され、HTTP Rest API / HTTP V2 インテグレーションには SSRF 対策が追加されました。</li>
+</ul>
+
+<h3>☁️ AWS</h3>
+<p>公式の What's New フィードの取得に失敗いたしましたため、対象期間内の新着は確認できませんでした。次回の実行で改めて確認いたします。</p>
+
+<h3>☁️ Azure</h3>
+<p>対象期間内に新規のアップデートは確認されませんでした。最新のエントリは 2026-12-22 02:59 JST 公開の「Generally Available: Vector data type support in mssql-python」です。</p>
+
+<h3>⚡ Next.js</h3>
+<p>対象期間内に安定版リリースは確認されませんでした。最新の安定版は v16.5.3（2026-12-17 23:03 JST 公開）です。カナリアは <code>v16.6.0-canary.32</code>（2026-12-23 17:09 JST 公開）から <code>v16.6.0-canary.34</code>（2026-12-24 03:15 JST 公開）が公開されています。</p>
+
+<h3>⚛️ React</h3>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は v19.3.1（2026-10-14 09:06 JST 公開）です。</p>
+
+<h3>🐍 Python / Django / Java / Spring Boot / Hono</h3>
+<p>対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+<h3>🔌 Claude API / SDK</h3>
+<p>SDK 単体の新規リリースは対象期間内には確認されませんでした。Claude Code は v2.1.356 / v2.1.357 のパッチ 2 件が公開されたのみです。</p>
+
+<p class="empty-notice">Hermes Agent の v1.1.0「The Marquee Release」が到着した一日となりましたわ。動画制作・Plugin SDK・Computer Use の効率化と、v1.0.0 以降の約 2,250 PR をひとつに束ねた大規模な版です。ただし skills.sh / ClawHub の取得元廃止や既定動作の変更が含まれますので、更新前に注意点をご一読いただくのがよろしいでしょう。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
