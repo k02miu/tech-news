@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-25 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-25 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>Apache Commons Lang 3.21.0／3.22.0 未満 - LocaleUtils・DurationFormatUtils のリソース枯渇と ExceptionUtils の出力不備（Java） <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Apache Commons Lang（Java ライブラリ）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-159123（制御されない再帰・LocaleUtils）／CVE-2026-159125（制御されないリソース消費・DurationFormatUtils.formatPeriod）／CVE-2026-159126（内部特殊要素の中和不備・ExceptionUtils.getRootCauseStackTrace）</td></tr>
+<tr><th>深刻度</th><td>NVD では CVSS 未採番。いずれも DoS（メモリ・CPU・ルックアップ時間の枯渇）およびスタックトレース出力の偽装に関わる</td></tr>
+<tr><th>公開日</th><td>NVD 登録 2026-12-24 14:19 UTC（JST 23:19、Apache Software Foundation 採番）</td></tr>
+<tr><th>対策</th><td>CVE-2026-159123／159125 は 3.21.0、CVE-2026-159126 は 3.22.0 以降へ更新</td></tr>
+</table>
+<ul>
+<li>多くの Java アプリケーション・フレームワークが依存する基盤ライブラリですわ。細工した入力により無限に近い再帰や将来日付の期間計算でリソースを枯渇させられ、DoS に至るおそれがあります。</li>
+<li>CVE-2026-159126 は、例外メッセージに影響を与えられる攻撃者がスタックトレースのフレームを偽装・脱落させられる問題です。Apache は 3.21.0／3.22.0 への更新を推奨しております。</li>
+</ul>
+
+<h3>Open WebUI 0.13.x - 端末プレビュープロキシのパス正規化不備ほか多数（CVE-2026-154786、CVSSv4.0 9.6 Critical） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Open WebUI（セルフホスト型 AI チャットプラットフォーム、Python）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-154786（9.6）のほか、CVE-2026-154691（8.1）／154784（7.6）／154674・154797・154698・154783 ほか計40件超</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 9.6 を筆頭に 8.1／7.6／6.8〜3.1。権限昇格・情報漏えい・SSRF・XSS・DoS など</td></tr>
+<tr><th>公開日</th><td>NVD 登録 2026-12-24 01:18〜14:19 UTC（JST 10:18〜23:19）</td></tr>
+<tr><th>対策</th><td>0.13.5／0.14.0 などの修正版へ更新（CVE により修正版が異なる）</td></tr>
+</table>
+<ul>
+<li>CVE-2026-154786 は Browser タブの端末プレビュープロキシがページパスの正規化をプレビューセッション付与後に行うため、アクセス制御を回避されるおそれがあります（9.6）。</li>
+<li>ほかにも、trusted-header サインインの資格情報取扱い、カレンダー・メモ・チャット系ツールの認可不備、共有フォルダ更新の検証漏れ、リモート文書取得の SSRF などが一括で修正されました。自己ホストの AI 基盤は外部公開せず、更新を強く推奨いたしますわ。</li>
+</ul>
+
+<h3>esm.sh - パッケージ解決のディレクトリ外参照と資格情報漏えい（CVE-2026-102883 9.2／CVE-2026-102545 8.6、web） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>esm.sh（ビルド不要の Web 向け CDN、セルフホスト可能）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-102883（9.2）／CVE-2026-102545（8.6）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 9.2／8.6</td></tr>
+<tr><th>公開日</th><td>NVD 登録 2026-12-24 01:18 UTC（JST 10:18）</td></tr>
+<tr><th>対策</th><td>138 以降へ更新</td></tr>
+</table>
+<ul>
+<li>悪意ある npm パッケージをビルドする際、JSON モジュールリゾルバが未検証のパッケージエントリパスでパッケージディレクトリ外を読み取ります（9.2）。</li>
+<li>プライベート npm レジストリの資格情報を構成したセルフホスト構成では、攻撃者が制御するパッケージメタデータ経由で資格情報を漏えいさせられるおそれがあります（8.6）。フロントエンド開発で多用される CDN ですのでご注意を。</li>
+</ul>
+
+<h3>Joomla 拡張「JoomCCK」1.0〜6.4.8 - 未認証のリモートコード実行ほか4件（CVE-2026-155576 9.2、CVE-2026-155579 8.7、CVE-2026-155578 8.3、CVE-2026-155577 5.3） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Joomla Extension「JoomCCK」（joomcoder.com）1.0〜6.4.8</td></tr>
+<tr><th>CVE</th><td>CVE-2026-155576（9.2 未認証RCE）／CVE-2026-155579（8.7 任意ファイルダウンロード）／CVE-2026-155578（8.3 任意ファイル削除）／CVE-2026-155577（5.3 格納型XSS）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 9.2・8.7・8.3・5.3</td></tr>
+<tr><th>公開日</th><td>NVD 登録 2026-12-24（JST）</td></tr>
+<tr><th>対策</th><td>開発者が提供する修正版へ更新</td></tr>
+</table>
+<ul>
+<li>レコード複製処理がアップロードフィールドのファイル名をアクセスチェック前に処理するため、未認証の攻撃者が任意の PHP コードを実行できるおそれがあります。</li>
+<li>ほか、動画・画像フィールドを介した任意ファイルのダウンロード・削除と未認証の格納型 XSS も含まれます。Joomla サイトを運用されている場合は早急な更新を。</li>
+</ul>
+
+<h3>node-git-lib（npm）1.6.0 以下 - add() の引数連結による OS コマンドインジェクション（CVE-2020-37295、CVSSv4.0 9.8 Critical） <span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>node-git-lib（npm パッケージ）1.6.0 以下</td></tr>
+<tr><th>CVE</th><td>CVE-2020-37295（OS コマンドインジェクション）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 9.8 Critical</td></tr>
+<tr><th>公開日</th><td>NVD 登録 2026-12-24 14:19 UTC（JST 23:19）</td></tr>
+<tr><th>対策</th><td>出典に修正版の記載なし。add() に外部入力が到達しないよう実装側で確認</td></tr>
+</table>
+<ul>
+<li>git.js の add() が files 引数をサニタイズせず git add コマンドへ連結するため、引数を制御できる攻撃者がセミコロン等のシェルメタ文字を注入してコマンドを実行できます。</li>
+<li>古い CVE 番号ながら NVD への登録は今回ですわ。依存に含まれていないか確認いたしましょう。</li>
+</ul>
+
+<h3>GoClaw 3.15.0-beta.44〜beta.362 - 認可バイパスと過剰な権限割当（CVE-2026-159132／159133、各 8.1 High） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>GoClaw（セルフホスト型 AI エージェント制御基盤）3.15.0-beta.44〜beta.362</td></tr>
+<tr><th>CVE</th><td>CVE-2026-159132（認可バイパス）／CVE-2026-159133（RoleFromTenantRole() の権限管理不備）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 いずれも 8.1</td></tr>
+<tr><th>公開日</th><td>NVD 登録 2026-12-24 00:19 UTC（JST 09:19）</td></tr>
+<tr><th>対策</th><td>修正版へ更新（出典に明記なし）</td></tr>
+</table>
+<ul>
+<li>ペアリング済みブラウザの保持者が任意の user_id を送ることで他ユーザーになりすませます（WebSocket 再接続時や X-GoClaw-User ヘッダ経由）。</li>
+<li>RoleFromTenantRole() がテナントオーナーを管理者相当へ対応付ける権限管理不備もあります。claw 系エージェント基盤を自己ホストしている場合は権限設定をご確認くださいまし。</li>
+</ul>
+
+<h3>n8n - NVIDIA／Azure AI Foundry 等のノードで内部ヘッダ除去漏れによる情報漏えい（CVE-2026-159204、CVSSv4.0 6.5 Medium） <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>n8n 2.22.0〜2.50.19 未満、3.x〜3.7.5 未満、3.8.0〜3.8.1 未満</td></tr>
+<tr><th>CVE</th><td>CVE-2026-159204（情報漏えい）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 6.5</td></tr>
+<tr><th>公開日</th><td>NVD 登録 2026-12-24 02:18 UTC（JST 11:18）</td></tr>
+<tr><th>対策</th><td>2.50.19／3.7.5／3.8.1 以降へ更新</td></tr>
+</table>
+<ul>
+<li>NVIDIA・Azure AI Foundry・Custom Endpoint・Custom Model Endpoint の各ノードが withoutHostEnvHeaders と getOpenAiClientCredentials の検査を省略するため、内部ヘッダや資格情報が露出するおそれがあります。</li>
+</ul>
+
+<h3>JVN#57662308 - スマートフォンアプリ「ASTEMPO SMART plus」および「ポニークリーニング」に認証情報の不十分な保護（CVE-2026-149253、CVSSv4.0 5.1） <span class="badge-low">Low</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>「ASTEMPO SMART plus」（デジジャパン）／Android・iOS アプリ「ポニークリーニング」v10.0.1 およびそれ以前</td></tr>
+<tr><th>CVE</th><td>CVE-2026-149253（CWE-522 認証情報の不十分な保護）</td></tr>
+<tr><th>深刻度</th><td>CVSSv4.0 基本値 5.1／CVSSv3.0 基本値 4.6</td></tr>
+<tr><th>公開日</th><td>JVN 公開日 2026/12/24 12:00</td></tr>
+<tr><th>対策</th><td>開発者が提供する情報に基づき最新版へアップデート</td></tr>
+</table>
+<ul>
+<li>アプリ内に保存されたユーザーの認証情報が取得されるおそれがあります。報告者は三井物産セキュアディレクションの金子俊介氏です。</li>
+</ul>
+
+<h3>Movable Type JVN#87281170 更新 - CVE-2026-139968 の悪用確認を追記（2026-12-24 15:30） <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Movable Type 9.3.2 以下ほか（既報）</td></tr>
+<tr><th>CVE</th><td>CVE-2026-139968（コードインジェクション、CVSSv4.0 9.3／CVSSv3.0 9.8）／CVE-2026-144980（情報漏えい、8.7）／CVE-2026-150519（6.9）／CVE-2026-154040（6.9）</td></tr>
+<tr><th>深刻度</th><td>最大 CVSSv4.0 9.3（緊急）</td></tr>
+<tr><th>公開日</th><td>JVN 更新 2026/12/24 15:30（当初公開 2026/12/22）</td></tr>
+<tr><th>対策</th><td>9.3.3／9.0.13／8.8.9（Premium は 2.21）へ更新</td></tr>
+</table>
+<ul>
+<li>JVN が 12-24 に詳細情報を更新し、CVE-2026-139968（未認証で任意の Perl コード実行）の悪用情報を追記いたしました。いまだ未適用の環境は早急な更新を推奨いたしますわ。</li>
+</ul>
+
+<h3>OpenClaw - 2026.12.19／2026.12.20／2026.12.21-beta.3 を相次いで公開、承認・権限まわりを強化 <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>OpenClaw（エージェント基盤）</td></tr>
+<tr><th>内容</th><td>2026.12.21-beta.3（12-24 18:58 JST）／2026.12.19（12-24 19:26 JST、295 commits）／2026.12.20（12-25 00:09 JST、156 PR）</td></tr>
+<tr><th>深刻度</th><td>CVE 記載なし。セキュリティ・プライバシー強化を含む</td></tr>
+<tr><th>公開日</th><td>2026-12-24〜12-25（JST）</td></tr>
+<tr><th>対策</th><td>最新版へ更新</td></tr>
+</table>
+<ul>
+<li>「Security and Privacy」節で、シェル承認を実際に実行されるスクリプトと引数に紐付ける変更、制限付きコマンド許可リストが単独代入や算術ループを含むシェル列を自動承認しないよう修正、チャット間で作業が移っても送信者のツール制限を保持、Gateway 再起動をまたいでも読み取り専用リクエストを読み取り専用に保つ、認証オフでの再起動を妨げるネットワーク設定の保存を抑止、ペアリングコードの成功誤報告を抑止、などが含まれます。</li>
+<li>設定リセット時の資格情報保護、保護リスト（エージェントモデル・チャネルアカウント・MCP サーバ・シークレットプロバイダ）の黙示的削除の拒否、無人 Tailscale Funnel 設定でのトークン認証の拒否なども含まれます。</li>
+</ul>
+
+<h3>Hermes Agent v1.1.1（2026-12-24 公開）- モバイルサインイン修正と 45 PR のロールアップ <span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Hermes Agent</td></tr>
+<tr><th>内容</th><td>v1.1.1（2026-12-24 20:49 UTC＝JST 12-25 05:49 公開）、canary.20261224T205128Z-v1.1.1 ほか</td></tr>
+<tr><th>深刻度</th><td>CVE・セキュリティ特化の記載なし（パッチリリース）</td></tr>
+<tr><th>公開日</th><td>2026-12-24〜12-25（JST）</td></tr>
+<tr><th>対策</th><td>最新版へ更新</td></tr>
+</table>
+<ul>
+<li>v1.1.0 の Gateway に対する Hermes Mobile アプリのサインイン不具合（Android はサインイン失敗、iOS は初回トークン期限切れで停止）を修正し、v1.1.0 以降の 45 PR を全チャネルへロールアップしたパッチリリースですわ。</li>
+</ul>
+
+<h3>Claude Code v2.1.358（2026-12-24 公開）- Windows の Git Bash における rm 検出を改善 <span class="badge-low">Low</span></h3>
+<table class="cve-table">
+<tr><th>製品</th><td>Claude Code</td></tr>
+<tr><th>内容</th><td>v2.1.358（2026-12-24 12:55 JST 公開）。v2.1.355〜357 は修正のみ</td></tr>
+<tr><th>深刻度</th><td>セキュリティ特化の脆弱性修正の記載なし</td></tr>
+<tr><th>公開日</th><td>2026-12-24（JST）</td></tr>
+<tr><th>対策</th><td>最新版へ更新</td></tr>
+</table>
+<ul>
+<li>Windows の自動モードが、対象が書き出されていない Git Bash の <code>rm</code>（例: <code>cd out &amp;&amp; rm -rf *</code>）を検出して確認・拒否するよう改善されました。</li>
+</ul>
+
+<hr>
+<p class="empty-notice">Next.js・React・Django・Hono・GCP／AWS／Azure・SpringBoot の各スタックに直接関連する新規セキュリティ情報は、本対象期間では確認されませんでした。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>学研ホールディングス - グループ共通IDサービス「Gakken ID」に不正アクセス、最大262万5,279件流出（2026-12-24 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>学研ホールディングス（子会社 学研プロダクツサポートが運営）</td></tr>
+<tr><th>被害</th><td>最大262万5,279件（未成年者を含む）。氏名・住所・電話番号・生年月日・性別・メールアドレス・Gakken ID ほか、ニックネーム・郵便番号・家族コード・Cookie ID などの管理用コードも流出</td></tr>
+<tr><th>手口</th><td>ポータルサイトのシステム脆弱性を突いた不正アクセス</td></tr>
+<tr><th>公表日</th><td>2026-12-09 流出判明、2026-12-24 公表（Security NEXT 2026/12/24）</td></tr>
+</table>
+<ul>
+<li>同 ID は学研グループ各社のサービスで共用されており、当初は一部サービス利用者の情報流出が確認され、その後の調査で管理用コードの流出も判明いたしました。</li>
+</ul>
+
+<h3>ファンケル - 通信販売サイト「ファンケルオンライン」が侵害、67万712人分の個人情報流出（2026-12-24 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>ファンケル</td></tr>
+<tr><th>被害</th><td>67万712人。氏名・住所・電話番号・生年月日・性別・メールアドレス・顧客番号</td></tr>
+<tr><th>手口</th><td>2026-12-15〜16 に第三者によるアクセス。12-17 に流出判明</td></tr>
+<tr><th>公表日</th><td>2026-12-24（Security NEXT 2026/12/24）</td></tr>
+</table>
+<ul>
+<li>第三者による閲覧を防止する措置を講じ、個人情報保護委員会へ報告済み。対象会員には順次個別連絡を行うとしています。</li>
+</ul>
+
+<h3>サントリーホールディングス／サントリービバレッジ＆フード - 出荷管理システムを含むサーバに不正アクセス、出荷に一時影響（2026-12-24 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>サントリーホールディングス／サントリービバレッジ＆フード</td></tr>
+<tr><th>被害</th><td>物流企業の乗務員約3,000人の氏名・会社名・電話番号、グループ国内37法人の従業員約3万1,000人の氏名・住所・電話番号・生年月日・従業員コードと家族約10万2,000人の氏名・生年月日・一部住所（流出のおそれ）、ダイナック従業員約900人の氏名・住所・電話番号・勤怠（うち8人は生年月日・給与振込口座）</td></tr>
+<tr><th>手口</th><td>2026-12-10 に出荷管理システムを含むサーバで侵害を検知。外部アクセスを遮断し侵入経路を調査</td></tr>
+<tr><th>公表日</th><td>2026-12-24（Security NEXT 2026/12/24）</td></tr>
+</table>
+<ul>
+<li>飲料メーカー大手の出荷管理システムが対象で、出荷にも一時影響が生じました。食品・物流インフラへの攻撃として優先度の高い案件ですわ。</li>
+</ul>
+
+<h3>シヤチハタ - 通販サイト「シヤチハタオフィシャルショップ」が侵害、個人情報流出の可能性（2026-12-24 公表）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>シヤチハタ</td></tr>
+<tr><th>被害</th><td>氏名・住所・電話番号・生年月日・性別・メールアドレス・会員番号・注文情報など（対象範囲・人数は調査中）</td></tr>
+<tr><th>手口</th><td>2026-12-19 に侵害を検知しサイト停止。12-21 に第三者アクセスによる流出の可能性が判明</td></tr>
+<tr><th>公表日</th><td>2026-12-24（Security NEXT 2026/12/24）</td></tr>
+</table>
+<ul>
+<li>二次被害は確認されておらず、影響を受ける顧客を特定し次第すみやかに連絡するとしています。</li>
+</ul>
+
+<h3>アイリスオーヤマ「アイリスプラザ」 - 侵害原因はレビュー投稿機能の脆弱性、最大約875万人に拡大（2026-12-24 調査結果）</h3>
+<table class="cve-table">
+<tr><th>組織</th><td>アイリスオーヤマ／アイリスプラザ</td></tr>
+<tr><th>被害</th><td>退会者を含む会員最大584万4,429人（氏名・住所・電話番号・メールアドレス・性別・生年月日・パスワード等）、非会員の購入者・キャンペーン応募者など最大290万3,544人、ホームセンター「ユニディ」問い合わせ者最大4,579人＝最大約875万人</td></tr>
+<tr><th>手口</th><td>レビュー投稿機能の脆弱性を悪用され、外部クラウドサービス上に不正ファイルが設置された。10-28 に発見</td></tr>
+<tr><th>公表日</th><td>2026-12-24 に調査結果を公表（Security NEXT 2026/12/24）</td></tr>
+</table>
+<ul>
+<li>従来「約770万人」としていた被害規模が、外部協力によるフォレンジック調査の結果「最大約875万人」へ拡大いたしました。EC サイトのレビュー機能など入力系の脆弱性が起点となった点は要注意ですわ。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
