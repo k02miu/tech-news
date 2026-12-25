@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-26 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-26 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>Dell System Update に9件の脆弱性 - 認証なしのコード実行・パストラバーサル（CVE-2026-128955 ほか）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Dell System Update（Linux / Windows のファームウェア・ドライバ・アプリ更新ツール）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-128955／CVE-2026-128953／CVE-2026-128949／128940／128930／128932／128946／152239／128937（計9件）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 2件（9.8／9.0）、<span class="badge-high">High</span> 6件、<span class="badge-medium">Medium</span> 1件</td></tr>
+  <tr><th>影響</th><td>CVE-2026-128955 はスタックベースのバッファオーバーフローでリモートから認証なしに任意コード実行、CVE-2026-128953 はパストラバーサルで認証なしに任意ファイルの読み取り・変更・削除</td></tr>
+  <tr><th>対策</th><td>Dell System Update 2.3.0.2 以降へ更新（Dell アドバイザリ DSA-2026-553）</td></tr>
+</table>
+<p>Dell は現地時間 2026年12月16日にセキュリティアドバイザリを公開し、9件の脆弱性を明らかにした。Security NEXT が 2026/12/25 に報じている。残り7件は整数オーバーフロー、暗号署名の検証不備、バッファオーバーフローなどで、重要度は High 6件・Medium 1件。</p>
+
+<h3>NEC「UNIVERGE SV9100 UC Suite」- 認証手順の重大な欠落で未認証のサーバ掌握（CVE-2026-113346、CVSSv4.0 9.3）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>NEC Platforms「UNIVERGE SV9100 UC Suite」V7.7.3 およびそれ以前</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-113346</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> CVSSv4.0 9.3</td></tr>
+  <tr><th>影響</th><td>認証における重大な手順の欠落により、未認証の第三者にサーバ情報を取得され、任意のプログラムを実行されるおそれ</td></tr>
+  <tr><th>対策</th><td>ベンダー提供の修正版へ更新</td></tr>
+</table>
+
+<h3>WordPress用プラグイン「WP Database Backup」- マルチサイトで下位サイト管理者がネットワーク全体のDBダンプを取得（CVE-2026-155922）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>WordPress用プラグイン「WP Database Backup」7.18未満</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-155922</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span>（NVD では CVSS 未採番）</td></tr>
+  <tr><th>影響</th><td>バックアップ・ダウンロード・復元・削除の各機能が Super Admin に限定されていない。下位サイトの Administrator がネットワーク全体のデータベースダンプ（全ユーザーのパスワードハッシュを含む）をダウンロードでき、全テーブルを削除できる</td></tr>
+  <tr><th>対策</th><td>7.18 以降へ更新</td></tr>
+</table>
+
+<h3>ExpressLRS「ExpressLRS-Configurator」- SSRF と GraphQL API の情報漏えい（CVE-2026-159358／159357）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>ExpressLRS-Configurator 1.8.3 およびそれ以前（修正 1.8.4）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-159358／CVE-2026-159357</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 7.3（CVE-2026-159358）、<span class="badge-medium">Medium</span> 5.3（CVE-2026-159357）</td></tr>
+  <tr><th>影響</th><td>CVE-2026-159358 は AmazonS3 ハンドラのサーバサイドリクエストフォージェリ（SSRF）で遠隔から攻撃可能。CVE-2026-159357 はローカル GraphQL API の logFile リゾルバで引数 numberOfLines を操作すると情報が漏えいする。いずれも攻撃手法は公開済み</td></tr>
+  <tr><th>対策</th><td>1.8.4 へ更新</td></tr>
+</table>
+
+<h3>MeshCentral 1.3.3未満 - getNotes WebSocket ハンドラの認可バイパス（CVE-2026-159710、CVSSv4.0 6.9）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>セルフホスト型遠隔管理基盤 MeshCentral 1.3.3未満</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-159710</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-medium">Medium</span> CVSSv4.0 6.9</td></tr>
+  <tr><th>影響</th><td>「ユーザー管理」権限を持つ遠隔の認証済みユーザーが、対象ユーザーのIDを指定した getNotes 要求により、グループ外のユーザー（全体管理者を含む）のノートを読み取れる。ノートには資格情報など機微情報が含まれるおそれ</td></tr>
+  <tr><th>対策</th><td>1.3.3 以降へ更新</td></tr>
+</table>
+
+<h3>anacron 2.3-46〜2.3-53 - 特定ハッシュ一致で root コード実行される意図的バックドア（CVE-2026-159651、CVSSv3.1 7.0）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>anacron 2.3-46〜2.3-53（Ubuntu 26.10 の 2.3-50ubuntu1 を含む、修正 2.3-53.1）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-159651（CWE-506）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> CVSSv3.1 7.0</td></tr>
+  <tr><th>影響</th><td>Debian パッケージ監査中に発見。特定の SHA-256 ハッシュに一致する 4KB のペイロードを /tmp に置ける攻撃者が root 権限でコードを実行できる。既定の非LTS Linux デスクトップで root として動作。悪用にはローカルアクセスとハッシュ一致内容が必要という緩和要因あり</td></tr>
+  <tr><th>対策</th><td>2.3-53.1 以降へ更新</td></tr>
+</table>
+
+<h3>MongoDB Ops Manager - 管理用バックアップ API が接続資格情報を平文で返す（CVE-2026-159612、CVSSv3.1 7.6）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>MongoDB Ops Manager（修正 8.0.27／9.0.0）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-159612（CWE-200）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> CVSSv3.1 7.6</td></tr>
+  <tr><th>影響</th><td>グローバル読み取り専用ロールを持つユーザーへの API 応答で、バッキングストアの接続用ユーザー名・パスワードがマスクされず平文で返されるおそれ</td></tr>
+  <tr><th>対策</th><td>Ops Manager Server 8.0.27／9.0.0 へ更新</td></tr>
+</table>
+
+<h3>D-Link「DIR-1260」／Linksys「MR7350」- ルータの認証欠如・DoS（CVE-2026-159295／159296）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>D-Link DIR-1260（4.5.0〜4.5.2）、Linksys MR7350（1.1.7.216943）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-159295（CWE-287）／CVE-2026-159296（CWE-400）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 7.3（CVE-2026-159295）、<span class="badge-high">High</span> 7.7（CVE-2026-159296）</td></tr>
+  <tr><th>影響</th><td>DIR-1260 は anweb の cpe_end_point で引数 Password を操作すると認証が欠如。MR7350 は Web サーバ構成ファイルの操作でリソース消費（DoS）。いずれも公開 PoC あり</td></tr>
+  <tr><th>対策</th><td>ベンダー提供の最新ファームウェアへ更新</td></tr>
+</table>
+
+<h3>WordPress用プラグイン群 - SureDash／Webba Booking／Podlove の認可不備・XSS（CVE-2026-159312 ほか）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>SureDash 1.13.7未満、Webba Booking Lite 6.5.15未満、Podlove Podcast Publisher 4.5.11未満 ほか</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-152553／152557／159105／159312／159390／159668／159669／159670 ほか</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-medium">Medium</span> 最大 6.5（格納型XSS）</td></tr>
+  <tr><th>影響</th><td>認可不備、基本XSS、格納型XSS。加えて D-Link DIR-1260 の情報漏えい（CVE-2026-159542）、OpenAirInterface oai-cn5g-nef の解釈競合・NULLポインタ参照（159538〜159540）、ZTE Z80 Ultra の不適切なアクセス制御（CVE-2026-108508）も同時公開</td></tr>
+  <tr><th>対策</th><td>各プラグインの修正版へ更新</td></tr>
+</table>
+
+<h3>JVN#42431444 - Androidアプリ「JPKI利用者ソフト」にブラウザ連携の制限不備（CVE-2026-157056、CVSSv4.0 7.1）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>地方公共団体情報システム機構「JPKI利用者ソフト」ver2.4.0 およびそれ以前（Android）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-157056（CWE-183）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> CVSSv4.0 7.1／CVSSv3.0 6.5</td></tr>
+  <tr><th>影響</th><td>想定外のWebサイトからブラウザ連携機能を利用され、意図しないサイトへ遷移させられて機微な情報が取得されるおそれ</td></tr>
+  <tr><th>対策</th><td>最新版へアップデート</td></tr>
+</table>
+<p>JVN公開日 2026/12/25 12:00。報告者は GMO Flatt Security株式会社 RyotaK 氏。</p>
+
+<h3>JVNVU#92356658 - Sleipnir Mobile for iPhone / iPad に偽アドレスバー表示の脆弱性（CVE-2026-158846、CVSSv4.0 5.1）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Sleipnir Mobile for iPhone / iPad 5.1.1以下、Black Edition 4.16.1以下</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-158846（CWE-451）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-medium">Medium</span> CVSSv4.0 5.1／CVSSv3.0 4.3</td></tr>
+  <tr><th>影響</th><td>細工されたWebページにアクセスするとフィッシング被害にあう可能性</td></tr>
+  <tr><th>対策</th><td>5.2 へアップデート</td></tr>
+</table>
+<p>JVN公開日 2026/12/25 10:00。フェンリル株式会社が修正版を公開。</p>
+
+<h3>OpenClaw 2026.12.24-beta.1 - 権限・承認・プライバシーまわりの強化</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>OpenClaw 2026.12.24-beta.1（pre-release、2026-12-25 公開）</td></tr>
+  <tr><th>CVE</th><td>なし（機能・堅牢化リリース）</td></tr>
+  <tr><th>影響</th><td>読み取り専用リクエストが Gateway 再起動をまたいでも読み取り専用に保たれ、権限を失うと実行中の作業が停止。委譲呼び出し元の権限を承認前に再確認し、承認が取り消されていれば保留メッセージを通さない。プラグイン導入時はエージェントが代行せずインストールカードを提示してレビューさせる。設定置換で隣接エントリを欠落させる変更を拒否し、資格情報を保護</td></tr>
+  <tr><th>対策</th><td>必要に応じて beta を評価</td></tr>
+</table>
+
+<h3>Hermes Agent canary.20261225T064627Z-v1.1.1 - 不具合修正（セキュリティ特化の記載なし）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Hermes Agent canary.20261225T064627Z-v1.1.1（pre-release、2026-12-25 公開）</td></tr>
+  <tr><th>CVE</th><td>なし</td></tr>
+  <tr><th>影響</th><td>Gateway の encode 回収と新規キャプチャの競合修正、Desktop のテーマ・AppImage 更新まわりの修正、長時間会話の読み取り制限。CVE・セキュリティ特化の脆弱性修正の記載なし</td></tr>
+  <tr><th>対策</th><td>stable v1.1.1 を利用</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">Next.js / React / Django / Hono / Spring Boot / GCP / AWS / Azure の各基盤に直接関連する新規セキュリティ情報は本対象期間では確認されませんでした（上記の各言語・基盤に関連するものは個別に掲載）。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>デジタル庁「マイナポータル」関連システムに不正アクセス - 約30万人分の個人情報が漏えいの可能性、マイナンバー約9,000人・口座番号 約1万1,000人</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>デジタル庁（マイナポータル）</td></tr>
+  <tr><th>発生日</th><td>2026-12-19 に電子申請システムで複数エラーを検知、2026-12-25 に漏えい可能性を公表</td></tr>
+  <tr><th>種別</th><td>不正アクセス・個人情報漏えい</td></tr>
+  <tr><th>影響</th><td>自治体への電子申請システム（ぴったりサービス）と「法人設立等ワンストップサービス」の申請データが対象で、約30万人分の氏名・住所など。内訳はマイナンバー約9,000人、申請書記載の口座番号約1万1,000人。メールアドレス・電話番号は集計中。12-25時点で二次被害は未確認</td></tr>
+  <tr><th>対応</th><td>12-19 に両サービスを停止。引っ越し・パスポート・年金等の申請と公金受取口座の登録・変更は停止が継続し、2027年1月の早期復旧を目指す。マイナポータル本体・マイナ保険証・公金受取口座への影響なし</td></tr>
+</table>
+<p>出典: ITmedia NEWS 2026-12-25 15:35（<a href="https://www.itmedia.co.jp/news/article/2612/25/2000004415/" target="_blank" rel="noopener noreferrer">記事</a>）／デジタル庁発表 2026-12-25（<a href="https://www.digital.go.jp/press/20261225_01" target="_blank" rel="noopener noreferrer">プレスリリース</a>）。デジタル庁を装った不審なメール・電話・SMSに注意が呼びかけられている。</p>
+
+<h3>チューリッヒ生命 - システムへの不正アクセスで最大150万件の顧客情報が漏えい</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>チューリッヒ生命保険</td></tr>
+  <tr><th>発生日</th><td>2026-12-21 19時〜22日15時ごろに不正アクセス、2026-12-25 公表</td></tr>
+  <tr><th>種別</th><td>不正アクセス・個人情報漏えい</td></tr>
+  <tr><th>影響</th><td>契約中・解約済み・資料請求者・生命保険募集人が対象で、最大150万件。証券番号、氏名、生年月日、電話番号、住所、メールアドレス、顧客番号、募集人コード等。口座情報・クレカ情報・マイナンバー・健康情報の漏えいは未確認</td></tr>
+  <tr><th>対応</th><td>顧客向け「マイページ/Z-Life」と代理店向け「Z-Navi」を停止しネット経由のアクセスを遮断。インターネット経由の手続きを停止（電話は受付）。保険金・給付金の支払いに影響なし</td></tr>
+</table>
+<p>出典: ITmedia NEWS 2026-12-25 13:15（<a href="https://www.itmedia.co.jp/news/article/2612/25/2000004408/" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>セカンドリテイリング（セカンドストリート） - 通販サイト侵害でクレカ情報5万4,059件（全桁＋セキュリティコード）漏えい</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>セカンドリテイリング（セカンドストリート／ゲオグループ）</td></tr>
+  <tr><th>発生日</th><td>2026-12-21 に不正アクセスを確認、2026-12-25 公表</td></tr>
+  <tr><th>種別</th><td>不正アクセス・クレジットカード情報流出</td></tr>
+  <tr><th>影響</th><td>2026-06-22 〜 12-21 09:10 にECで注文手続き時にクレカ情報と個人情報を入力した顧客 5万4,059件。クレカ番号（全桁）、名義、有効期限、セキュリティコード、メールアドレス、配送先氏名・住所・電話番号など</td></tr>
+  <tr><th>対応</th><td>関連アプリ・Webサービス（セカンドストリートアプリ／オンライン、ゲオアプリ／オンラインストア等）を停止。クレカ再発行費用と見舞金を用意。カード情報がシステムログに6カ月間記録される仕組みで「情報管理が適切ではなかった」と説明</td></tr>
+</table>
+<p>出典: ITmedia NEWS 2026-12-25 12:49（<a href="https://www.itmedia.co.jp/news/article/2612/25/2000004406/" target="_blank" rel="noopener noreferrer">記事</a>）／適時開示（TDnet）。</p>
+
+<h3>JKA 競輪基幹システム「2022VIS」- 一部サーバがサイバー攻撃で侵害、開催・決済に影響、会員の個人情報流出のおそれ</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>公益財団法人 JKA（競輪）</td></tr>
+  <tr><th>発生日</th><td>2026-12-23（決済・振替への影響）、2026-12-25 公表</td></tr>
+  <tr><th>種別</th><td>サイバー攻撃・基幹システム侵害</td></tr>
+  <tr><th>影響</th><td>車両情報システム「2022VIS」の一部サーバが外部からアクセスされ侵害。12-24 の8開催を順延、うち3開催打ち切り・2開催再順延。電話投票にも影響し、みずほ銀行利用者の12-23ミッドナイトレース決済と振替処理が未完。「KEIRIN.JP」CTC会員のうち公式投票サービス利用者の個人情報が流出した可能性</td></tr>
+  <tr><th>対応</th><td>システムベンダーと連携し調査中。公式投票サービスを停止し流出範囲を確認</td></tr>
+</table>
+<p>出典: Security NEXT 2026/12/25（<a href="https://www.security-next.com/194711" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>サードウェーブ（ドスパラ）- サイバー攻撃で26年間分・727万5,328人の顧客情報流出の可能性</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>サードウェーブ（パソコン専門ショップ「ドスパラ」）</td></tr>
+  <tr><th>発生日</th><td>2026-12-18〜19 に侵害、12-21〜23 に痕跡確認、2026-12-25 公表</td></tr>
+  <tr><th>種別</th><td>サイバー攻撃・個人情報流出</td></tr>
+  <tr><th>影響</th><td>2000-06-16 〜 2026-12-19 の会員、見積もり・購入顧客など 727万5,328人の個人情報。第三者がシステム内情報を参照した痕跡を確認</td></tr>
+  <tr><th>対応</th><td>システムを遮断し調査中</td></tr>
+</table>
+<p>出典: Security NEXT 2026/12/25（<a href="https://www.security-next.com/194653" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>名鉄観光サービス - 顧客向けWebシステム侵害、最大約400万件の個人情報流出の可能性</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>名鉄観光サービス</td></tr>
+  <tr><th>発生日</th><td>2026-12-10 に侵害、2026-12-25 公表</td></tr>
+  <tr><th>種別</th><td>不正アクセス・個人情報流出</td></tr>
+  <tr><th>影響</th><td>旅行商品予約や交通・宿泊手配の顧客向けサイトが侵害。最大約400万件を調査対象とし、氏名・住所・連絡先・生年月日・性別・パスポート番号などが含まれる可能性</td></tr>
+  <tr><th>対応</th><td>個人情報保護委員会へ報告。予約・変更等のサービスを停止しネットワークを遮断、外部協力のもと調査中。再開時期未定</td></tr>
+</table>
+<p>出典: Security NEXT 2026/12/25（<a href="https://www.security-next.com/194269" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>B.LEAGUE - 委託先構築の業務システムが不正アクセス、取引先93社・1,169人分の個人情報流出</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>ジャパン・プロフェッショナル・バスケットボールリーグ（B.LEAGUE）</td></tr>
+  <tr><th>発生日</th><td>2026-11-15〜16 に侵入、12-11 に確認、2026-12-25 報</td></tr>
+  <tr><th>種別</th><td>不正アクセス・個人情報流出</td></tr>
+  <tr><th>影響</th><td>委託先が構築した申請関連業務システムの脆弱性を悪用され不正アクセス。クラブ・取引先93社、1,169人分の氏名・メールアドレス・企業名、および申請データ（氏名・住所・電話番号・メールアドレス・企業名・部署名等）が流出</td></tr>
+  <tr><th>対応</th><td>12-14 に個人情報保護委員会へ報告。脆弱性に対策を講じ、安全性確認後に運用再開</td></tr>
+</table>
+<p>出典: Security NEXT 2026/12/25（<a href="https://www.security-next.com/194719" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>ココスジャパン - テイクアウトサイトの一時保管ファイルから情報流出の可能性</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>ココスジャパン（ファミリーレストラン「ココス」）</td></tr>
+  <tr><th>発生日</th><td>2026-12-17 に判明、2026-12-25 報</td></tr>
+  <tr><th>種別</th><td>情報流出（一時保管ファイルへのアクセス）</td></tr>
+  <tr><th>影響</th><td>ハッシュ化されたメールアドレス・電話番号 86万4,127件、カタカナ氏名＋電話番号 28万5,278件（うち6万5,869件はメールアドレスとクレカ番号の一部）。テイクアウト顧客情報を他システムへ連携する一時保管ファイルがアクセスされた</td></tr>
+  <tr><th>対応</th><td>サーバを一時停止しアクセスを遮断、12-18 に安全確認のうえ再開。対象顧客にSMSまたはメールで順次連絡</td></tr>
+</table>
+<p>出典: Security NEXT 2026/12/25（<a href="https://www.security-next.com/194597" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>アニメイト - 通販システム侵害で個人情報を含むファイルが流出</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>アニメイト</td></tr>
+  <tr><th>発生日</th><td>2026-11-17 以降に参照、12-06〜07 に取得確認、2026-12-25 報</td></tr>
+  <tr><th>種別</th><td>不正アクセス・個人情報流出</td></tr>
+  <tr><th>影響</th><td>「アニメイト通販」システムで外部からアクセスできないファイルが参照され、個人情報を含むファイル9件が第三者に取得。2017〜2021年の出荷関連データで顧客6,163件の氏名・住所・電話番号・メールアドレス・購入商品等。従業員の個人情報を含む373件のファイルと元従業員3,710件も流出</td></tr>
+  <tr><th>対応</th><td>対象ファイルへの外部アクセスを遮断。対象顧客・従業員に個別連絡、元従業員はWebで告知</td></tr>
+</table>
+<p>出典: Security NEXT 2026/12/25（<a href="https://www.security-next.com/194060" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>周南市 - 中学校で生徒の個人情報を含む私物USBメモリを紛失</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>山口県周南市</td></tr>
+  <tr><th>発生日</th><td>2026-10-29、2026-12-25 報</td></tr>
+  <tr><th>種別</th><td>個人情報の紛失</td></tr>
+  <tr><th>影響</th><td>市内中学校職員が生徒の氏名・学年・クラス・出席番号と教員氏名など約360人分を保存した私物USBメモリを紛失。行事の写真データ約150件や校内刊行物も含む</td></tr>
+  <tr><th>対応</th><td>全職員で捜索したが未発見。対象生徒へ説明し、保護者に書面配付・説明会を実施</td></tr>
+</table>
+<p>出典: Security NEXT 2026/12/25（<a href="https://www.security-next.com/194287" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>つくば市 - 開示文書の墨塗り処理不備で生活保護費返還対象者308人の氏名が閲覧可能に</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>茨城県つくば市</td></tr>
+  <tr><th>発生日</th><td>2026-11-02 送付、11-26 に指摘、2026-12-25 報</td></tr>
+  <tr><th>種別</th><td>個人情報漏えい（墨塗り不備）</td></tr>
+  <tr><th>影響</th><td>2024〜2025年度に生活保護費の返還を決定した対象者308人分の氏名が記載されたPDFを開示。庁内の定められた手順ではない方法で職員がデータを作成したため墨塗りが不十分</td></tr>
+  <tr><th>対応</th><td>送付データの回収を依頼し、対象者に謝罪</td></tr>
+</table>
+<p>出典: Security NEXT 2026/12/25（<a href="https://www.security-next.com/194724" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
