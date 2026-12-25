@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-25 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-25 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — v2.1.358</h2>
+<p>2026-12-24 15:08 JST 公開のパッチリリース v2.1.358 です。対象期間内に公開されたバージョンはこの 1 件で、最新バージョンも v2.1.358 となります。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Windows の auto mode（Git Bash の <code>rm</code>）</strong>: 削除対象が明示されていない <code>cd out &amp;&amp; rm -rf *</code> のようなコマンドについて、確認を求める・拒否するのではなく、適切に判定できるよう改善されました。</li>
+</ul>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog#2-1-358">Claude Code changelog（v2.1.358）</a></p>
+
+<h2>🤖 Hermes Agent — v1.1.1</h2>
+<p>2026-12-25 05:49 JST 公開のパッチリリース v1.1.1 です。あわせてプレリリース canary.20261224T205128Z-v1.1.1（2026-12-25 06:26 JST 公開）も公開されています。</p>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>モバイルアプリのサインイン修正</strong>: v1.1.0 ゲートウェイで、Android はサインイン時に失敗し、iOS は最初のアクセストークン失効後に停止していました。ログイン ID をレスポンス本文ではなくレスポンスヘッダで返すように変更し、ゲートウェイを v1.1.1 へ更新すればアプリ側の更新なしで復旧します。デスクトップ版 v1.1.0 は従来形式の受け取りを継続するため、ゲートウェイ更新後もサインイン状態が保たれます。</li>
+  <li><strong>既知のエッジケース</strong>: User-Agent を書き換えるプロキシ経由で更新前にサインインしたゲートウェイ間接続では、次回リフレッシュ時に保存済みログイン ID を失う可能性があります。アクセス自体は継続しますが、再サインインを求められた場合は当該接続を再度サインインしてください。</li>
+</ul>
+
+<h3>📦 このウィンドウの変更</h3>
+<ul>
+  <li>v1.1.0 以降の 45 件のマージ PR を同梱（275 コミット、604 ファイル変更、+46,447 / −4,354）。spend 上限付きローリングウィンドウでの大規模なサブエージェント分散、実プロファイル閲覧のためのブラウザ・プロファイル選択、後続ターンでも参照可能な動画・音声ファイル、プロンプトキャッシュミスの理由を示す Desktop ビュー、マシン単位のグループチャットエージェント絞り込み、Desktop ファイルプレビュー内の検索と全選択、Linux AppImage 更新のロールバック保護などが含まれます。整理された完全なリリースノートは v1.2.0 で公開予定です。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1">Hermes Agent v1.1.1 リリースノート</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.20 / v2026.12.21-beta.3</h2>
+<p>対象期間内に 2 件が公開されました。安定版 v2026.12.20（2026-12-24 22:03 JST 公開、最新版）とプレリリース v2026.12.21-beta.3（2026-12-24 18:58 JST 公開）です。</p>
+
+<h3>🔧 v2026.12.20 — 主な内容</h3>
+<ul>
+  <li><strong>リリース規模</strong>: 156 プルリクエスト・15 直接コミット・67 コントリビューター。中断後のチャット復旧、Telegram 添付ファイル配信、更新とメモリ検索の信頼性を改善するパッチリリースです。</li>
+  <li><strong>オンボーディング</strong>: 有効な Quick start リンクから保存済みのウェルカムチャットを直接開けるようになり、「Conversation unavailable」表示や再ログインを回避。設定のリセット時に空のスコープを拒否し、設定のみのリセットでは認証情報とチャット履歴を保持します（<code>openclaw onboard --reset --reset-scope config</code>）。</li>
+  <li><strong>移行とバックアップ</strong>: Claude Code のユーザー MCP サーバーを、現在のマシンではなく選択したバックアップから取り込めるようになりました。ベースライン設定で選んだワークスペースも、別フォルダから起動した際に保持されます。</li>
+  <li><strong>Telegram</strong>: 1 件の写真・ファイルが拒否されても、返信の残りは配信されます。</li>
+</ul>
+
+<h3>🔧 v2026.12.21-beta.3 — 主な内容（プレリリース）</h3>
+<ul>
+  <li><strong>シェル承認の厳密化</strong>: 実行されるプログラムとスクリプトに紐付き、単独の代入や算術ループも対象に含まれるようになりました。</li>
+  <li><strong>アクセス制御の一貫性</strong>: 読み取り専用リクエストは Gateway 再起動後も読み取り専用のまま維持され、権限を失うと配下の作業は停止します。再起動後、アクセスチェックの初期化中でも中断ターンの再開が可能です（Codex のツール待ちを含む）。</li>
+  <li><strong>オフライン下書き保持</strong>: オフライン時やアカウント接続中にチャットで入力した下書きが保持されます。</li>
+  <li><strong>その他</strong>: Codex CLI / ACP を <code>0.180.0</code> に同梱、音声対応セッションへのマイク録音メッセージ送信、Qwen キー追加時のプラン・リージョン選択、モバイルでの復旧モデル指定、スタンドアロンビルドでのディスク上の TypeScript プラグイン読み込みと Lobster ワークフロー実行の復旧など。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.20">OpenClaw v2026.12.20</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.21-beta.3">v2026.12.21-beta.3</a></p>
+
+<h2>🐋 Orca — v1.4.322</h2>
+<p>2026-12-25 00:06 JST 公開の v1.4.322 です。プレリリース android-v0.0.83（2026-12-25 06:49 JST 公開）もあわせて公開されています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>ウィンドウ間ドラッグ</strong>: ボット・ワークスペース・プロジェクト・タブを対応する別の Orca ウィンドウへ移動でき、Orca 内のファイルを他アプリへドラッグアウトできます。</li>
+  <li><strong>閉じたチャットの再オープン</strong>: Mac は <code>⌘⇧T</code>、Windows / Linux は <code>Ctrl+Shift+T</code> で、会話・ピン・タブの色を保持したまま復元します。</li>
+  <li><strong>Muse Code 対応</strong>: チャットやボットで Muse Code を選択し、返信・ツール呼び出し・使用量を Orca 上で確認できます。</li>
+  <li><strong>プロンプト候補</strong>: 設定で有効にすると、チャット中に次のメッセージ候補を表示します。</li>
+  <li><strong>デスクトップペット</strong>: ペットが Orca ウィンドウの外へ出て、デスクトップ上を浮遊できるようになりました。</li>
+  <li><strong>送信キーの選択</strong>: チャットの送信キーを Enter / Shift+Enter / ⌘・Ctrl+Enter から選択可能。Alt+Enter は改行です。</li>
+  <li><strong>GitHub PR レビュー</strong>: マージボタン横の <strong>Approve</strong>、または <strong>Review</strong> からコメントや変更リクエストができます。</li>
+  <li><strong>モバイルでの回答</strong>: ボットからの質問にチャット上で直接回答でき、回答数を表示します（デスクトップ側を更新するとチャットカードが OTA で更新されます）。</li>
+  <li><strong>Windows インストール先</strong>: セットアップ時にインストール先フォルダを選択できます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.322">Orca v1.4.322</a></p>
+
+<h2>☁️ AWS</h2>
+<ul>
+  <li><strong>Amazon EC2 M8a</strong>（2026-12-25 03:09 JST 発表）: Europe (London) リージョンで利用可能になりました。</li>
+  <li><strong>Amazon RDS for SQL Server</strong>（2026-12-24 17:30 JST 発表）: Microsoft SQL Server の最新 Cumulative Update および GDR アップデートに対応しました。</li>
+</ul>
+
+<p class="empty-notice"><strong>Next.js</strong>（安定版リリースなし。対象期間内は v16.6.0-canary.33〜canary.35 のプレリリースのみ）、<strong>GCP</strong>（最新のリリースノートは 2026-12-23 付で対象期間外）、<strong>Azure</strong>（一次フィードを取得できず確認できませんでした）、<strong>React</strong>（最新は v19.3.1）、<strong>Python / Django / Java / Spring Boot / Hono</strong>（この 24 時間における対象の更新は確認できませんでした）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
