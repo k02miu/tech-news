@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-27 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-27 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>HAProxy 3.4.2以下 - サンプル変換の整合性不備によるヒープ境界外書き込み（CVE-2026-78120、CVSSv3.1 7.5）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>HAProxy 3.4.2 およびそれ以前（ロードバランサ／リバースプロキシ）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-78120</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> CVSSv3.1 7.5</td></tr>
+  <tr><th>影響</th><td>サンプルコンバータがデータポインタを進める際にバッファ容量の記録を減算しないため、古いメタデータが実際の残量より大きい容量を示す。そのサンプルが大きな binary stick-table キーとして消費されると smp_to_stkey() が過大な容量を信用し、複製を省略してゼロ詰めする過程で remotely トリガ可能なヒープ境界外書き込みが生じる。サービス拒否（DoS）に至るおそれ</td></tr>
+  <tr><th>対策</th><td>修正版へ更新（該当構成では stick-table の binary キー利用を見直す）</td></tr>
+</table>
+<p>NVD 登録 2026-12-26（JST）。境界外書き込みはメモリ破壊につながるため、公開面に HAProxy を置く構成では優先的な確認が望ましい。</p>
+
+<h3>authentik - プロキシ outpost と OAuth2 連携の認証バイパス2件（CVE-2026-160086 9.3／CVE-2026-160087 9.4）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>セルフホスト型 IdP「authentik」2026.5.9 未満、2026.8.0 以上 2026.8.7 未満</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160086／CVE-2026-160087</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.3（160086）、<span class="badge-critical">Critical</span> 9.4（160087）</td></tr>
+  <tr><th>影響</th><td>CVE-2026-160086 はプロキシ outpost の nginx forward-auth ハンドラでセッション検査を回避できる。<code>/outpost.goauthentik.io</code> で始まりエンコードされたトラバーサル列を含む細工パスを送ると nginx が保護対象の上流リソースへ解決し、認証なしで保護アプリへの読み書きが可能。CVE-2026-160087 は OAuth2 フェデレーテッド JWT の取扱いがユーザー名のみで照合するため、任意のユーザー名で JWT を発行させた攻撃者が既存ユーザーとしてトークンを取得し、サービスアカウント化できる</td></tr>
+  <tr><th>対策</th><td>2026.5.9／2026.8.7 以降へ更新</td></tr>
+</table>
+
+<h3>jackc「pgx」（Go 用 PostgreSQL ドライバ）- sslmode=verify-ca で証明書ホスト検証が不十分（CVE-2026-160082、9.1）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>jackc/pgx 5.0.0 以上 5.14.0 未満（ルート証明書なしの sslmode=verify-ca）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160082</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.1</td></tr>
+  <tr><th>影響</th><td>configTLS()（pgconn/config.go）のホスト検証不備により、一般に信頼された証明書を1つ持つネットワーク上の攻撃者が PostgreSQL サーバになりすまし、クライアントのパスワード窃取やクエリ内容の読み取り・改変ができる</td></tr>
+  <tr><th>対策</th><td>pgx 5.14.0 以降へ更新、または verify-full の使用</td></tr>
+</table>
+
+<h3>xmlseclibs（PHP / SAML 署名ライブラリ）- 空の HMAC-SHA1 鍵を受容し署名を偽造可能（CVE-2026-160417、9.1）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>robrichards/xmlseclibs 3.2.1 未満、4.0.0 以上 5.0.3 未満</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160417</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.1</td></tr>
+  <tr><th>影響</th><td>XMLSecurityKey::verifySignature() が空または未設定の HMAC-SHA1 鍵を受容する。未認証の攻撃者が公開されている空鍵で正しい HMAC を計算でき、認証アサーションなどの偽造 XML が「署名済み」として受理される</td></tr>
+  <tr><th>対策</th><td>3.2.1／5.0.3 以降へ更新</td></tr>
+</table>
+<p>SAML 連携の実装によっては認証バイパスに直結するため、導入済みの場合は最優先での確認が望ましい。</p>
+
+<h3>MySqlConnector（.NET）- SslMode=VerifyCA／VerifyFull で任意の TLS 証明書を受容（CVE-2026-160212、9.1）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>MySqlConnector 2.4.0 以上 3.1.0 未満（.NET 用 MySQL ドライバ）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160212</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.1</td></tr>
+  <tr><th>影響</th><td>ServerSession が認証前に任意の TLS 証明書を受け入れる。中間に位置する攻撃者がサーバのスクランブルを中継しクライアント応答を再生して、アプリケーションのアカウントとして認証済みデータベースセッションを取得できる</td></tr>
+  <tr><th>対策</th><td>MySqlConnector 3.1.0 以降へ更新</td></tr>
+</table>
+
+<h3>Node.js / npm エコシステム - eventsource の TLS 検証無効・Engine.IO の未捕捉例外ほか（CVE-2023-54430 ほか）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>eventsource、engine.io（socket.io）、css-select、markdown-to-jsx、tsx、@inverz/shield、Node-Media-Server など</td></tr>
+  <tr><th>CVE</th><td>CVE-2023-54430（9.1）／CVE-2026-160211（8.7）／CVE-2026-160132（8.7）／CVE-2026-160214・160125・160126（8.7）／CVE-2026-160210（5.3）／CVE-2026-160213（5.4）／CVE-2026-160094・160095（8.7） ほか</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 1件（9.1）、<span class="badge-high">High</span> 6件超、<span class="badge-medium">Medium</span> 数件</td></tr>
+  <tr><th>影響</th><td>eventsource は eventSourceInitDict が rejectUnauthorized を省略すると TLS 検証が無効になり、なりすましたサーバでリクエストヘッダの資格情報を窃取され不正イベントを注入される。Engine.IO は Server.handleUpgrade() の非同期検証中にエラーリスナーがないため、WebSocket アップグレード要求を接続切断すると Node.js プロセス全体がクラッシュする。css-select は一般的兄弟セレクタの照合が三次関数的に増大しイベントループを塞ぐ。ほかパストラバーサル、DoS、シールド系の ReDoS など</td></tr>
+  <tr><th>対策</th><td>各パッケージの修正版（eventsource 3.0.0、engine.io 3.6.3／6.6.14 以降など）へ更新</td></tr>
+</table>
+
+<h3>Python / Django エコシステム - django-helpdesk の権限不備、Django-CRM の SSTI、dify のパストラバーサルほか</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>django-helpdesk、django-import-export、Django-CRM、dify（langgenius）、railroad-diagrams、pikepdf ほか</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160217（5.1）／CVE-2026-160218（5.3）／CVE-2026-111437（6.5）／CVE-2026-160329（7.1）／CVE-2026-160079（5.5） ほか</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 7.1（Django-CRM）、<span class="badge-medium">Medium</span> 5.1〜6.5</td></tr>
+  <tr><th>影響</th><td>django-helpdesk 2.4.2 未満は raw_details() がキュー権限を確認せず定型返信本文を text/html で返すため格納型 XSS が成立し、また CreateUserView が is_staff のみを確認して任意パスワードの有効なアカウントを作成できる。django-import-export 4.4.3 未満は <code>1e1000000</code> のような指数付き数値で無制限の十進変換を強制され DoS となる。Django-CRM 3.1.1 以下は署名プレビューがユーザー入力を Django テンプレートとして描画し、管理者が他ユーザーのパスワードハッシュや SMTP/IMAP 平文パスワードを読み出せる。dify 1.20.0／1.21.0 は Execution Bindings のパストラバーサルで、攻撃手法は公開済み</td></tr>
+  <tr><th>対策</th><td>django-helpdesk 2.4.2、django-import-export 4.4.3、dify 修正版など各最新版へ更新</td></tr>
+</table>
+
+<h3>OpenStack - Glance の web-download で SSRF、Neutron generic-switch で任意コマンド実行</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>OpenStack Glance 32.0.1 未満（30.2.1／31.1.1 未満を含む）、 Networking-Generic-Switch</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-71196（8.3）／CVE-2026-71197（7.0）／CVE-2026-131919（7.5）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 7.0〜8.3</td></tr>
+  <tr><th>影響</th><td>Glance の web-download は既定で allowed_hosts／disallowed_hosts が空のため、認証済みユーザーがクラウドメタデータサービス（169.254.169.254）など任意の内部 URL を取得させ、内容をイメージとしてダウンロードできブラインド SSRF が全読み取り SSRF となる。URI 検証がホスト名を解決せずに行われ、検証時と取得時に DNS を切り替える TOCTOU も成立する。Networking-Generic-Switch は細工したネットワークメタデータにより任意のスイッチコマンドを実行させられる</td></tr>
+  <tr><th>対策</th><td>Glance 32.0.1 以降（各系列の修正版）へ更新、web-download の allowed_hosts を設定</td></tr>
+</table>
+
+<h3>MIT Kerberos 5（krb5）- データベースの過大な長期鍵で KDC／kadmind のメモリ破壊（CVE-2026-144715、8.0）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>MIT krb5 1.22.4 未満（KDB）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-144715</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 8.0</td></tr>
+  <tr><th>影響</th><td>データベースエントリに過大な長期鍵（set-key 権限で作成されうる）が含まれる場合に KDC または kadmind のメモリ破損を引き起こしうる</td></tr>
+  <tr><th>対策</th><td>1.22.4 以降へ更新</td></tr>
+</table>
+
+<h3>Pebble Templates（Java テンプレートエンジン）- サンドボックス検査のキャッシュ回避（CVE-2026-160233、5.3）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Pebble Templates 3.1.4 以上 4.2.0 未満</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160233</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-medium">Medium</span> 5.3</td></tr>
+  <tr><th>影響</th><td>DefaultAttributeResolver.resolve() がキャッシュ済みメソッド参照で MethodAccessValidator の検査を省略する。テンプレート作成者が許可されたインスタンスのメソッドを呼んでキャッシュさせたうえで、拒否された同一クラスのインスタンスに対して呼び出すとサンドボックス制限を回避できる</td></tr>
+  <tr><th>対策</th><td>4.2.0 以降へ更新</td></tr>
+</table>
+
+<h3>Joomla 拡張機能 26 件 - EasyDiscuss／JS Jobs／HikaShop などに未認証 SQL インジェクション（最大 9.3）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>EasyDiscuss 1.0.0〜5.0.20、JS Jobs 1.0.0〜1.5.9、HikaShop 1.0.0〜6.8.5、BreezingForms NG 1.0.0〜6.1.4、BwPostman 2.0.0〜4.3.5、sigplus 1.0.0〜1.5.0.309、E4J - Monetico Checkout 1.0</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-156691（9.2）／CVE-2026-156692（9.3）／CVE-2026-155584（8.8）／CVE-2026-157922（8.6）／CVE-2026-156685・156686（8.7）／CVE-2026-156694（8.6）／CVE-2026-156699（8.8） ほか計26件</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 2件（9.2／9.3）、<span class="badge-high">High</span> 9件、<span class="badge-medium">Medium</span> 15件</td></tr>
+  <tr><th>影響</th><td>EasyDiscuss はコメント読み込みの除外 ID を無害化せずクエリへ挿入するため未認証で任意 SQL を実行でき、ほかに管理者コントローラへの未認証アクセス、BBCode 経由の格納型 XSS、アバター経由の任意ファイル削除、パスワードの平文保存など。JS Jobs は PHP 8.1 未満で未認証 SQLi、履歴書の乗っ取り、保存済み求人検索の SQLi など。HikaShop は PayPal Express 経由のアカウント乗っ取りと Super User への権限昇格を含む</td></tr>
+  <tr><th>対策</th><td>各拡張の修正版（EasyDiscuss 5.0.21、JS Jobs 1.6.0 など）へ更新</td></tr>
+</table>
+
+<h3>WordPress 用プラグイン 30 件 - 格納型 XSS・CSRF・認可不備・オブジェクト注入（Patchstack 由来）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>DirectoryPress、VikBooking、Hash Form、Super Product Filter、WC Vendors Marketplace、UsersWP、WP Travel、Simple Payment、Push Notification for Post、Masteriyo LMS、Text To Speech TTS Accessibility ほか</td></tr>
+  <tr><th>CVE</th><td>最大 <span class="badge-high">High</span> の CVE-2026-159023／152341／158759／158772（各 8.8）、CVE-2026-158477（7.1）ほか計30件</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 8件（最大 8.8）、<span class="badge-medium">Medium</span> 18件、<span class="badge-low">Low</span> 4件</td></tr>
+  <tr><th>影響</th><td>WooCommerce 連携の Order Limit／Masteriyo／VikBooking に CSRF、Text To Speech に信頼できないデータのデシリアライズ（オブジェクト注入）、各種フォーム・ディレクトリ・決済プラグインに格納型／反射型 XSS と認可不備</td></tr>
+  <tr><th>対策</th><td>各プラグインの修正版へ更新</td></tr>
+</table>
+
+<h3>運用・監視ツール群 - Portainer／Dozzle／Kener／Cloud Commander の認可不備</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Portainer 2.45.5 未満・3.2.0 未満、Dozzle 11.6.0 未満、Kener 4.3.2 未満、Cloud Commander 19.23.2 未満</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160085（7.2）／CVE-2026-160332（7.7）／CVE-2026-160333（7.2）／CVE-2026-160206（8.7）／CVE-2026-160117（8.7）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 7.2〜8.7</td></tr>
+  <tr><th>影響</th><td>Portainer は非管理者が制限付きコンテナを再作成し環境変数の秘密情報を露出させる。Dozzle は Host ヘッダ未検証で DNS リバインディングにより exec WebSocket へ到達され、CSRF で Webhook を仕込まれる。Kener は users.write 権限で任意ユーザーのパスワード・ロールを変更でき、所有者アカウントを掌握される。Cloud Commander は名前配列を検証せずパストラバーサル</td></tr>
+  <tr><th>対策</th><td>各製品の修正版へ更新</td></tr>
+</table>
+
+<h3>その他の注目脆弱性 - 9.0 以上の Critical を中心に</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Solace PubSub+ Event Broker、RSA Authentication Manager、Haivision（Aviwest）Streamhub、PruvaSoft Apinizer API GW、Docusnap Server、InfoScale License Management Service、imperia CMS、dots.ocr、OpenSign、Volumio、Kotori、PGYER CodeFever、Ycode、@smenikdov/libreoffice-convert、Teable、OCO-Server ほか</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-146900（9.9）／CVE-2026-103052・150062（9.8）／CVE-2026-160191（9.8）／CVE-2026-108172（9.6）／CVE-2026-160190（9.4）／CVE-2026-108172 ほか多数</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.0〜9.9（29件中、主要なもの）</td></tr>
+  <tr><th>影響</th><td>Solace は HTTP/WebSocket のメッセージ再構成で整数オーバーフローからヒープバッファオーバーフロー（未認証でブローカ再起動）。RSA Authentication Manager は CT-KIP Web サービスに未認証 RCE 連鎖。Haivision Streamhub はハードコード値で JWT を偽造し管理者アクセス。Apinizer API GW はハードコード鍵・署名検証不備・重要機能の認証欠如による認証バイパス。Docusnap Server は安全でない JSON デシリアライズと静的ソルトで未認証の任意コマンド実行。imperia CMS は未認証の SSTI から PHPExec 経由でコマンド実行</td></tr>
+  <tr><th>対策</th><td>各製品の修正版へ更新（Solace 10.26.11.15216 など）</td></tr>
+</table>
+
+<h3>Hermes Agent canary.20261226T205946Z-v1.1.1 - 承認時のシークレット秘匿を強化</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Hermes Agent（NousResearch）canary チャンネル</td></tr>
+  <tr><th>版</th><td>canary.20261226T205946Z-v1.1.1（2026-12-26 20:59 UTC＝2026-12-27 05:59 JST 公開、pre-release）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-low">情報</span>（CVE 記載なし）</td></tr>
+  <tr><th>影響</th><td>承認まわりで「diff の行ごとにシークレットをマスク」する修正が含まれ、承認カードに資格情報が露出する経路を塞ぐ。ほか担保された承認グラントの取消同期、管理モード保存、ワーカーへの再付与の堅牢化、コンパクション関連のリファクタリングなど</td></tr>
+  <tr><th>対策</th><td>canary／安定版の最新へ更新</td></tr>
+</table>
+
+<h3>Claude Code / OpenClaw - 対象期間内の新規セキュリティリリースはなし</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Claude Code（anthropics/claude-code）、OpenClaw（openclaw/openclaw）</td></tr>
+  <tr><th>状況</th><td>Claude Code は v2.1.358（2026-12-24 公開、Windows の Git Bash における <code>rm</code> 検出の改善）が最新のままで、対象期間内の新規公開はなし。OpenClaw も 2026.12.24-beta.1（2026-12-25 公開）が最新で、対象期間内の新規リリースはなし</td></tr>
+  <tr><th>対策</th><td>既報の内容を踏まえ、最新版への更新を維持</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">Next.js / React / Hono / Spring Boot / GCP / AWS / Azure の各基盤に直接関連する新規セキュリティ情報は本対象期間では確認されませんでした（Node.js・Python・Java・クラウド基盤に関連するものは上記に個別掲載）。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>piyolog - AIエージェント型の攻撃フレームワークを指す用語「AOF」の動向まとめ（2026-12-27 公開）</h3>
+<table class="cve-table">
+  <tr><th>種別</th><td>脅威動向の分析（国内セキュリティ研究者によるまとめ）</td></tr>
+  <tr><th>公表</th><td>2026-12-27 02:06 JST</td></tr>
+  <tr><th>内容</th><td>LLM で動く AI エージェントに偵察・脆弱性悪用などの攻撃段階を自動化させる枠組みを「AOF（Agentic Offensive Framework）」と呼ぶ動きを整理。Google（10月31日）の「Agentic Offensive Frameworks」を最初期の用例とし、CERT-In、CSA、CISA、JPCERT/CC（12月10日）、ENISA、Microsoft、Unit 42、CERT-FR などが呼び方と定義を示した経緯を時系列でまとめている。代表例として ARTEX や Cairn を挙げ、もともとペネトレーションテスト用に作られたものが攻撃に悪用される例があること、組織ごとに展開形（agentic／autonomous／AI-enabled）と定義が異なることを指摘</td></tr>
+  <tr><th>示唆</th><td>国内でも JPCERT/CC が「AIエージェントを活用した攻撃フレームワーク（AOF）」の語を用いて注意喚起しており、防御側は用語の統一だけでなく、AI エージェント由来の侵入挙動の検知・監視を検討すべき段階にある</td></tr>
+</table>
+<p>出典: piyolog 2026-12-27（<a href="https://piyolog.hatenadiary.jp/entry/2026/12/27/020600" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>日本国内 - 対象期間内に新たに公表された主要インシデントはなし</h3>
+<table class="cve-table">
+  <tr><th>状況</th><td>2026-12-26 08:00 〜 2026-12-27 08:00 JST の期間内に、Security NEXT・JVN iPedia・JPCERT/CC 注意喚起・ITmedia NEWS など主要な国内情報源で新たに公表された企業・官公庁・大学・医療機関の被害公表は確認されなかった（2026-12-26 は土曜で、主要ベンダーの広報・報道が休止している影響がみられる）</td></tr>
+  <tr><th>継続案件</th><td>デジタル庁マイナポータル（約30万人）、JKA 競輪基幹システム、チューリッヒ生命（最大150万件）、アイリスプラザ（最大約875万人）、東北電気保安協会（最大600万件）、カシオ計算機（約135万件）、サードウェーブ（727万5,328人）、名鉄観光サービス、B.LEAGUE、ココス、アニメイト、ファンケル、シヤチハタ、ドン・キホーテ親会社（majica）などは既報のとおり継続調査中で、本対象期間内の新たな進展は確認されなかった</td></tr>
+  <tr><th>留意</th><td>週明けの広報再開に伴い、被害範囲の確定や一次ソースの更新がまとめて公表される可能性がある</td></tr>
+</table>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
