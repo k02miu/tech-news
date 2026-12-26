@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-26 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-26 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 新規リリースなし（最新 v2.1.358）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは v2.1.358（2026-12-24 15:08 JST 公開）です。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a></p>
+
+<h2>🤖 Hermes Agent — canary.20261225T064627Z-v1.1.1</h2>
+<p>2026-12-25 16:36 JST 公開のプレリリース canary.20261225T064627Z-v1.1.1 です。安定版の最新は v1.1.1（2026-12-25 05:49 JST 公開）で、こちらは対象期間外に公開されています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Desktop</strong>: 最新のスキン切り替えを通じて色のトランジションをスキップするようにしました。</li>
+  <li><strong>Desktop</strong>: フォーカスされたチャットのパレットをレイアウト前に適用するようにしました。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>Gateway</strong>: エンコードの収集が、新しいキャプチャで使用中のものを取得しないようにしました。</li>
+  <li><strong>Desktop</strong>: 遅れて入ってきた最初のテーマインストールがグローバルフォールバックに混入しないようにしました。</li>
+  <li><strong>Desktop</strong>: アプリ内 AppImage 更新の完了時にファイルを移動しないようにしました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261225T064627Z-v1.1.1">Hermes Agent canary リリースノート</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.21 / v2026.12.24-beta.1</h2>
+<p>対象期間内に 2 件が公開されました。安定版 v2026.12.21（2026-12-26 08:17 JST 公開、最新版）とプレリリース v2026.12.24-beta.1（2026-12-26 04:32 JST 公開）です。</p>
+
+<h3>🔧 v2026.12.21 — 主な内容</h3>
+<ul>
+  <li><strong>リリース規模</strong>: 3,361 コミット・1,894 プルリクエスト・157 コントリビューター。人が読む形式のリリースノートと、AI エージェント・ツール向けの Markdown 形式の変更履歴が同内容で提供されています。</li>
+  <li><strong>検証情報</strong>: npm パッケージ <code>openclaw@2026.12.21</code>、リリース SHA <code>65b513ad40242d1357f02104f3d2a30d1681f6d6</code>、統合レポートとパッケージ公開ワークフローが公開されています。Android APK は Gateway リリースとは独立して配信されるため本リリースではスキップされています。</li>
+</ul>
+
+<h3>🔧 v2026.12.24-beta.1 — 主な内容（プレリリース）</h3>
+<ul>
+  <li><strong>アップグレードとロールバック</strong>: アップグレード失敗時のロールバックでチャットを保持し、<code>HEARTBEAT.md</code> を復元するようになりました。</li>
+  <li><strong>チャットの配信信頼性</strong>: 部分送信後も完全な回答を配信し、送信後にエージェントが修正したファイルも含めるようになりました。ツールが既に配信済みの場合に「返信欠落」と報告しないよう修正。</li>
+  <li><strong>アイドルワークスペースの復帰</strong>: 削除されたアイドルワークスペースを復元せずに、メッセージ送信や自動化の実行で会話を再開できるようになりました。</li>
+  <li><strong>ナレッジページ</strong>: 保存済みバージョンを比較し、置き換えるバージョンを失わずに以前のタイトルと本文を復元できます。</li>
+  <li><strong>Telegram</strong>: ワンタイムリンクで自分の Telegram アカウントを新しいボットに接続でき、通常のグループメッセージ閲覧可否をセットアップ時またはチャットから承認できます。</li>
+  <li><strong>プラグイン／スキルのインストール</strong>: 要求された際にエージェントが代行インストールせず、レビュー用のインストールカードを表示するようになりました。</li>
+  <li><strong>iOS</strong>: 下書きを失わずにモデル・effort・速度を変更でき、レコーダーから直接ボイスノートを送信できます。</li>
+  <li><strong>長いチャット／フォーク</strong>: 圧縮後に会話全体を再読み込みせず、途中のメッセージを飛ばさず履歴をページ送りできます。</li>
+  <li><strong>その他</strong>: リモートアクセスは OpenClaw ID v2 を使用、共有チャットで Code Mode の値を参加者ごとに保存、セッション検索の部分一致・全角テキスト対応、ターミナルでのターン操作・メッセージのキューイング、モデルとして MiniMax-M4 選択、Google Vertex 文字起こしのオプトイン、メモリ取り込みの耐障害性向上など。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.21">OpenClaw v2026.12.21</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.1">v2026.12.24-beta.1</a></p>
+
+<h2>🐋 Orca — v1.4.323</h2>
+<p>2026-12-26 02:04 JST 公開の v1.4.323 です。プレリリース android-v0.0.84（2026-12-26 02:12 JST 公開）および mobile-ios-symbols-v0.0.84（2026-12-26 02:39 JST 公開）もあわせて公開されています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>ボットのピン留め</strong>: ボット・グループチャット・フォルダをメインウィンドウのメニューから <strong>Pin</strong> し、ドラッグで並べ替えられます。</li>
+  <li><strong>「Needs You」バッジ</strong>: Bots の保留リクエスト数をオレンジのバッジで表示。フォルダの数字をクリックすると、展開せずにリクエストを確認できます。</li>
+  <li><strong>新規ボットの整理</strong>: フォルダ内に直接ボットを作成できます。</li>
+  <li><strong>Unreads</strong>: 新着通知が先頭に表示され、読んでいる項目は表示されたまま、対応不要であればカウントが減少します。</li>
+  <li><strong>Claude サブエージェントの詳細</strong>: Claude Chat でサブエージェントを開き、指示・ステップ・回答を確認。ultramode では各サブエージェントの進行状況を追跡できます。</li>
+  <li><strong>質問の参照保持</strong>: 長い回答を書く際に質問を展開して読み返せます。</li>
+  <li><strong>折りたたみメッセージの検索</strong>: Find が次の一致箇所を含む会話部分を自動展開します。</li>
+  <li><strong>Codex チャットのスクロール</strong>: 大きなスクリーンショットをバックグラウンドで読み込み、滑らかにスクロールできます。</li>
+  <li><strong>リモートターミナル</strong>: ワークスペース切り替え時、遅い Git 操作を待たずにターミナルを開けるようになりました。</li>
+  <li><strong>GitHub とワークスペース</strong>: 大きなプルリクエストで行数表示とファイル単位のコメント、リポジトリ URL 貼り付けでのクローン、削除前の追跡ファイル編集チェック、WSL 上の worktree 保持などに対応。</li>
+  <li><strong>モバイルとエミュレータ</strong>: スマホからコマンド送信（既定ターミナルツールバーに Enter）、スマホでのお気に入りピン留め（要モバイルアプリ更新）、エミュレータ画面へのファイルドロップに対応。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.323">Orca v1.4.323</a></p>
+
+<h2>⚡ Next.js</h2>
+<ul>
+  <li><strong>v16.6.0-canary.36</strong>（2026-12-26 08:46 JST 公開）: プレリリース（canary）が公開されました。安定版の新規リリースはありません。</li>
+</ul>
+
+<p class="empty-notice"><strong>Claude Code</strong>（対象期間内の新規リリースなし）、<strong>AWS</strong>（最新のお知らせは 2026-12-25 03:09 JST 公開分で対象期間外）、<strong>GCP</strong>（最新のリリースノートは 2026-12-23 付で対象期間外）、<strong>Azure</strong>（一次フィードを取得できず確認できませんでした）、<strong>React</strong>（最新は v19.3.1）、<strong>Python / Django / Java / Spring Boot / Hono</strong>（この 24 時間における対象の更新は確認できませんでした）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
