@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-28 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-28 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>Apache ActiveMQ（Classic）- WebSocket サブプロトコル交渉の未認証リモートコード実行（CVE-2026-149118、CWE-470）ほか一連の脆弱性</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Apache ActiveMQ（HTTP／Broker／All／Classic）5.14.0 以上 5.19.13 未満、6.0.0 以上 6.4.1 未満（Java メッセージブローカー）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-149118（ほか同時公開分として CVE-2026-148989／148953／149112／153094／154290／154292／154346／149146／155805／147401／151796／158212 など）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 未採番（CNA は Apache Software Foundation、評価は緊急相当）</td></tr>
+  <tr><th>影響</th><td>CVE-2026-149118 は、WebSocket サブプロトコル交渉の際に transport-factory の選択を十分に制限していない（CWE-470：外部制御入力によるクラス／コード選択）。WS／WSS コネクタが有効で到達可能な場合、認証前の遠隔の攻撃者が細工した HTTP アップグレード要求により意図しない transport factory を起動させ、攻撃者制御のブローカ設定を読み込ませてブローカプロセスの権限で任意コード実行に至るおそれ。認証・認可より前に処理されるため、これらの統制では防げない。WebSocket トランスポートは標準構成では無効。同日の一連には、TLS クライアント証明書認証のバイパス（CVE-2026-148989、初期ハンドシェイク失敗後に成立）、ブロッキング SSL トランスポートが needClientAuth を強制しない問題（CVE-2026-154292）、LDAP 認証の userSearchMatching 未設定／空で認証を回避される問題（CVE-2026-149112）、動的プロキシのインターフェース検証漏れによるデシリアライズ許可リスト回避（CVE-2026-148953）、宛先の読み書き認可回避（CVE-2026-153094／154346／149146／155805）、管理操作で SSL コンテキストが弱い設定へ切り替わる問題（CVE-2026-154290）、認証前 DoS（CVE-2026-147401／151796／158212）などが含まれる</td></tr>
+  <tr><th>対策</th><td>ActiveMQ 5.19.13／6.4.1 以降へ更新。不要な WS／WSS コネクタは無効化し、公開面に置かない</td></tr>
+</table>
+<p>NVD／CVE List 更新 2026-12-27〜28（JST）。Java 基盤のブローカーを公開面で運用する構成では優先的な確認が望ましい。</p>
+
+<h3>Apache MINA SSHD（Java）- 認証失敗回数の制限回避・別ユーザー名での認証成立のおそれ（CVE-2026-145781）ほか一連</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>org.apache.sshd:sshd-core／sshd-scp／sshd-sftp 2.21.0 未満、3.0.0-M1 以上 3.0.0-M8 未満</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-145781（High）／CVE-2026-133125（認証前メモリ枯渇）／CVE-2026-124322（SCP のメモリ枯渇）／CVE-2026-120321（SFTP のファイルハンドル漏えい）／CVE-2026-147699（クライアント側の不適切な認証）／CVE-2026-113878（gssapi-with-mic の MIC 検証省略）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 7.0〜8.5 相当（CVE List 公表、CVSS 一部未採番）</td></tr>
+  <tr><th>影響</th><td>サーバが同一サービスへの要求を複数回受け付けるため、認証失敗回数の制限を回避され、条件次第で別のユーザー名で認証に成功されるおそれ（CVE-2026-145781）。悪意あるクライアントが認証前にメモリ不足を起こして SSH サーバをサービス妨害に陥らせる問題（CVE-2026-133125）、WinSCP 向け簡易シェルの改行待ちでメモリを使い果たさせる問題（CVE-2026-124322）、エラー時にファイルハンドルが解放されない問題（CVE-2026-120321）なども含まれる。Java 製 SSH サーバを組み込むアプリケーションが対象</td></tr>
+  <tr><th>対策</th><td>sshd-core 2.21.0／3.0.0-M8 以降へ更新（一部 CVE レコードは採番予約中で、詳細は CVE List／ASF を確認）</td></tr>
+</table>
+
+<h3>Easypanel - パストラバーサル・OS コマンドインジェクション・認可欠如（CVE-2026-160310／160309／160308、攻撃コード公開済み）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>セルフホスト型 PaaS「Easypanel」2.0／2.1／2.2／2.3／2.4</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160310／CVE-2026-160309／CVE-2026-160308</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 未採番（評価は緊急相当）</td></tr>
+  <tr><th>影響</th><td>ソースコード送信用 API の <code>serviceName</code> 引数にパストラバーサルがあり、細工した要求で想定外のパスを操作される（CVE-2026-160310）。serviceLogs の WebSocket エンドポイントで <code>composeInternalService</code> 引数に OS コマンドインジェクションが成立し、遠隔から任意コマンドを実行される（CVE-2026-160309）。tRPC の <code>projects.getDockerContainers</code> に認可が欠如し、権限なく Docker コンテナ情報を取得される（CVE-2026-160308）。いずれも攻撃コードが公開済み</td></tr>
+  <tr><th>対策</th><td>修正版へ更新。公開面に管理画面を露出させない</td></tr>
+</table>
+
+<h3>Vim - 端末応答をキー入力に変換してコマンド実行（CVE-2026-160591、High）／vim_findfile のシェル注入（CVE-2026-160592）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Vim 9.2.1608 未満（CVE-2026-160591）、9.2.1609 未満（CVE-2026-160592）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160591／CVE-2026-160592</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 160591、<span class="badge-medium">Medium</span> 160592</td></tr>
+  <tr><th>影響</th><td>モードラインやサンドボックスからキーコードを設定でき、細工したファイルを開くと端末が自動で返す応答がキー入力に変わりコマンドを実行されるおそれ（CVE-2026-160591）。Unix 系環境で <code>vim_findfile()</code> がディレクトリ名をシェルに渡すため、名前にバッククォートを含むディレクトリ配下のファイルを開くと、囲まれたコマンドが利用者の権限で実行される（CVE-2026-160592）</td></tr>
+  <tr><th>対策</th><td>修正版へ更新。信頼できないファイルを開かない</td></tr>
+</table>
+
+<h3>WordPress 用プラグイン群 - WP Fusion Lite／Popup Maker／LearnPress／Spectra に XSS・認可不備</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>WP Fusion Lite 3.48.4 未満、Popup Maker 1.25.1 未満、LearnPress 4.5.2 未満、Spectra（ultimate-addons-for-gutenberg）2.20.9 未満</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-159769（格納型 XSS）／CVE-2026-159768・159767（認可不備）／CVE-2026-159765（コンテンツ注入）／CVE-2026-158755（Popup Maker コンテンツ注入）／CVE-2026-152593（LearnPress 認可不備）／CVE-2026-157006（Spectra XSS）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-medium">Medium</span> 中心（CVSS 未採番を含む）</td></tr>
+  <tr><th>影響</th><td>WP Fusion Lite に格納型 XSS・認可チェック欠如・スクリプトタグの無害化漏れによるコンテンツ注入。Popup Maker にスクリプト関連 HTML タグの無害化漏れ、LearnPress にアクセス制御の不備、Spectra に XSS。閲覧者のブラウザでスクリプトを実行させられるおそれ</td></tr>
+  <tr><th>対策</th><td>各プラグインの修正版（WordPress 管理画面の更新）へ適用</td></tr>
+</table>
+
+<h3>seerr - ユーザー設定通知 API の認可処理不備（CVE-2026-160316、攻撃コード公開済み）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>seerr 3.5.0／3.5.1／3.5.2（<code>server/routes/user/usersettings.ts</code>）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160316</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-medium">Medium</span> 未採番</td></tr>
+  <tr><th>影響</th><td>ユーザー設定の通知 API で引数 ID に関する認可処理に不備があり、遠隔から悪用できる。攻撃コードが公開されている</td></tr>
+  <tr><th>対策</th><td>修正版へ更新（出典に修正バージョンの記載なし、ベンダー情報を確認）</td></tr>
+</table>
+
+<h3>MediaTek チップセット - 無線 LAN 処理の境界チェック欠如で近接攻撃者がコード実行（CVE-2026-79062）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>MediaTek チップセット MT7613／MT7615／MT7629／MT7915／MT7916</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-79062</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> 未採番（推定）</td></tr>
+  <tr><th>影響</th><td>無線 LAN 処理に境界チェックの欠如による範囲外書き込みがあり、無線の届く範囲にいる攻撃者が利用者の操作なしに遠隔でコードを実行できるおそれ。2026-12-15 の公表後に 12-28 付で情報が更新されている</td></tr>
+  <tr><th>対策</th><td>ベンダーの修正ファームウェアへ更新</td></tr>
+</table>
+
+<h3>Hermes Agent canary.20261227T064431Z-v1.1.1 - 条件付き一覧で認証鍵の除去を保持</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Hermes Agent（NousResearch）canary チャンネル</td></tr>
+  <tr><th>版</th><td>canary.20261227T064431Z-v1.1.1（2026-12-27 公開、pre-release）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-low">情報</span>（CVE 記載なし）</td></tr>
+  <tr><th>影響</th><td>Web の条件付き一覧の fast path で <code>_sa</code>（セッション認証系）キーの除去を保持する修正が含まれ、内部キーが露出する経路を塞ぐ。ほか、スコープ付き認証メモを所有スレッドへ束縛、プロファイルのキャッシュ失効とサブエージェントスコープの整理、コンパクション関連の堅牢化</td></tr>
+  <tr><th>対策</th><td>canary／安定版の最新へ更新</td></tr>
+</table>
+
+<h3>Claude Code / OpenClaw - 対象期間内の新規セキュリティリリースはなし</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Claude Code（anthropics/claude-code）、OpenClaw（openclaw/openclaw）</td></tr>
+  <tr><th>状況</th><td>Claude Code は v2.1.358（2026-12-24 公開）が最新のままで、対象期間内の新規公開はなし。OpenClaw も 2026.12.24-beta.1（2026-12-25 公開）が最新で、対象期間内の新規リリースはなし</td></tr>
+  <tr><th>対策</th><td>既報の内容を踏まえ、最新版への更新を維持</td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">Next.js / React / Hono / Spring Boot / GCP / AWS / Azure の各基盤に直接関連する新規セキュリティ情報は本対象期間では確認されませんでした（Java・Web・Python 関連は上記に個別掲載）。</p>
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>電子マネー「majica」のポイント不正付与 - 警視庁が買い子ら中国籍9人を逮捕（2026-12-28 公開）</h3>
+<table class="cve-table">
+  <tr><th>種別</th><td>国内インシデントの進展（不正アクセス・詐欺事件の摘発）</td></tr>
+  <tr><th>公表</th><td>piyolog 2026-12-28 00:58 JST（逮捕発表は 2026-12-26 警視庁）</td></tr>
+  <tr><th>内容</th><td>ドン・キホーテを傘下に持つパン・パシフィック・インターナショナルホールディングス（PPIH）の電子マネー「majica」で、抽選企画「毎日マジカチャレンジ」の仕組みが悪用され、2026-10-17 14時〜18日1時にかけて二十数アカウントに計約4,500万円分のポイントが不正付与された。多いものは1回で500万ポイントに操作。約1,800万円分が東京・千葉の三十数店舗で高級ウイスキーやゲーム機などの購入に使われ、警視庁は12-26、買い子とみられる中国籍の男女9人を詐欺・窃盗の疑いで逮捕した（約80点・販売価格約329万円相当）。システムに侵入しポイントを不正付与した人物については引き続き捜査中</td></tr>
+  <tr><th>示唆</th><td>ポイント付与系の不正はここ数カ月で複数社に広がっており、警視庁は大量付与時のアラートなど監視強化を企業に呼びかけている。PPIH は 2026-12-18 にも majica サーバへの不正アクセスによる個人情報漏えい（問い合わせ記録74万8,515件）を公表しており、関連を含めた注意が必要</td></tr>
+</table>
+<p>出典: piyolog 2026-12-28（<a href="https://piyolog.hatenadiary.jp/entry/2026/12/28/005831" target="_blank" rel="noopener noreferrer">記事</a>）。</p>
+
+<h3>オリエンタルランドなど3社 - 委託先 bravesoft「eventos」の不正アクセス、74社・約198万件に波及（公表 2026-12-21）</h3>
+<table class="cve-table">
+  <tr><th>種別</th><td>委託先経由の個人情報漏えい（国内・大手レジャー／サービス）</td></tr>
+  <tr><th>公表</th><td>2026-12-21（続報。記事公開 2026-12-27）</td></tr>
+  <tr><th>内容</th><td>オリエンタルランド、ミリアルリゾートホテルズ、舞浜リゾートラインの3社は、東京ディズニーリゾートの一部サービスの予約管理などに用いる bravesoft 社の外部サービス「eventos」で第三者による不正アクセスが発生したと発表。12-7 深夜からのパスワード総当たり攻撃で 12-8 0時35分に管理用アカウント1件が不正にログインされ、12-8 7時12分〜12-9 7時0分に接続用の鍵を使い利用企業74社の会員情報が取得された。漏えいの可能性がある項目は氏名・生年月日・性別・電話番号・メールアドレス・住所などで、クレジットカード番号とパスワードは委託先で保持しておらず流出なし。ファンダフル・ディズニー会員向け一部サービスや先行体験キャンペーン、ホテルミラコスタの期間限定メニュー、リゾートラインの貸切乗車券抽選などが対象。bravesoft は漏えいの可能性がある個人情報を約198万件と公表し、一部企業でデータを書き換える操作も確認。NHK は最大約40万件との見方を報じている</td></tr>
+  <tr><th>対策</th><td>3社は eventos 利用サービスを停止し、12-21 から特別対応窓口を設置。委託先の認証・鍵管理を自社の管理対象として点検すべき事例</td></tr>
+</table>
+
+<h3>REALITY - アバター配信アプリに2度の不正アクセス、ユーザーID最大700万788件が流出（公表 2026-12-22）</h3>
+<table class="cve-table">
+  <tr><th>種別</th><td>不正アクセスによる個人情報流出（国内・アプリ）</td></tr>
+  <tr><th>公表</th><td>2026-12-22（記事公開 2026-12-27）</td></tr>
+  <tr><th>内容</th><td>REALITY株式会社（グリーホールディングス子会社）は、アバター配信アプリ「REALITY」でサーバーとインフラへの不正アクセスが2回あったと発表。12-21 14〜19時にサーバーへの侵入を確認して遮断したが、同日23時30分〜22日0時30分に新たな手法でインフラへの侵入を受け、対処を完了。調査で追加の流出が判明。閲覧・流出したのはユーザーID 最大700万788件、端末の識別情報13万6,517件、購入コイン数4万4,818件、アプリ内ユーザー名1万1,155件。氏名・住所・電話番号・口座情報・クレジットカード情報の閲覧は確認されていない。12-22 11時に緊急メンテナンスを開始し、12-24 にサービスを再開</td></tr>
+  <tr><th>対策</th><td>遮断後の再侵入を想定した監視と侵入経路の全体点検が必要。同社は運営を装う不審な連絡への注意を呼びかけている</td></tr>
+</table>
+
+<h3>イケア・ジャパン - レビュー管理委託先 Yotpo の不正アクセスで会員約288万人分の情報漏えいの可能性（公表 2026-12-25）</h3>
+<table class="cve-table">
+  <tr><th>種別</th><td>委託先経由の個人情報漏えい（国内・大手小売／グローバル波及）</td></tr>
+  <tr><th>公表</th><td>2026-12-25（記事公開 2026-12-27）</td></tr>
+  <tr><th>内容</th><td>イケア・ジャパンは、商品レビューの管理を委託している外部事業者（イスラエル発の Yotpo と報じられる）が不正アクセスを受け、会員の氏名かニックネーム、メールアドレス、レビュー依頼商品の注文情報など約288万人分の個人情報が漏えいした可能性があると発表。対象は IKEA Family 会員のうち 2024-08-31 以前にレビュー依頼メールを受け取った人で、レビュー未記入者も含まれる。住所・電話番号・パスワード・カード情報は含まれないとされる。Yotpo は 12-14 に封じ込めを説明し 12-17 に全利用組織へ多要素認証を必須化。同委託先を利用するカシオ計算機（日米英135万867件の恐れ）やドスパラ（メールアドレス90万7,217件など）にも影響が及んでいる</td></tr>
+  <tr><th>対策</th><td>委託先に預けるデータの範囲と保存期間の把握、目的を終えたデータの削除、レビュー依頼メールを装うフィッシングへの注意喚起</td></tr>
+</table>
+
+<h3>東京ガスファシリティサービス - 委託先クラウドへのランサムウェア攻撃、約65万5千件流出の恐れ（公表 2026-12-25）</h3>
+<table class="cve-table">
+  <tr><th>種別</th><td>再委託先経由のランサムウェア被害（国内・生活インフラ関連）</td></tr>
+  <tr><th>公表</th><td>2026-12-25（記事公開 2026-12-27、東京ガスネットワークも同日公表）</td></tr>
+  <tr><th>内容</th><td>東京ガスファシリティサービス（TGFS）は、電話受付代行業務などに用いるエム・アイ・ティシステム研究所（MIT社）のクラウドサービスで一部サーバーが第三者によるランサムウェア攻撃を受け、TGFS が同サービスで取り扱う個人情報が流出した可能性があると発表。流出の恐れがあるのは業務委託元から提供を受けた顧客情報 約65万件（氏名・住所・電話番号・顧客番号）と、業務委託元等の従業員情報 約5千件（会社名・氏名・電話番号・メールアドレス）で、合計 約65万5千件。口座情報とクレジットカード情報は含まれない。東京ガスとの家庭用の都市ガス・電気等の契約情報も含まれない。12-12 23時頃にシステム障害が発生し、12-13 に MIT社からランサムウェア攻撃の可能性の報告を受けた。メール送受信履歴に含まれる個人情報は調査中。個人情報保護委員会への報告を実施済み。12-23 に東京ガスが公表した委託先ミレトスの入金消込サービスの事案は別事案</td></tr>
+  <tr><th>対策</th><td>再委託先を含む利用状況の棚卸し、委託先のログ保管・バックアップ分離・多要素認証の確認、不要データの削除と保管期間の見直し</td></tr>
+</table>
+
+<h3>ニッセンオンライン不正アクセス 第2報 - ログイン閲覧中の10,012名の情報が漏えい（公表 2026-12-25）</h3>
+<table class="cve-table">
+  <tr><th>種別</th><td>国内通販サイトの不正アクセス（第2報・被害確定）</td></tr>
+  <tr><th>公表</th><td>2026-12-25（記事公開 2026-12-27）</td></tr>
+  <tr><th>内容</th><td>ニッセンは運営する通販サイト「ニッセンオンライン」への不正アクセスについて第二報を公表し、情報が漏えいした利用者が合計10,012名だったと発表。内訳は、会員情報・内部ID・認証トークンが4,670名、会員情報・訪問者IDが2,851名、氏名・ポイント・閲覧商品等が2,491名。対象は 2026-11-26〜12-08 にログイン状態で閲覧した一部利用者。第二報で性別・注文履歴・保有ポイント・配送先なども含まれることが新たに判明。クレジットカード情報は番号の上6桁と下2桁・有効期限・名義のみで、全桁とセキュリティコードは保持しておらず漏えいしていない。認証トークンの無効化と該当者のパスワード初期化を完了し、12-25 から登録メールアドレスへ順次個別連絡を開始</td></tr>
+  <tr><th>対策</th><td>表示データと保持情報の最小化、認証トークンの有効期限・端末紐付け・失効手順の見直し、自動通知機能の入力検証と出力時の無害化</td></tr>
+</table>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
