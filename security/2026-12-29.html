@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-29 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-29 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<!-- 🔴 スタック関連 セクション -->
+<h2>🔴 スタック関連</h2>
+
+<h3>GROWI（国産・Web）- 招待ユーザー有効化APIの権限チェック欠如で管理者設定の制限を解除されるおそれ（CVE-2026-158844、CVSSv4.0 8.6、JVN「緊急」）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>株式会社GROWI が提供する GROWI v1.0.0 〜 v8.0.11（Web アプリケーション）</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-158844（JVNVU#91629745）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-high">High</span> CVSSv4.0 基本値 8.6（CVSSv3.1 8.1）／JVN の重要度は「緊急」</td></tr>
+  <tr><th>影響</th><td>招待ユーザー有効化 API に権限チェックの欠如（CWE-862）があり、有効なログインセッションを保持するユーザーが、管理者によって自身のアカウントに設定された制限を解除できる可能性がある。結果として、管理者が制限していたページを閲覧・編集されるおそれ。開発者によれば、現時点で悪用の事実までは確認されていないものの、<strong>悪用が疑われる事象が報告されている</strong></td></tr>
+  <tr><th>対策</th><td>GROWI v8.0.12 以降へ更新。直ちに更新できない場合は招待ユーザー有効化 API へのアクセスを遮断する。すでに悪用されていた場合、対策適用後もアカウント設定は元に戻らないため、意図しない設定のアカウントがないか確認する</td></tr>
+</table>
+<p>JVN 公開日 2026/12/28 12:15。報告者は株式会社ベルコア・コンサルティング 高橋 柊 氏。</p>
+
+<h3>NVD 新規 CVE - 対象期間中に 564 件（Critical 46／High 155／Medium 194／Low 73／未採番 96）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>期間中に登録された CVE のうち、影響度の高い主な案件</td></tr>
+  <tr><th>CVE</th><td>CVE-2026-160651（sshpiper、10.0）、CVE-2026-145722（Systancia CyberElements Gate、10.0）、CVE-2026-160603（Mercury MAX1500G、10.0）、CVE-2026-161262／161268／161273／161281（ArangoDB、各 9.9）、CVE-2026-161178（Arkeep、9.9）、CVE-2026-161180（Borg Backup Server、9.9）、CVE-2026-138599（Pexip Infinity、9.8）、CVE-2026-84255（WordPress 用 PrivateContent、9.8）、CVE-2026-160691／160690／160692（Geode Server、9.5／9.4／9.0）、CVE-2026-160657（Papercut SMTP、9.3）、CVE-2026-160819／160938（XWiki Platform／OpenID Connect、各 9.3）、CVE-2026-157923／157948（Joomla! TZ Portfolio、各 9.3）、CVE-2026-160954（SOGo、9.3）、CVE-2026-160777／160778（HaloPSA、9.3／9.2）、CVE-2026-160887（Pangolin、9.3）、CVE-2026-160694（ITfoxtec.Identity.Saml2、9.1）、CVE-2026-160826（WonderCMS、9.1）、CVE-2026-160890／160891（dumbproxy／RouteDNS、各 9.1）、CVE-2026-160626（Nodemailer、8.3）、CVE-2026-160635（facileManager、8.7）、CVE-2026-160628（pH7Builder、8.6）、CVE-2026-160464／160465（GL.iNet ルーター、各 8.6／8.5）、CVE-2026-160627（GLAuth、8.2）、CVE-2026-145734／145756／145758／145759（HAProxy、各 7.5）、CVE-2026-160624／160623（RabbitMQ、7.1／5.3）、CVE-2026-55800（MinIO AIStor、7.1）、CVE-2026-160636（BorgBackup Server、7.1）、CVE-2026-160641（Vim の vimgoto プラグイン、5.7）など</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-critical">Critical</span> ／ <span class="badge-high">High</span> ／ <span class="badge-medium">Medium</span> 混在</td></tr>
+  <tr><th>影響</th><td>認証バイパス・認可欠如・OS コマンドインジェクション・SQL インジェクション・パストラバーサル・DoS などが中心。特に sshpiper は Kubernetes／YAML プラグインの TestPassword() で認証を回避され、ArangoDB は Foxx 管理操作や /_api/tasks、JWT フォルダモードに複数の重大な欠陥がある。XWiki／Papercut SMTP／SOGo／Nodemailer／ITfoxtec SAML2 など、基盤サービスやライブラリの連鎖的な影響に注意</td></tr>
+  <tr><th>対策</th><td>各ベンダーの修正版へ更新。詳細は NVD の各 CVE ページを確認</td></tr>
+</table>
+<p>NVD 登録 2026-12-28 00:19 UTC 〜 22:19 UTC（JST 09:19 〜 12-29 07:19）の新規分。</p>
+
+<h3>OpenClaw 2026.12.24-beta.3（2026-12-28 公開）- 権限変更後の再確認・シェルコマンド境界チェックなど安全側の修正</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>OpenClaw（セルフホスト型 AI エージェント基盤）2026.12.24-beta.3（pre-release、署名検証済み）</td></tr>
+  <tr><th>CVE</th><td>記載なし（セキュリティ強化を含むリリース）</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-medium">参考</span> CVE 採番なし</td></tr>
+  <tr><th>影響</th><td>待機中のメッセージを実行したり進行中の返信へ引き渡す前にアクセスを再確認し、権限が変わっても送信者が書き込み可能な場合はキューに留める修正、バックグラウンドのコマンド結果・スケジュールジョブ・再起動後に再開した返信が、そのルームの通常メッセージと同じサーバ／親チャネルのツール設定に従う修正、プラグインが圧縮・リセット時に会話アクセスを要する修正、MCP イベントで起動した自動化が元グループのツール制限に従う修正、Codex が許可フォルダ内でもファイル除外を尊重し、シェルコマンドの境界を実行前に検査する修正、Doctor が QQBot プラグインのグループツール無制限を警告する変更などを含む</td></tr>
+  <tr><th>対策</th><td>各チャネルの最新版へ更新</td></tr>
+</table>
+
+<h3>Hermes Agent v1.1.2（2026-12-28 公開）- 343 PR をまとめたパッチリリース（セキュリティ特化の記載なし）</h3>
+<table class="cve-table">
+  <tr><th>製品</th><td>Hermes Agent（NousResearch）v1.1.2（安定版）／同日 canary.20261228T065539Z-v1.1.2 も公開</td></tr>
+  <tr><th>CVE</th><td>記載なし</td></tr>
+  <tr><th>深刻度</th><td><span class="badge-medium">参考</span> CVE 採番なし</td></tr>
+  <tr><th>影響</th><td>v1.1.1 以降の 343 PR（非マージコミット 1,128 件、変更ファイル 2,583 件）を全チャネル向けにロールアップ。デスクトップのファイル版管理、マシン間グループチャット、メモリ変更のレビューダイアログ、保護されたファイル書き込みの承認カードへの差分表示などを含む。リリース説明にセキュリティ特化の記載はない</td></tr>
+  <tr><th>対策</th><td><code>hermes update</code> または各チャネルの最新版へ更新</td></tr>
+</table>
+<p>Claude Code は対象期間内に新規リリースなし（最新は 2.1.358、2026-12-24 公開）。</p>
+
+<hr>
+
+<!-- 📊 トレンドインシデント セクション -->
+<h2>📊 トレンドインシデント</h2>
+
+<h3>イオン（イオンリテール）- ネットスーパー「おうちでイオン イオンネットスーパー」がサイバー攻撃、サービスを一時停止（2026-12-28 公表）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>イオンリテール（イオングループの食品・日用品スーパー）</td></tr>
+  <tr><th>事象</th><td>2026-12-26 に e コマースサイト「おうちでイオン イオンネットスーパー」に対する第三者のアクセスを確認。システムの安全確保と復旧のためサイトを一時停止し、影響など詳細を調査中。停止前に確定していた注文（予約商品含む）は予定どおり配達する方針。再開時期については安全性・復旧状況を確認のうえ改めてアナウンス予定</td></tr>
+  <tr><th>影響</th><td>生活インフラに近い小売大手のネットスーパーが停止。詳細な流出範囲は調査中で、公表時点で個人情報流出の言及はない</td></tr>
+  <tr><th>出典</th><td>Security NEXT 2026/12/28（イオンリテール発表に基づく）</td></tr>
+</table>
+
+<h3>三井不動産リアルティ - 「三井のリハウス」不動産査定システムが侵害、顧客情報などが流出（2026-12-28 公表）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>三井不動産リアルティ</td></tr>
+  <tr><th>事象</th><td>2026-12-08 に「三井のリハウス」不動産査定システムが侵害されたことを確認。その後の調査で、同システムに保存されていた個人情報を含むファイルが外部へ流出したことが判明した。被害拡大防止のため対象サーバを停止し、個人情報保護委員会へ報告。関連する「三井のリハウス」売却サポートページは安全性が確認されるまで一時停止している</td></tr>
+  <tr><th>影響</th><td>同社およびグループ4社へ不動産の査定を依頼した顧客の氏名・住所・電話番号・メールアドレス・査定対象物件の所在地やマンション名・査定価格など 733 件。ほか、査定対象物件周辺の成約・売り出し事例 389 件、不動産および所有者の情報を含む登記情報 3,012 件、他社の会社情報と担当者情報 1,239 件、同社従業員の氏名 1,073 件なども流出が確認されている</td></tr>
+  <tr><th>出典</th><td>Security NEXT 2026/12/28（同社発表に基づく）</td></tr>
+</table>
+
+<h3>高桑美術印刷 - 包装資材通販サイト「箱マイスター」で約1万5,641件の個人情報が流出した可能性（2026-12-28 公表）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>高桑美術印刷（包装資材通販サイト「箱マイスター」運営）</td></tr>
+  <tr><th>事象</th><td>2026-12-09 に同サイトが不正アクセスを受けた可能性が判明し同日サイトを停止。調査の結果、2026-10-10 および 10-11 に同サイトの一部機能が悪用され、第三者がアクセスした痕跡を確認した。使用していたソフトウェアの脆弱性が悪用されたことが原因とみられ、10-10 時点で保存されていた会員情報 推計 15,641 件が外部へ流出した可能性がある</td></tr>
+  <tr><th>影響</th><td>氏名・性別・生年月日・住所・電話番号・メールアドレス・会社名・職業・会員番号・会員登録状況・初回購入日・最終購入日・購入回数・保有ポイント・ポイント有効期限・顧客に関する管理メモなど</td></tr>
+  <tr><th>出典</th><td>Security NEXT 2026/12/28（同社発表に基づく）</td></tr>
+</table>
+
+<h3>メニコン（続報）- コンタクトレンズ関連の複数システムで侵害、12-11 にもグループサービスで不正アクセス（2026-12-28 公表）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>コンタクトレンズメーカー メニコン</td></tr>
+  <tr><th>事象</th><td>コンタクトレンズ注文サービス「ClickMiru」では、サーバが外部から第三者によるアクセスを受けたことを 2026-12-02 に検知し、会員 813 件の個人情報が流出した可能性があることが判明した（12-04 公表・既報）。あわせて 2026-12-11 にも、メニコングループが展開する一部のサービスで第三者による不正アクセスを確認。脆弱性が確認されたとしてサービスを一時停止し、対応・メンテナンスを実施している</td></tr>
+  <tr><th>影響</th><td>ClickMiru 会員の氏名・住所・電話番号・生年月日・性別・メールアドレス・Menicon ID・顧客ID・レンズ規格など 813 件。グループサービスへの影響範囲は調査中</td></tr>
+  <tr><th>出典</th><td>Security NEXT 2026/12/28（同社発表に基づく・12-20 朝刊の既報案件の続報）</td></tr>
+</table>
+
+<h3>福岡県 - 委託先が測量・登記関連の書類を紛失（2026-12-28 公表）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>福岡県 農林業総合試験場 豊前分場（受託: 福岡県公共嘱託登記土地家屋調査士協会）</td></tr>
+  <tr><th>事象</th><td>委託先の土地家屋調査士が、業務に関する立会証明書兼筆界承諾書を紛失。2026-10-03 に個人情報を含む書類を携帯して業務外の施設に立ち寄った後に所在不明となった。シュレッダー処分分を含め各所を確認したが発見できていない。対象となる土地所有者を訪問して経緯を説明し謝罪している</td></tr>
+  <tr><th>影響</th><td>添付資料に土地所有者 25 人分の氏名・登記簿上の住所・所有地番・地目・地積、承諾書に署名した 3 人の氏名・住所・電話番号・印影</td></tr>
+  <tr><th>出典</th><td>Security NEXT 2026/12/28（福岡県発表に基づく）</td></tr>
+</table>
+
+<h3>日本クレジット協会 - カード情報漏えい（懸念）時の対応ガイドを公開（2026-12-28 公表）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>日本クレジット協会</td></tr>
+  <tr><th>事象</th><td>2026-12-25 付で「カード情報漏えい（懸念）時の対応ガイド（加盟店様向け）」を第1版として公開。発覚から初動対応、調査、顧客への通知・公表、再発防止、カード決済の再開までの手順とチェックシートを示した</td></tr>
+  <tr><th>影響</th><td>初動では、クレジットカード情報を保存するデータベースのネットワークからの切り離しや新規カード決済の停止を挙げ、契約先すべてのカード会社・決済代行会社への即時連絡と、原因究明に向けた証拠保全の重要性を強調。想定される最大のリスクを考慮した顧客通知を求めている</td></tr>
+  <tr><th>出典</th><td>Security NEXT 2026/12/28（日本クレジット協会 公表に基づく）</td></tr>
+</table>
+
+<h3>【海外】米 Orlando Health - AI ペネトレーションテストツール「ARTEX」による攻撃で電子システム・電話回線が停止（2026-12-28 に piyolog がまとめ公開）</h3>
+<table class="cve-table">
+  <tr><th>組織</th><td>米フロリダ州の医療機関 Orlando Health（系列のアラバマ州 Baptist Health にも波及）</td></tr>
+  <tr><th>事象</th><td>2026-12-20 夜に一部の技術システムを自らオフライン化。12-21 にサイバー事象が複数の電子システムと電話回線に影響していると公表し、12-24 には AI を利用したハッキングツール「ARTEX」から一部システムを防御していると説明した。12-23 「脅威を大幅に封じ込めた」、12-26 「インシデントは封じ込めたと考えている」と段階的に公表</td></tr>
+  <tr><th>影響</th><td>電子カルテ（Epic）や院内メール・オンライン会議が利用できず、紙運用へ切り替え。一部手術の延期、予約変更、画像検査の遅延が発生。12-23 に患者・看護師が少なくとも3件の集団訴訟を提起。恐喝グループ「Vortex」が11月に約10.91GB・2.1万件超のファイルを得たと主張している点にも言及されている（同組織は確認せず）</td></tr>
+  <tr><th>出典</th><td>piyolog「『ARTEX』による攻撃を受けた米Orlando Healthのシステム停止についてまとめてみた」（2026-12-28 14:56 公開）ほか</td></tr>
+</table>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
