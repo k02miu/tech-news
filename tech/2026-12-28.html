@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-28 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-28 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 新規リリースなし（最新 v2.1.358）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは v2.1.358（2026-12-24 15:08 JST 公開）です。RSS フィード（code.claude.com/docs/en/changelog/rss.xml）に含まれる最新項目も同日付の v2.1.358 となっております。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a></p>
+
+<h2>🤖 Hermes Agent — canary 1 件（canary.20261227T064431Z-v1.1.1）</h2>
+<p>対象期間内にプレリリースが 1 件公開されました。canary.20261227T064431Z-v1.1.1 が 2026-12-27 16:22 JST に公開されております。安定版の最新は v1.1.1（2026-12-25 05:49 JST 公開）で、対象期間より前のものとなります。</p>
+
+<h3>🔧 改善</h3>
+<ul>
+  <li><strong>Compaction</strong>: ハンドオフ・ハンドオフ駆動・リプレイのクリーンアップを単一のアセンブリに統合しました。</li>
+  <li><strong>Web</strong>: プレーン JSON の条件付きレスポンスにファストパスを設け、非同期ルートをオフロードしました。</li>
+  <li><strong>Inbox</strong>: <code>inbox.list</code> のセッション要約読み取りを 2 回の SQL クエリにバッチ化しました。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>Nous プロバイダ</strong>: 一時停止中もプランモデルからプロバイダが見える状態を保持するよう修正しました。</li>
+  <li><strong>Compaction</strong>: 旧ビルドがローテーションしたセッションに対する読み取り側のリカバリを維持しました。</li>
+  <li><strong>Web</strong>: 条件付きリストのファストパスで <code>_sa</code> キーの除去が保たれるよう修正しました。</li>
+  <li><strong>Timeline</strong>: 空白違いの合成プレフィックスを厳密なプレビュー用フィルタに通すよう修正しました。</li>
+  <li><strong>Profiles</strong>: キャッシュスライスの期限切れ処理、サブエージェントスコープとオーナー規則のキー付け、単一実行キャッシュの統合を行いました。</li>
+  <li><strong>Models</strong>: ストアロック下でのスコープ付き認証メモのバイパスと、スコープの所有スレッドへの紐付けを修正しました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261227T064431Z-v1.1.1">canary.20261227T064431Z-v1.1.1</a></p>
+
+<h2>🐙 OpenClaw — 新規リリースなし（最新 v2026.12.21）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は v2026.12.21（2026-12-26 08:17 JST 公開）です。</p>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.21">OpenClaw v2026.12.21</a></p>
+
+<h2>🐋 Orca — v1.4.324</h2>
+<p>対象期間内にデスクトップ版 v1.4.324（2026-12-27 18:30 JST 公開）と、モバイル関連のプレリリース 2 件（android-v0.0.85: 2026-12-27 09:16 JST 公開、mobile-ios-symbols-v0.0.85: 2026-12-28 01:49 JST 公開）が確認されました。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>GitHub タスクのボットへの送信</strong>: Tasks ページの GitHub Issue・Pull Request・プロジェクト行のメニューから「Send to bot…」を選び、ボットとメモを指定して新しいチャットを開始できるようになりました。</li>
+  <li><strong>エージェント操作中のブラウザタブ</strong>: エージェントが制御しているブラウザタブに淡い紫の内側グローと大きめのカーソルが表示されます。</li>
+  <li><strong>Android でのワークスペース動画保存</strong>: Android 10 以降で動画プレビューのメニューから「Save video」を選べます（モバイルアプリの更新が必要）。</li>
+  <li><strong>表計算セルの貼り付け</strong>: Orca の Markdown エディタに表計算のセルを貼り付けると編集可能なテーブルになります。</li>
+  <li><strong>ボットのファイル表示</strong>: ボットが Slack・Telegram・Feishu/Lark・iMessage へ送ったファイルや画像が、デスクトップとスマートフォンの Orca チャット内に表示されます。</li>
+  <li><strong>ローカル CLI の自動更新を拡大</strong>: 自動更新が有効な場合、Apple Silicon の Codex（npm インストール）、macOS/Linux の OpenCode 2 ネイティブ版、macOS の Claude Code アプリバンドルもアイドル時に更新します。</li>
+  <li><strong>待機時の負荷軽減</strong>: 非表示ウィンドウのバックグラウンド更新を遅延させ、アイドル時のファイルウォッチャーを休止させ、長い Markdown の表示を滑らかにしました。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li><strong>ブラウザ起動</strong>: ペアサーバ上のブラウザで、長い貼り付けテキストを含むエージェントを起動できるよう修正しました。</li>
+  <li><strong>エージェントとターミナル</strong>: 利用上限時の Codex の未送信下書きを保持し、利用上限後の継続時に利用可能なアカウントを直接選択し、アカウント切替時に Claude の応答が途切れないよう修正しました。</li>
+  <li><strong>リモートホストと WSL</strong>: 起動時再接続が無効な場合に切断済み SSH サーバへ「Connect」ボタンを表示し、WSL ターミナルのログイン確認中に「Retry」を提示するよう修正しました。</li>
+  <li><strong>エディタの復旧</strong>: 未保存のエディタ内容がオフラインサーバや WSL ディストリを待っている場合に「Open here」付きの通知を表示します。</li>
+  <li><strong>スマートフォン（OTA）</strong>: 512 KiB 超の HTML 添付をページとして表示し、新しいブラウザタブで既定のホームページを開き、diff 表示後もドッキングパネルを開いたまま保持します。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.324">Orca v1.4.324</a> ／ <a href="https://github.com/stablyai/orca/releases/tag/android-v0.0.85">android-v0.0.85</a> ／ <a href="https://github.com/stablyai/orca/releases/tag/mobile-ios-symbols-v0.0.85">mobile-ios-symbols-v0.0.85</a></p>
+
+<h2>⚡ Next.js</h2>
+<ul>
+  <li><strong>v16.6.0-canary.38</strong>（2026-12-28 08:53 JST 公開）: プレリリース（canary）が公開されました。安定版の新規リリースはなく、最新安定版は v16.5.3（2026-12-17 23:03 JST 公開）です。</li>
+</ul>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.38">Next.js v16.6.0-canary.38</a></p>
+
+<p class="empty-notice"><strong>Claude Code</strong>（対象期間内の新規リリースなし）、<strong>OpenClaw</strong>（対象期間内の新規リリースなし）、<strong>AWS</strong>（最新のお知らせは 2026-12-25 03:09 JST 公開分で対象期間外）、<strong>GCP</strong>（最新のリリースノートは 2026-12-26 付で対象期間外）、<strong>React</strong>（最新は v19.3.1、2026-10-15 02:06 JST 公開）、<strong>Python / Django / Java / Spring Boot / Hono / Claude API・SDK</strong>（Spring Boot 最新 v4.2.1、Hono 最新 @hono/aws-lambda@1.0.4、anthropic-sdk-python 最新 v2.25.0、claude-agent-sdk-python 最新 v0.2.205 で、いずれも対象期間外）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。<strong>Azure</strong> につきましては、公式アップデート情報の取得がタイムアウトおよび 403 となり、本日の確認ができませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
