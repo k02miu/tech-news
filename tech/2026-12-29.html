@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-29 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-29 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 新規リリースなし（最新 v2.1.358）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは v2.1.358（2026-12-24 15:08 JST 公開）です。公式 RSS フィード（code.claude.com/docs/en/changelog/rss.xml）の最新項目も同日付の v2.1.358 となっております。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a></p>
+
+<h2>🤖 Hermes Agent — v1.1.2（安定版）</h2>
+<p>対象期間内に安定版 v1.1.2 が 2026-12-28 11:40 JST に公開されました。あわせて canary ビルドが 2 件（canary.20261228T024322Z-v1.1.2: 2026-12-28 12:21 JST 公開、canary.20261228T065539Z-v1.1.2: 2026-12-28 16:33 JST 公開）公開されております。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>パッチリリースの集約</strong>: v1.1.1 以降にマージされた 343 件の PR を、デスクトップアプリ（macOS / Windows / Linux AppImage）、Microsoft Store アプリ、CLI、Docker、Hermes Cloud の全チャネル向けにまとめた安定版です。</li>
+  <li><strong>タスクの定期実行を提案するカード</strong>: 繰り返し実行するのに適したタスクの完了後に、スケジュール実行を提案するカードを表示します。許可しなければ保存されず、1 チャットにつき最大 1 回、次のメッセージ入力で閉じます（新規インストールかつ利用統計を共有する環境の半数が対象の試験的機能）。</li>
+  <li><strong>Desktop のファイル履歴</strong>: ファイルのバージョン履歴をプレビュー・比較・復元できるようになりました。</li>
+  <li><strong>その他</strong>: エージェントが表示したファイルの「エクスプローラーで表示」、セットアップ不要のマシン間グループチャット、Windows ホストでの保存済み SSH マシン、保留中のメモリ変更のレビューダイアログ、保護されたファイル書き込みの承認カード上での差分表示、テキスト／Markdown プレビューの長い行の折り返し、Nous プラン上限到達時のオプトイン式フォールバック、長時間チャット・チャット切替・ビジーなゲートウェイの速度改善、プラグインカタログの大量追加。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2">Hermes Agent v1.1.2</a> ／ <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261228T024322Z-v1.1.2">canary.20261228T024322Z-v1.1.2</a> ／ <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261228T065539Z-v1.1.2">canary.20261228T065539Z-v1.1.2</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.24-beta.3 ほか</h2>
+<p>対象期間内に 4 件のリリースが公開されました。安定版 v2026.12.22（2026-12-28 14:32 JST 公開）、ベータ版 v2026.12.24-beta.2（2026-12-29 04:23 JST 公開）および v2026.12.24-beta.3（2026-12-29 05:38 JST 公開）、extended-stable の v2026.11.35（2026-12-29 05:28 JST 公開）です。published_at が最も新しいのは v2026.12.24-beta.3 です。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>v2026.12.22（安定版）</strong>: 292 コミット・259 プルリクエスト・82 コントリビュータの定期リリースです。詳細は公式リリースノートをご参照ください。</li>
+  <li><strong>共有ゲートウェイの再接続</strong>（beta.3）: 再接続時に前のアカウントの保存済みチャットが消去され、New Session には自分の最近のセッションだけが表示されます。</li>
+  <li><strong>返信直後のメッセージ</strong>（beta.3）: 返信が完了した瞬間に送られたメッセージが応答されない問題を修正しました。</li>
+  <li><strong>スキル強制置換</strong>（beta.3）: 強制的なスキル置換時に、ローカルの Git チェックアウトを保持するようになりました。</li>
+  <li><strong>Doctor の allowlist 修復</strong>（beta.3）: 修復時に、Telegram グループアクセスや Matrix ダイレクトメッセージを含むメッセージ許可設定を保持します。</li>
+  <li><strong>障害中のキュー</strong>（beta.3）: プラットフォーム障害中にキューされたメッセージが、10 分以上経過しても復旧後に送信されます。</li>
+  <li><strong>長いチャットの操作</strong>（beta.3）: PostgreSQL での非常に長いチャットの開閉・アーカイブ、SQLite での大きな履歴のフォークがワーカーを枯渇させずにできるようになりました。</li>
+  <li><strong>自動要約のフォールバック</strong>（beta.3）: 自動要約がレート制限に達した際、フォールバックモデルを試してチャットを継続します。Control UI でオフライン時に書いたメッセージはチャット準備完了まで待機し、一時停止したキューは Resume ボタンを保持します。</li>
+  <li><strong>デバイスチャットの未保存ファイル</strong>（beta.2）: ゲートウェイの停止やコマンド中断で更新が途切れても、未保存ファイルを復旧用に保持します。</li>
+  <li><strong>API キーの分離</strong>（beta.2）: あるエージェント用に API キーを保存しても、他エージェントが使う共有キーが置き換わらなくなりました。</li>
+  <li><strong>ブラウザ自動化の安全性</strong>（beta.2）: ページが変化した際に古い参照を拒否し、誤った入力欄に文字を入力しないようになりました。</li>
+  <li><strong>extended-stable v2026.11.35</strong>: Anthropic 経由で Claude Opus 5.6 / Sonnet 5.6 が利用可能になり（明示的なモデル固定は維持）、Gemini API キーのセッションで長いツール呼び出し中の引数ストリーミング、Kimi Code での K3.2 Flash 対応、Docker Desktop for Mac のバインドマウント向け SQLite ロールバックジャーナル利用などを含みます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.3">v2026.12.24-beta.3</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.2">v2026.12.24-beta.2</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.22">v2026.12.22</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.35">v2026.11.35</a></p>
+
+<h2>🐋 Orca — v1.4.326</h2>
+<p>対象期間内にデスクトップ版 v1.4.326（2026-12-29 06:09 JST 公開）、Android 版 android-v0.0.86（2026-12-28 22:43 JST 公開）、iOS シンボル mobile-ios-symbols-v0.0.86（2026-12-29 00:17 JST 公開）が確認されました。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>v1.4.326</strong>: v1.4.325 を基に、ターミナルのクラッシュ 1 件を修正し、Bot 設定のガイドを追加したビルドです。</li>
+  <li><strong>統合サイドバー（実験的）</strong>: スレッドとワークスペースを 1 つのリストにまとめ、プロジェクトを先に選ばずにチャットを開始できるスタートページが追加されました（既定ではオフ、Settings → Experimental → Unified sidebar で有効化）。</li>
+  <li><strong>Bot の制御</strong>: 「Use worker agents」「Track tasks and questions」をグローバルまたは Bot ごと（スマートフォンを含む）にオフにし、Bot 自身に処理させてチャットで直接返信させられます。GitLab・Linear・Jira のタスクを Bot に送信でき、Muse Code と ZCode のネイティブ対応、モバイル体験の高速化も含まれます。</li>
+  <li><strong>Android v0.0.86</strong>: 起動時と Relay 接続の高速化、タスクから新規チャットで Bot を起動、返信やパッセージ単位の引用、Claude Code と OpenCode ビューのワンタップ切替、モバイルのエージェントセッション名を「Threads」に統一、多言語の翻訳拡充。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.326">Orca v1.4.326</a> ／ <a href="https://github.com/stablyai/orca/releases/tag/android-v0.0.86">android-v0.0.86</a> ／ <a href="https://github.com/stablyai/orca/releases/tag/mobile-ios-symbols-v0.0.86">mobile-ios-symbols-v0.0.86</a></p>
+
+<h2>⚡ Next.js</h2>
+<ul>
+  <li><strong>v16.6.0-canary.39</strong>（2026-12-29 08:45 JST 公開）: プレリリース（canary）が公開されました。安定版の新規リリースはなく、最新安定版は v16.5.3（2026-12-17 23:03 JST 公開）です。</li>
+</ul>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.39">Next.js v16.6.0-canary.39</a></p>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+<ul>
+  <li><strong>AWS</strong>: <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/">AWS IoT Core がカスタムドメイン向けに P-384 サーバー証明書をサポート</a>（2026-12-29 03:31 JST 公開）。ECDSA P-384 キーによる 192 ビット強度の証明書を ACM から作成し、カスタムドメインの TLS 接続に利用できます。追加料金はかかりません。</li>
+  <li><strong>AWS</strong>: <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/">AWS Quick の Flows 自動化・リサーチ・強化されたチャットエージェントが GovCloud (US-West) に展開</a>（2026-12-29 00:00 JST 公開）。フローはチャットでの説明から構築され、オンデマンドまたはスケジュールで実行できます。</li>
+  <li><strong>GCP</strong>: 最新のリリースノートは 2026-12-26 付で、対象期間内の新規項目は確認されませんでした。</li>
+</ul>
+
+<p class="empty-notice"><strong>Claude Code</strong>（対象期間内の新規リリースなし）、<strong>Azure</strong>（公式アップデート情報の取得がタイムアウトとなり、本日の確認ができませんでした）、<strong>GCP</strong>（最新のリリースノートは 2026-12-26 付で対象期間外）、<strong>React</strong>（最新安定版 v19.3.1、2026-10-15 02:06 JST 公開）、<strong>Python / Django / Java / Spring Boot / Hono / Claude API・SDK</strong>（Spring Boot 最新 v4.2.1 は 2026-12-18 18:49 JST 公開、Hono 最新 v5.0.6 は 2026-12-26 13:12 JST 公開、anthropic-sdk-python 最新 v2.25.0、claude-agent-sdk-python 最新 v0.2.205 は 2026-12-24 13:39 JST 公開で、いずれも対象期間外）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
