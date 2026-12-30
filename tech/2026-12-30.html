@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-30 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2026-12-30 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 新規リリースなし（最新 v2.1.358）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは v2.1.358（2026-12-24 15:08 JST 公開）です。公式 RSS フィード（code.claude.com/docs/en/changelog/rss.xml）の最新項目も同日付の v2.1.358 となっております。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a></p>
+
+<h2>🤖 Hermes Agent — canary.20261229T064713Z-v1.1.2</h2>
+<p>対象期間内に canary ビルド canary.20261229T064713Z-v1.1.2 が 2026-12-29 16:44 JST に公開されました。安定版の新規リリースはなく、最新安定版は v1.1.2（2026-12-28 11:40 JST 公開）です。published_at が最も新しいのは上記 canary ビルドです。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Codex の WebSocket 効率化</strong>: ChatGPT ログインの Codex リクエストが 1 本の WebSocket を維持し、新規項目だけを送信するようになりました。</li>
+  <li><strong>コンパクション（圧縮）Phase 2 の基盤</strong>: エンジンのロール、CompactionConfig、CompactionTurnState、apply_config、lint スコープを追加し、agent/context_compressor.py を agent/compaction/ 配下へ移動しました。</li>
+  <li><strong>改行の描画</strong>: CLI・TUI・チャット各プラットフォームの表と本文で &lt;br&gt; の改行が反映されます。</li>
+  <li><strong>スキル追加</strong>: ゲートウェイ:talaria 向けマネージドゲートウェイのスキルガイドを追加しました。</li>
+  <li><strong>プラグインカタログ</strong>: agent-monitor、my-inbox、domguard、visual-memory、bluechatbox など多数のプラグインを追加・更新しました。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li>AGENTS.md という名前の名前付きパイプがあると全セッションが 5 秒停止していた問題を、即座にスキップするよう修正しました。</li>
+  <li>MCP の起動ディスカバリが中断されても、後続のスレッドが中断されなくなりました。</li>
+  <li>cron の named-topic 配信が、トップレベルのユーザー別スレッド設定に従うようになりました。</li>
+  <li>ルーティングされたサブエージェントは、そのプロファイルが持つツールだけを受け取るようになりました。</li>
+  <li>Kanban で既存カードを再解決する際、記述どおりの worktree パスを保持するようになりました。</li>
+  <li>CLI のコンパクト表示が 1000K のロールオーバーで正しく表示されるよう、共通実装に委譲しました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261229T064713Z-v1.1.2">canary.20261229T064713Z-v1.1.2</a> ／ <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2">v1.1.2（安定版）</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.23</h2>
+<p>対象期間内に安定版 v2026.12.23 が 2026-12-29 15:20 JST に公開されました。183 プルリクエスト・25 の直接コミット・69 コントリビュータによる、会話の多いチャットでの追いメッセージ、再接続後の取りこぼし、プラグイン更新、モデル切替に焦点を当てたパッチリリースです。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>送信直後の操作</strong>: 送信ボタンの素早いダブルクリック／ダブルタップが返信をキャンセルする問題を修正し、送信後 700 ミリ秒は Stop ボタンの操作を無視します（Esc は即時有効）。</li>
+  <li><strong>オフライン送信の再送</strong>: オフラインで書いたメッセージが、混雑したチャットへ再接続した際にエラーにならず、キューに保持されてチャットが空き次第再試行されます。</li>
+  <li><strong>共有ゲートウェイの New Session</strong>: パーソナルプロファイルで、選択中エージェントの自分が所有・書込み・メンションされた最近のチャット（非表示を除く）が表示され、未読やメンション元も示されます。</li>
+  <li><strong>モデル切替の案内</strong>: プロバイダーが指定ランタイムで未登録モデルを拒否した際の再試行／別モデル選択の指針、および Models のアクセスチェックでアカウント変更や Clear custom order の案内が表示されます。</li>
+  <li><strong>自動要約のフォールバック</strong>: 長いチャットの自動要約でレート制限に達した際、フォールバック設定があれば別アカウントや許可されたバックアップモデルを試します。</li>
+  <li><strong>更新の診断</strong>: プラグイン更新は成功したが有効なプラグインの読込に失敗した場合、更新状態が警告し、<code>openclaw plugins doctor</code> で診断できるようになりました。</li>
+  <li><strong>メモリ検索のモデル検査</strong>: Models ページが、メモリ検索専用モデルについてはチャットではなく埋め込みの検査を行うようになりました（<code>openclaw models status --probe</code> も同様）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.23">OpenClaw v2026.12.23</a> ／ <a href="https://docs.openclaw.ai/releases/2026.12.23">リリースノート（docs）</a></p>
+
+<h2>🐋 Orca — v1.4.327</h2>
+<p>対象期間内にデスクトップ版 v1.4.327（2026-12-30 03:19 JST 公開）、Android 版 android-v0.0.87（2026-12-30 02:35 JST 公開、プレリリース）が確認されました。published_at が最も新しいのは v1.4.327 です。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>新スレッドランチャー</strong>: プロジェクトを選ばずに、ワンクリックで任意のエージェントや Bot とチャットを開始できます。コンポーザーの上に Chat と直近のプロジェクト、ターミナル・ブラウザ・新規ファイルのクイックオープン、ホスト選択が並びます。</li>
+  <li><strong>Threads V2（実験的）</strong>: エージェントを 15 分・1 時間・3 時間・翌日・来週・任意時刻までスヌーズでき、Mark as done で処理済みを管理できます。Threads と Workspaces のビューはいつでも切替可能です（Settings → Experimental → Unified sidebar で有効化、新規ユーザーは既定でオン）。</li>
+  <li><strong>エージェント状態のローダー</strong>: 実行中のエージェントが回転する黄色いリングに代えて流れるドットを表示するようになりました（Settings → Experimental → New agent loader で元に戻せます）。</li>
+  <li><strong>タブ・ペインの移動</strong>: チャット、ターミナル、ブラウザ、エディタのタブや分割ペインを、サイドバーの別ワークスペースや別ウィンドウへドラッグして移動できます。パネルのリサイズも滑らかになりました。</li>
+  <li><strong>Bots 設定の制御</strong>: Settings → Bots（および Bot ごと、モバイルは OTA）で「Use worker agents」「Track tasks and questions」をオフにし、Bot 自身にコード作業をさせてチャットで直接返信させられます。</li>
+  <li><strong>Windows on ARM</strong>: ネイティブ ARM64 インストーラ（orca-windows-setup-arm64.exe）を同梱しました。</li>
+  <li><strong>Android v0.0.87</strong>: 「+」の 1 つの入力欄から新しいワークスペース／既存ワークスペースのチャット／Bot チャットを開始でき、マシンのライブモデル一覧から選択できます。Home の Needs you は 3 件表示と View all ボタンを備え、Bot の画面では 1 時間後にスヌーズできます。Linear・GitHub タスクはスクリーンショットをインライン表示し、コメントのリアクション絵文字も表示されます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.327">Orca v1.4.327</a> ／ <a href="https://github.com/stablyai/orca/releases/tag/android-v0.0.87">android-v0.0.87</a></p>
+
+<h2>⚡ Next.js</h2>
+<ul>
+  <li><strong>v16.6.0-canary.40</strong>（2026-12-30 08:44 JST 公開）: プレリリース（canary）が公開されました。安定版の新規リリースはなく、最新安定版は v16.5.3（2026-12-17 23:03 JST 公開）です。</li>
+</ul>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.40">Next.js v16.6.0-canary.40</a></p>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+<ul>
+  <li><strong>AWS</strong>: <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/">Amazon EC2 の Allowed AMIs が Organizations と OU に対応</a>（2026-12-30 04:50 JST 公開）。組織や OU 単位で利用可能な AMI を制限できるようになりました。</li>
+  <li><strong>AWS</strong>: <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/">Amazon Connect Customer でエージェントごとに ACW（After Contact Work）を無効化可能に</a>（2026-12-30 03:00 JST 公開）。</li>
+  <li><strong>AWS</strong>: <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/">Amazon RDS Blue/Green Deployments がデータベース暗号化の変更を最小ダウンタイムでサポート</a>（2026-12-30 02:00 JST 公開）。</li>
+  <li><strong>Azure</strong>: 最新のアップデートは 2026-12-29 01:59 JST 公開分（Public Preview: One click upgrade to Hyperscale）で、対象期間内の新規項目は確認されませんでした。</li>
+  <li><strong>GCP</strong>: 最新のリリースノートは 2026-12-28 付で、対象期間内の新規項目は確認されませんでした。</li>
+</ul>
+
+<p class="empty-notice"><strong>Claude Code</strong>（対象期間内の新規リリースなし）、<strong>React</strong>（最新安定版 v19.3.1、2026-10-15 02:06 JST 公開）、<strong>Python / Django / Java / Spring Boot / Hono / Claude API・SDK</strong>（Django 最新 6.1.4、Python 最新 3.15.3、Spring Boot 最新 v4.2.1 は 2026-12-18 18:49 JST 公開、Hono 最新 v5.0.6 は 2026-12-26 13:12 JST 公開、anthropic-sdk-python 最新 v2.25.0 は 2026-12-23 03:33 JST 公開、claude-agent-sdk-python 最新 v0.2.205 は 2026-12-24 13:39 JST 公開で、いずれも対象期間外）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
