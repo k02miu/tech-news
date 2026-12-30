@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-31 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2026-12-31 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 2026-12-30 08:00 〜 2026-12-31 08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<p>対象期間の後半（12-30 夕方〜12-31 朝）に NVD へ published された CVE だけでも約 280 件にのぼり、AI エージェント／MCP サーバ、Linux 基盤、Web アプリ基盤に実害の大きいものが目立ちます。国内では小学館の大規模な不正アクセスが公表されました。以下、優先度の高いものを掲載いたします。</p>
+
+<h3>Hermes Agent 1.0.1 未満 - URL 安全フィルタが NAT64／6to4 表現を認識できずクラウドメタデータへ SSRF<span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162417</td></tr>
+<tr><th>深刻度</th><td><span class="badge-high">High</span> 7.7（CVSSv3.1、CNA: JFrog）</td></tr>
+<tr><th>影響製品</th><td>Hermes Agent 1.0.1 未満（例: 0.18.2）。GHSA-h5rp-wcjw-w9x7</td></tr>
+<tr><th>内容</th><td>プライベート URL を許可した構成で、URL 安全フィルタがクラウドインスタンスメタデータアドレス（169.254.169.254）の NAT64／6to4 エンコード表現を認識できないため、URL 取得系ツールへ細工した URL を渡せる攻撃者が、当該表現へのネットワーク経路がある配備でメタデータ（資格情報・構成）へ到達できる SSRF が成立します（CWE-184）</td></tr>
+<tr><th>公開</th><td>2026-12-30（NVD published 12-30、修正は 1.0.1）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162417" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162417</a> / <a href="https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-h5rp-wcjw-w9x7" target="_blank" rel="noopener noreferrer">GHSA-h5rp-wcjw-w9x7</a></td></tr>
+</table>
+<ul>
+<li>既定構成（プライベート URL を禁止）は本バイパスの影響を受けません。1.0.1 以降へ更新を。SSRF が成立しうる配備ではクラウド資格情報の確認・ローテーションもご検討くださいませ。</li>
+</ul>
+
+<h3>glibc - 26 年来のローカル権限昇格「glib*hit」で主要ディストロの既定構成が root 奪取（CVE-2026-136270）<span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-136270（通称 glib*hit）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-high">High</span></td></tr>
+<tr><th>影響製品</th><td>glibc 2.32 以降（または 2020 年のパーサ変更がバックポートされた版）かつ言語翻訳（ロケール）が導入された Linux。Debian 11〜13、Ubuntu Desktop 20.04〜26.04、RHEL 8／9、Fedora 45 Workstation、Amazon Linux 2023、openSUSE Leap 15.6、Arch Linux の既定構成で root 取得に成功</td></tr>
+<tr><th>内容</th><td><code>OUTPUT_CHARSET</code> 環境変数が十分にサニタイズされず setuid プログラム（su／sudo／passwd／umount）へ渡るため、攻撃者がエラーメッセージの文字集合を UTF-7 等に強制すると翻訳処理が終端を通常文字に変え、隣接メモリへ読み進んで攻撃者製コマンドを実行させる（メモリの範囲外からコマンドを読み込ませパスワードなしで root を得る）。glibc 2.2〜2.44 の <code>AT_SECURE</code> プログラムが対象</td></tr>
+<tr><th>公開</th><td>2026-12-30（BleepingComputer が詳細を報道。研究者が 11-11 に報告、glibc は 12-08 に secure 実行モードで <code>OUTPUT_CHARSET</code> を遮断する修正を公開）</td></tr>
+<tr><th>出典</th><td><a href="https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/" target="_blank" rel="noopener noreferrer">BleepingComputer 2026-12-30</a> / <a href="https://nvd.nist.gov/vuln/detail/cve-2026-136270" target="_blank" rel="noopener noreferrer">NVD CVE-2026-136270</a> / <a href="https://wakefield.co/research/glibc-local-privilege-escalation" target="_blank" rel="noopener noreferrer">Wakefield 解析</a></td></tr>
+</table>
+<ul>
+<li>Alpine Linux（musl）、ロケールを入れていない最小の Ubuntu サーバ／クラウドイメージ、ローカライズファイルを省いた一般的なコンテナイメージは影響外ですわ。</li>
+<li>ディストリビューションのパッケージマネージャで glibc を直ちに更新してくださいませ。AI エージェントを用いた文字集合処理の検証で発見された点も注目です。</li>
+</ul>
+
+<h3>CISA KEV 12-30 追加 - Broadcom VMware vCenter／PaperCut NG・MF／Trellix HX Console（対応期限 2027-01-02）<span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-149566（vCenter）、CVE-2026-94182（PaperCut）、CVE-2026-107101／107105／13403（Trellix HX Console）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span>／<span class="badge-high">High</span>（悪用確認済み）</td></tr>
+<tr><th>内容</th><td>VMware vCenter は sendmail ワークフローの OS コマンドインジェクションで、管理者権限を持つ認証済み攻撃者が vCenter 上で任意コマンドを実行できます。PaperCut NG／MF は Release Station の XML-RPC に弱い認証があり、未認証の遠隔攻撃者が有効な認証トークンを取得して保護機能へアクセスできるおそれ。Trellix HX Console は Host ヘッダ検証不備による認証バイパス（107101）と代替パス経由の認証バイパス（107105）、未認証 PDF 生成エンドポイントの SSRF（13403）で、3 件を連鎖させると任意ファイルのアップロード・任意コマンド実行に至ります</td></tr>
+<tr><th>公開</th><td>2026-12-30（CISA KEV に Date Added 2026-12-30、米行政機関の対応期限 2027-01-02）</td></tr>
+<tr><th>出典</th><td><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA KEV カタログ</a></td></tr>
+</table>
+<ul>
+<li>いずれも悪用が確認された脆弱性です。ベンダーの修正を適用し、侵害痕跡の調査もあわせてご実施くださいませ。</li>
+</ul>
+
+<h3>Cinc Server（Chef Server 系）- oc-id のパスワードリセットリンクが固定既定鍵で署名、未認証で任意ユーザーのパスワード再設定（CVE-2026-160458）<span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-160458</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.8（CVSSv3.1）</td></tr>
+<tr><th>影響製品</th><td>Cinc Server（Chef Server 系）の oc-id</td></tr>
+<tr><th>内容</th><td>oc-id がパスワードリセットリンクを公開ソースに同梱された固定の既定鍵で署名するため、未認証の遠隔攻撃者が任意ユーザー（組み込みスーパーユーザーを含む）のパスワードを再設定できます</td></tr>
+<tr><th>公開</th><td>2026-12-30（NVD published 12-30）</td></tr>
+<tr><th>出典</th><td><a href="https://cinc.sh/blog/2026/12/cve-2026-160458-oc-id-links/" target="_blank" rel="noopener noreferrer">Cinc ブログ CVE-2026-160458</a></td></tr>
+</table>
+
+<h3>Ubiquiti「UniFi OS」- 11 件を修正、低権限のネットワーク到達者による認証バイパス・機微情報取得<span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162355／162356（各 CVSSv3.1 9.6）／162357（9.0）ほか計 11 件</td></tr>
+<tr><th>影響製品</th><td>Ubiquiti UniFi OS</td></tr>
+<tr><th>内容</th><td>低権限でネットワーク到達可能な攻撃者が機微情報を取得し、アカウントの改変や認証バイパスが可能になります</td></tr>
+<tr><th>公開</th><td>2026-12-30（NVD published 12-30 09:18 UTC）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162355" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162355</a></td></tr>
+</table>
+
+<h3>WordPress 用プラグイン群（12-30 バッチ）- デシリアライズ 9.8・SQL インジェクション 9.3・権限昇格 9.8 など多数<span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-157155／158502／159730／160019（デシリアライズ 9.8）、CVE-2026-159755／158972（権限昇格 9.8）、CVE-2026-159389（コードインジェクション 9.9）、CVE-2026-159305／159678／159725／159748／159746（SQLi 9.3）、ほか XSS 7.1 系多数</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.8／9.9、<span class="badge-high">High</span> 9.3</td></tr>
+<tr><th>影響製品</th><td>Update URLs &amp; Quick and Easy、PeproDev Ultimate Invoice、AutomatorWP、Invoices for WooCommerce、9Map、Salon Booking System、WordLift、ShortPixel Image Optimizer ほか</td></tr>
+<tr><th>内容</th><td>信頼できないデータのデシリアライズによるオブジェクトインジェクション、SQL インジェクション、誤った権限割り当てによる権限昇格、コードインジェクションなど</td></tr>
+<tr><th>公開</th><td>2026-12-30（NVD published 12-30、主に Patchstack／Wordfence 採番）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157155" target="_blank" rel="noopener noreferrer">NVD CVE-2026-157155</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159389" target="_blank" rel="noopener noreferrer">NVD CVE-2026-159389</a></td></tr>
+</table>
+<ul>
+<li>対象プラグインの最新版へ速やかに更新してくださいませ。当該時間帯の新着は WordPress 関連が突出しており、公開エクスプロイトを伴うものも含まれます。</li>
+</ul>
+
+<h3>Puma（Ruby／Rack アプリサーバ）- 複数の脆弱性、7.2.5／8.0.6／8.1.5／8.2.1 等で修正<span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162729／162730／162778／162779／162781／162782 ほか</td></tr>
+<tr><th>影響製品</th><td>Puma（バージョンにより影響範囲が異なる。7.2.4／7.2.5、8.0.5／8.0.6、8.1.3／8.1.5、8.2.1 等が境界）</td></tr>
+<tr><th>内容</th><td>リクエストの解析処理やエラーログ出力（ErrorLogger）に関する複数の問題。詳細は各 GitHub Advisory を参照</td></tr>
+<tr><th>公開</th><td>2026-12-30〜31（NVD published 12-31 00:00 JST 以降のバッチ）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162730" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162730</a></td></tr>
+</table>
+
+<h3>MCP サーバ・AI ツール群 - MCPHub／mouse-mcp／comfyui-mcp／Passenger に複数の問題<span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162655／162657（MCPHub）、CVE-2026-162661（mouse-mcp）、CVE-2026-162197（comfyui-mcp）、CVE-2026-162452〜162456（Zaneris Passenger）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-high">High</span> 5.3〜7.8 ほか</td></tr>
+<tr><th>影響製品</th><td>MCPHub 0.11.11〜1.3.2 未満、SonicloudTech mouse-mcp 0.1.2 未満、comfyui-mcp 1.0.1 以下、Zaneris Passenger 0.5.11／0.5.12 未満</td></tr>
+<tr><th>内容</th><td>proxychains4 設定の安全でない一時ファイル、prompts/get の正規表現インジェクション、資格情報の平文送信、MCP データの読み取り専用バイパス、ワークスペース信頼のバイパスなど</td></tr>
+<tr><th>公開</th><td>2026-12-30（NVD published 12-30）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162657" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162657</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162452" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162452</a></td></tr>
+</table>
+<ul>
+<li>MCP 連携は権限が広く、影響が実運用に及びやすい領域ですわ。導入済みのサーバは修正版へ更新のうえ、公開（HTTP モード・外部到達性）していないかを点検くださいませ。</li>
+</ul>
+
+<h3>Python エコシステム - PDM／Pymemcache／xsdata／Youtube-dl-REST に複数（OS コマンドインジェクション 9.8 を含む）<span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162577（Youtube-dl-REST 9.8 OS コマンドインジェクション）、CVE-2026-162437（xsdata 8.8 コードインジェクション）、CVE-2026-162588（PDM 7.8 設定の外部制御）、CVE-2026-162449（Pymemcache 6.5 CRLF インジェクション）</td></tr>
+<tr><th>影響製品</th><td>Youtube-dl-REST（commit 77078080 まで）、xsdata 26.11.1 未満、PDM 2.7.0〜2.30.0 未満、Pymemcache 3.5.0〜4.0.0</td></tr>
+<tr><th>内容</th><td>Youtube-dl-REST は任意の OS コマンド実行、xsdata はコード生成器のコードインジェクション、PDM は <code>Core._inject_</code> 経由の構成外部制御、Pymemcache はキー検査での CRLF インジェクション</td></tr>
+<tr><th>公開</th><td>2026-12-30（NVD published 12-30 09:20〜15:00 UTC）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162577" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162577</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162437" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162437</a></td></tr>
+</table>
+
+<h3>Java 基盤 - Nessie／RESTEasy／Jpom／HCL BigFix Server Automation に複数<span class="badge-critical">Critical</span> <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162432（Nessie 9.1 認証バイパス）、CVE-2026-162492（Jpom 8.8 認可不備）、CVE-2026-103161（HCL BigFix Server Automation 9.1 平文送信）、CVE-2026-162651（RESTEasy 6.5 セキュリティコンテキスト）</td></tr>
+<tr><th>影響製品</th><td>Nessie 0.110.2 未満、Jpom 2.11.17 未満、HCL BigFix、RESTEasy</td></tr>
+<tr><th>内容</th><td>Nessie は NessieAuthMechanism の認証バイパス、Jpom は認可不備による操作、HCL BigFix Server Automation は機微情報の平文送信、RESTEasy はユーザセキュリティコンテキスト情報の取扱い不備</td></tr>
+<tr><th>公開</th><td>2026-12-30（NVD published 12-30）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162432" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162432</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-103161" target="_blank" rel="noopener noreferrer">NVD CVE-2026-103161</a></td></tr>
+</table>
+
+<h3>Web／Next.js 系プラットフォーム - Ycode／Budibase／Formbricks に認可欠如ほか<span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162585（Ycode 9.8 認可欠如）、CVE-2026-162434（Budibase 8.1 公開 API の認可欠如）、CVE-2026-162536〜162539（Formbricks 認可バイパス・SSRF・Google Sheets OAuth の認証欠如 8.6）</td></tr>
+<tr><th>影響製品</th><td>Ycode 1.45.11 未満、Budibase 4.4.0 未満、Formbricks（4.7.0／4.8.0／5.4.0 未満）</td></tr>
+<tr><th>公開</th><td>2026-12-30（NVD published 12-30）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162585" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162585</a></td></tr>
+</table>
+
+<h3>eProsima「Fast DDS」- 一群の脆弱性（最大 9.8）、DDS ミドルウェア導入先に影響<span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162631（9.8）、162622／162630（8.2）、162638／162647／162648／162649／162728（7.5）ほか</td></tr>
+<tr><th>内容</th><td>DDS（Data Distribution Service）標準の C++ 実装に範囲外書き込み・認証・可用性など複数の問題。ロボティクス・OT 領域で採用が広い実装です</td></tr>
+<tr><th>公開</th><td>2026-12-31（NVD published 12-31 00:00 JST 以降）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162631" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162631</a></td></tr>
+</table>
+
+<h3>ICS・ネットワーク機器 - COPA-DATA zenon／Robustel M1200／Tenda・TOTOLINK・Mercury に最大 9.9<span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162487（zenon 9.8 既定資格情報）、CVE-2026-162484（zenon 9.8）、CVE-2026-71999（Robustel M1200 9.8 OS コマンド）、CVE-2026-162178（TOTOLINK A3700R 9.9）、CVE-2026-162192（Tenda AC6 9.1）、CVE-2026-162177（Mercury MNVR816 9.9）、CVE-2026-162121／162129（10.0）</td></tr>
+<tr><th>影響製品</th><td>COPA-DATA zenon（STRATONRT.EXE／zrsLicSrv.exe／zenDBSrv.exe／内蔵 zenOnSrv アカウント）、Robustel M1200 5.3.7 未満、TOTOLINK A3700R、Tenda AC6、Mercury MNVR816・MAC1200R</td></tr>
+<tr><th>公開</th><td>2026-12-30〜31（NVD published）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162487" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162487</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-71999" target="_blank" rel="noopener noreferrer">NVD CVE-2026-71999</a></td></tr>
+</table>
+<ul>
+<li>制御系・組込み機器は外部到達性を最小化し、既定資格情報の変更を徹底くださいませ。</li>
+</ul>
+
+<h3>その他の基盤ライブラリ - redis resource-agent／keylime／libqb／musl／XWiki／CatchAdmin・RockOA<span class="badge-critical">Critical</span> <span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162399（resource-agents の redis リソースエージェント 9.8）、CVE-2026-162381（libqb 8.4）、CVE-2026-162394（keylime registrar 8.2）、CVE-2026-162324／162325（musl libc）、CVE-2026-162563（XWiki パストラバーサル 7.5）、CVE-2026-162035／162037／162038（CatchAdmin）、CVE-2026-161845〜161849（Xinhu RockOA）</td></tr>
+<tr><th>内容</th><td>redis リソースエージェントの不備、libqb の IPC 接続ディレクトリが world-readable な一時領域に作成されシンボリックリンク置換が可能、keylime registrar が TPM 識別フィールドを省略した再登録を受理、musl libc の整数オーバーフローと Netlink 検査欠如、XWiki のパストラバーサル、CatchAdmin／Xinhu RockOA の公開エクスプロイト（OS コマンドインジェクション・SQLi・認可欠如）</td></tr>
+<tr><th>公開</th><td>2026-12-30（NVD published 12-30）</td></tr>
+<tr><th>出典</th><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162399" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162399</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162563" target="_blank" rel="noopener noreferrer">NVD CVE-2026-162563</a></td></tr>
+</table>
+
+<h3>Claude Code／OpenClaw - 対象期間内に新規リリースなし<span class="badge-low">Low</span></h3>
+<table class="cve-table">
+<tr><th>種別</th><td>リリース状況</td></tr>
+<tr><th>内容</th><td>Claude Code の最新エントリは 2.1.358（2026-12-24 公開、Windows の Git Bash における <code>rm</code> 検出改善）で、対象期間内の新規リリース・セキュリティ修正はありません。OpenClaw の最新安定版も 2026.12.23（2026-12-29 公開、既報）のままです</td></tr>
+<tr><th>出典</th><td><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Claude Code CHANGELOG</a> / <a href="https://github.com/openclaw/openclaw/releases" target="_blank" rel="noopener noreferrer">OpenClaw Releases</a></td></tr>
+</table>
+
+<h3>Hermes Agent canary.20261230T064714Z-v1.1.2（2026-12-30 公開）- Matrix E2EE の fail-closed 化、p5.js CDN の整合性検証<span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>種別</th><td>pre-release（canary、2026-12-30 07:24 UTC＝16:24 JST 公開）。安定版は v1.1.2（2026-12-28、既報）</td></tr>
+<tr><th>内容</th><td>Matrix の <code>MATRIX_E2EE_BACKEND</code> に fail-closed の libolm フォールバックを追加（設定不整合時に暗号化を無効化せず安全側に倒す変更）、p5.js の既定 CDN ランタイムの整合性検証、サブエージェントのエージェント間制御・停止理由の保持、デスクトップの細かな不具合修正など。セキュリティ特化の CVE 記載は本リリースにはありません</td></tr>
+<tr><th>公開</th><td>2026-12-30（macOS／Windows のネイティブスモークはすべて Passed）</td></tr>
+<tr><th>出典</th><td><a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261230T064714Z-v1.1.2" target="_blank" rel="noopener noreferrer">GitHub Releases（canary）</a> / <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162417" target="_blank" rel="noopener noreferrer">関連: CVE-2026-162417（1.0.1 未満）</a></td></tr>
+</table>
+
+<hr>
+<p class="empty-notice">Django／SpringBoot／GCP／AWS／Azure 固有の新規アドバイザリは、本対象期間では個別に確認されませんでした（Java 基盤の Apache 系・AWS の Serverless MCP 等は既報の範囲ですわ）。</p>
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<h3>Apache Software Foundation - Apache Syncope デモ経由で内部システム・バックアップへ侵入、資格情報を一新<span class="badge-critical">Critical</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>Apache Software Foundation（ASF）</td></tr>
+<tr><th>発生日</th><td>侵害経路の脆弱性は CVE-2026-149407（Fix: 12-21 公開）。ASF は 2026-12-08 に不正アクセスを検知（2026-12-30 に BleepingComputer が報道）</td></tr>
+<tr><th>内容</th><td>公開アクセス可能な Apache Syncope のデモインスタンスが、テスト用の管理者資格情報を提供していたことが起点となりました。攻撃者は内部システムの一部とバックアップ、そこに保存された資格情報へアクセスしています。CVE-2026-149407 は ConnId CMD コネクタバンドルの問題で、コネクタを作成・更新する権限を持つ管理者が Syncope Core プロセスの権限で任意コマンドを実行できるものです</td></tr>
+<tr><th>対応</th><td>露出のおそれのある資格情報を全面的に置換、デモインスタンスをオフライン化し侵入経路を閉鎖。直接影響を受けるプロジェクト・個人へ通知済み。現時点で ASF のいかなるプロジェクトのソースコードやリリースも露出した証拠は見つかっていないとのこと。Syncope は 4.1.5／4.2.0 で修正され、更新後も CMD コネクタ JAR の有無確認・削除と全 Core の再起動が推奨されています</td></tr>
+<tr><th>出典</th><td><a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" target="_blank" rel="noopener noreferrer">BleepingComputer 2026-12-30</a> / <a href="https://infra.apache.org/blog/security-notice-2026.html" target="_blank" rel="noopener noreferrer">ASF セキュリティ通知</a></td></tr>
+</table>
+<ul>
+<li>IdP／IAM 基盤の公開デモは、たとえ検証用でも実運用の資格情報へ連鎖しますわ。デモ環境の公開範囲と与える権限を今一度ご確認くださいませ。</li>
+</ul>
+
+<h3>【国内】小学館 - 「小学館ID」および関連サービスへ不正アクセス、推計約 228 万人分の個人情報漏えいのおそれ<span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>株式会社小学館</td></tr>
+<tr><th>発生日</th><td>2026-12-25 に不審なアクセスを検知して調査開始・同日アクセス遮断とサービス停止（2026-12-29 公表）</td></tr>
+<tr><th>内容</th><td>第三者が不正に取得した管理者の認証情報でサーバへ侵入し、小学館ID をはじめ複数の関連システムへ不正アクセスが及んだとされています。漏えいのおそれがある情報はメールアドレス・氏名などの個人情報と、一部サービスの購入・配送に関する情報。クレジットカード情報の漏えいはなし。影響の可能性がある人数は推計約 228 万人で、実際に漏えいした人数は調査中です。教員向けサイト「みんなの教育技術」は 12-25 13 時ごろからログイン不可となりました</td></tr>
+<tr><th>対応</th><td>該当システムへの接続遮断、管理者の認証情報の変更、アクセス制限の強化、サーバーの再構築を実施し、小学館ID は安全確認のうえ再開。個人情報保護委員会への報告を進め、対象者へ順次連絡。不審な連絡でもパスワード等を入力しないよう利用者へ注意喚起しています</td></tr>
+<tr><th>出典</th><td><a href="https://www.shogakukan.co.jp/news/477810" target="_blank" rel="noopener noreferrer">小学館 お知らせ 2026-12-29</a> / <a href="https://cybersecurity-jp.com/news/121796" target="_blank" rel="noopener noreferrer">サイバーセキュリティ.com 2026.12.30</a></td></tr>
+</table>
+<ul>
+<li>11 月にはメール配信委託先アララ経由の別事案が公表されており、共通 ID 基盤の影響範囲の棚卸しと特権アカウントの多要素認証・IP 制限が急務ですわ。</li>
+</ul>
+
+<h3>【国内・補完】日本専門医機構 - システム委託先へのサイバー攻撃で医師 20 万 4,664 人分の情報漏えいを確認（12/28 第2報・前日までの朝刊で未掲載）<span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>一般財団法人 日本専門医機構</td></tr>
+<tr><th>発生日</th><td>2026-12-22 第1報（件数非公表）、2026-12-28 第2報で規模を公表</td></tr>
+<tr><th>内容</th><td>システム委託先へのサイバー攻撃により、専攻医・専門医登録システムに登録された医師 204,664 人分の個人情報が漏えい。漏えい情報は氏名・性別・生年月日・メールアドレス・住所・電話番号・医籍登録番号・医籍登録年月日・出身大学・初期臨床研修情報・eラーニングID・専門医資格・ログインパスワードで、うちログインパスワードは暗号化されずに保存されていたとのこと。医師免許証の写し 40 人分の漏えいも確認。メールアドレス・住所が未登録の 56,457 人は個別連絡が困難とされています</td></tr>
+<tr><th>対応</th><td>漏えいしたログインパスワードを無効化し、メールアドレス登録済みの医師 148,207 人へ個別通知。当該システムは稼働停止中で、警視庁と連携して対応。厚生労働省は資格情報の漏えいを受け、都道府県を通じて医療機関に資格確認・本人確認の徹底を要請しています</td></tr>
+<tr><th>出典</th><td><a href="https://cybersecurity-jp.com/news/121773" target="_blank" rel="noopener noreferrer">サイバーセキュリティ.com 2026.12.29</a> / <a href="https://jmsb.or.jp/kiko_news/72050/" target="_blank" rel="noopener noreferrer">日本専門医機構 第2報</a></td></tr>
+</table>
+
+<h3>【国内・補完】福島市上下水道局 - 委託先（天地人）のクラウドが不正アクセス、水道使用者の情報が最大延べ 12 万 9,055 件漏えいか（12/28 公表・前日までの朝刊で未掲載）<span class="badge-high">High</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>福島市上下水道局／受託者 株式会社天地人（東京都中央区）</td></tr>
+<tr><th>発生日</th><td>2026-12-09 にクラウドストレージへの異常アクセスを検知（12-09〜11 の間、データが閲覧可能な状態）。12-25 に市へ報告、12-28 に市が公表</td></tr>
+<tr><th>内容</th><td>「人工衛星画像を用いた漏水リスク評価業務委託」の受注者である天地人が管理するクラウドストレージのデータが外部から閲覧可能な状態になっていました。漏えいの可能性がある情報は、令和7年4月1日現在の水道使用者の氏名・住所が最大延べ 128,758 件、漏水修繕事業者の代表者・現場代理人の氏名 216 件、市担当職員の氏名 81 件で合計最大延べ 129,055 件。水道料金の口座振替情報などは含まれていません。侵入の入口は天地人が業務を再委託した外部会社のサーバとされ、そこからクラウド接続用の認証情報が奪われています。大分県・下関市も漏えいの可能性を発表</td></tr>
+<tr><th>対応</th><td>天地人は 12-11 に使用された認証情報を無効化・変更し、入口となったサーバをネットワークから切り離し、対象顧客へ個別連絡。市は不審な連絡への注意を呼びかけています</td></tr>
+<tr><th>出典</th><td><a href="https://cybersecurity-jp.com/news/121774" target="_blank" rel="noopener noreferrer">サイバーセキュリティ.com 2026.12.29</a> / <a href="https://www.city.fukushima.fukushima.jp/suido/important-info/21143.html" target="_blank" rel="noopener noreferrer">福島市 発表</a></td></tr>
+</table>
+
+<h3>【海外】偽 IT サポート攻撃 - SynkLoader で単一組織から約 43GB を 80 分で窃取<span class="badge-medium">Medium</span></h3>
+<table class="cve-table">
+<tr><th>組織</th><td>特定組織（BleepingComputer が攻撃事例として報道）</td></tr>
+<tr><th>発生日</th><td>2026-12-30 報道</td></tr>
+<tr><th>内容</th><td>偽の IT サポートを装うキャンペーンで SynkLoader マルウェアの亜種が用いられ、単一組織から約 43GB 超のデータを約 80 分でクラウドへ持ち出した事例が報告されています。遠隔サポートツールの悪用とクラウドストレージへの直接転送を組み合わせた高速な窃取が特徴です</td></tr>
+<tr><th>出典</th><td><a href="https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/" target="_blank" rel="noopener noreferrer">BleepingComputer 2026-12-30</a></td></tr>
+</table>
+<ul>
+<li>正規の遠隔サポートツールの導入状況と、クラウドストレージへの大量アップロードの検知（外向き通信・容量のしきい値）をあわせて点検くださいませ。</li>
+</ul>
+
+<p class="empty-notice">Security NEXT の 12/30 掲載は米当局の脆弱性悪用リスト（KEV）に関するもののみで、新規の国内企業被害公表は確認されませんでした。対象期間内に国内で確認できた主な公表は上記の小学館ならびに補完分ですわ。</p>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
