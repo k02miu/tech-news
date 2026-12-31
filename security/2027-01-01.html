@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027-01-01 セキュリティ朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.badge-critical { display: inline-block; background: #dc2626; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-high { display: inline-block; background: #ea580c; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-medium { display: inline-block; background: #ca8a04; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.badge-low { display: inline-block; background: #64748b; color: #fff; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+.cve-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0 1.2rem; font-size: 0.9rem; }
+.cve-table th { background: #f1f5f9; text-align: left; padding: 0.4rem 0.8rem; white-space: nowrap; width: 6rem; }
+.cve-table td { padding: 0.4rem 0.8rem; border-bottom: 1px solid #e2e8f0; }
+.empty-notice { color: #64748b; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← セキュリティニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🛡️ 2027-01-01 セキュリティ朝刊</h1>
+  <p class="subtitle">対象期間: 前日08:00 〜 当日08:00 JST 公開分</p>
+</header>
+<main>
+<article>
+
+<h2>🔴 スタック関連</h2>
+
+<h3>ICP DAS U-7526M - 16件のOSコマンドインジェクションが最大値10.0、管理APIの認証欠如も（CVE-2026-128800〜128816）</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-128801〜128816（OSコマンドインジェクション16件）、CVE-2026-128800（認証欠如）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> CVSSv3.1 10.0（16件）／9.3（1件）</td></tr>
+<tr><th>影響</th><td>ICP DAS U-7526M ファームウェア 16.0.3.0 未満</td></tr>
+<tr><th>対策</th><td>16.0.3.0 以降へ更新し、Web 管理 API の外部公開を遮断</td></tr>
+</table>
+<ul>
+<li>認証を要さない Web 管理 API の各エンドポイント（Tools／Ping／SetHostname／SetTime／SetAIEnable／ファイル・アーカイブ操作／Curl／MQTT 接続テスト／HTTPS 証明書生成／ReadRuntimeData・WriteRuntimeData ほか）で、遠隔の未認証攻撃者が root 権限の任意 OS コマンドを実行できる。</li>
+<li>CVE-2026-128800（9.3）は管理 API の重要機能に対する認証の欠如。産業用ゲートウェイ製品のため、露出している機器は優先的に更新と遮断を検討されたい。</li>
+<li>NVD 登録 2026-12-31（JST）。CNA は ZUSO ART。</li>
+</ul>
+
+<h3>Kroki Server 0.37.1未満 - 既定のTikZレンダリングで未認証のリモートコード実行（CVE-2026-162920、CVSSv4.0 9.8）</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162920</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> CVSSv4.0 9.8</td></tr>
+<tr><th>影響</th><td>Kroki Server 0.37.1 未満（既定の TikZ レンダリング端点）</td></tr>
+<tr><th>対策</th><td>0.37.1 以降へ更新</td></tr>
+</table>
+<ul>
+<li>PostScript specials の除去をトップレベルの DVI ファイルにしか適用していないため、インクルードされた DVI 経由で任意コマンドを実行される。ダイアグラム生成基盤を外部公開している場合は至急の更新が必要。</li>
+</ul>
+
+<h3>Craft CMS 5.12.8／6.0.0-beta.6 - GraphQL の relatedTo 系引数で重大な脆弱性（CVE-2026-163604、CVSSv4.0 9.3）</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-163604</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> CVSSv4.0 9.3</td></tr>
+<tr><th>影響</th><td>Craft CMS 5.12.8 および 6.0.0-beta.6</td></tr>
+<tr><th>対策</th><td>開発者提供の修正版へ更新</td></tr>
+</table>
+<ul>
+<li>RelationArgumentHandler::getIds() が relatedToEntries／relatedToAssets／relatedToCategories／relatedToTags／relatedToUsers の条件を検証せずに渡すため、意図しない関連データの取得・操作に至る。</li>
+</ul>
+
+<h3>認証バイパス・認可回避群 - LibreChat／OAuth2 Proxy／Semaphore UI／Dolibarr／OpenSign ほか（最大 CVSSv4.0 9.3）</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162891／162896／162900／162901／162888／162875／162899／162910 ほか</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.3〜9.1</td></tr>
+<tr><th>影響</th><td>多数のオープンソース Web 製品（下記）</td></tr>
+<tr><th>対策</th><td>各製品の修正版へ更新</td></tr>
+</table>
+<ul>
+<li><strong>LibreChat 0.9.0 未満（CVE-2026-162891、9.3）</strong> - Discord／OpenID 連携で未検証のプロバイダメールを受け入れ、未認証の第三者が他ユーザーとしてサインインできる。</li>
+<li><strong>OAuth2 Proxy 7.5.1〜7.15.5 未満（CVE-2026-162896、9.3）</strong> - skip-auth パスの解釈の不一致を突かれ、保護リソースへ未認証で到達可能。</li>
+<li><strong>Semaphore UI 2.20.23 未満（CVE-2026-162888、9.1）</strong> - LDAP 有効時に InsecureSkipVerify をハードコードし、中間者攻撃で認証情報を取得される。</li>
+<li><strong>Dolibarr ERP CRM 18.0.0〜24.0.4（CVE-2026-162901、9.2）</strong> - google_oauthcallback.php が id_token の email クレームの存在を確認せず、未認証で任意アカウントになりすませる。</li>
+<li><strong>Gately 0.8.3 未満（CVE-2026-162900、9.2）</strong> - GitHub サインインで数値 ID の一致のみを検証し、許可された本人を偽装できる。</li>
+<li><strong>OpenSign 2.3.2〜3.3.3（CVE-2026-162875、8.7）</strong> - signPdf Parse クラウド関数の認証欠如により、未認証で任意の署名者として文書に署名できる。</li>
+<li>ほか、Streama（CVE-2026-162899、8.7）、Itsaplan（CVE-2026-162892、9.1）、haproxy-auth-request（CVE-2026-162897、8.6）、Virto Commerce（CVE-2022-51038、9.3、JWT 署名鍵のハードコード）など。</li>
+</ul>
+
+<h3>Vim（端末版）9.2.1608未満 - 細工したテキストファイルを開くと任意コマンド実行（CVE-2026-160591、CVSSv3.1 8.5）</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-160591</td></tr>
+<tr><th>深刻度</th><td><span class="badge-high">High</span> CVSSv3.1 8.5</td></tr>
+<tr><th>影響</th><td>端末版 Vim 9.2.1608 未満（GUI 版は対象外）</td></tr>
+<tr><th>対策</th><td>9.2.1608 以降へ更新。信頼できないテキストファイル・第三者のリポジトリ・tags ファイルの取扱いに注意</td></tr>
+</table>
+<ul>
+<li>modeline の terminal key-code オプションの検証不備により、modeline!strict（既定）の保護やサンドボックス制限を回避して、操作を要さずコマンドが実行される。PoC が公開されており、macOS 上の Vim 9.1.1752 で再現が確認されている。</li>
+</ul>
+
+<h3>MikoPBX - SIP 経由の格納型XSS とダイヤルプラン注入（CVE-2026-162910／162911、CVSSv3.1 9.4／9.3）</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162910（格納型XSS）、CVE-2026-162911（ダイヤルプラン注入）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> CVSSv3.1 9.4／9.3</td></tr>
+<tr><th>影響</th><td>MikoPBX 2026.12.32 未満</td></tr>
+<tr><th>対策</th><td>2026.12.32 以降へ更新</td></tr>
+</table>
+<ul>
+<li>CVE-2026-162910 は SIP 端末の User-Agent ヘッダにスクリプトを注入される格納型XSS（CVSS 9.4）。CVE-2026-162911 は SIP 通話データを ExecIf() に無害化せず埋め込むダイヤルプラン注入で、未認証の攻撃者が Asterisk アプリケーションを注入できる（9.3）。</li>
+</ul>
+
+<h3>Web ホスティング・CMS 基盤 - Elementor の CSRF、CyberPanel の root 権限OSコマンドインジェクション、ILIAS のSQLインジェクション</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-109880／CVE-2027-21409・21410／CVE-2026-52351</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.3／8.8／8.7</td></tr>
+<tr><th>影響</th><td>Elementor Website Builder 4.4.3以下／CyberPanel 3.0.9未満／ILIAS 9.20・10.8・11.1未満</td></tr>
+<tr><th>対策</th><td>各修正版へ更新</td></tr>
+</table>
+<ul>
+<li><strong>Elementor Website Builder 4.4.3 以下（CVE-2026-109880、8.8）</strong> - CSRF。導入サイト数が非常に多いため優先的な更新が望ましい。</li>
+<li><strong>CyberPanel 3.0.9 未満（CVE-2027-21409／21410、各8.7）</strong> - submitDomainCreation／submitWebsiteCreation でシェルメタ文字を注入され、root 権限でコマンドを実行される。2027 年番の CVE が付番されている。</li>
+<li><strong>ILIAS（CVE-2026-52351、9.3）</strong> - MyStaff リストの並び替えフィールドを攻撃者が制御でき、SQL インジェクションが成立する。</li>
+</ul>
+
+<h3>既定の弱い資格情報・認証欠如で Critical - ImageMagick-webui／ComfyUI-Login／MONAI Label／Stormkit ほか</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-163630／163495／163527／163473・163474／163464・163465／162918／162879</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.3〜9.2</td></tr>
+<tr><th>影響</th><td>各種セルフホスト製品（下記）</td></tr>
+<tr><th>対策</th><td>各修正版へ更新し、管理端点の外部公開を停止</td></tr>
+</table>
+<ul>
+<li><strong>imagemagick-webui 1.1.10 未満（CVE-2026-163630、9.3）</strong> - 公開済みの既定 jwt_secret でログイントークンを偽造でき、未認証で認証を回避される。</li>
+<li><strong>ComfyUI-Login 1.0.1 未満（CVE-2026-163495、9.3）</strong> - .js／.css／.ico で終わるパスをログイン検査から除外するため認証バイパス。</li>
+<li><strong>MONAI Label 0.8.9 未満（CVE-2026-163527、9.3）</strong> - start_server が全インタフェースにバインドし、未認証でサーバへアクセスできる。</li>
+<li><strong>Stormkit（CVE-2026-163473／163474、いずれも9.3）</strong> - 匿名訪問者にも発行される JWT state でのみ検証する GitHub コールバック、および署名なし webhook でデプロイを起動できる。</li>
+<li><strong>Guaardvark 3.6.0／3.7.0 未満（CVE-2026-163464／163465、各9.3）</strong>、<strong>OpenSID 2607.0.1 未満（CVE-2026-162918、9.2）</strong>、<strong>Magic 23.5.19 未満（CVE-2026-162879、9.3、未認証のパストラバーサル）</strong> ほか。</li>
+</ul>
+
+<h3>Python エコシステム - eval インジェクション／安全でないデシリアライズの一括開示（多数が CVSSv4.0 8.5）</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-163491〜163515（VulnCheck 一括開示）、CVE-2026-163457 ほか</td></tr>
+<tr><th>深刻度</th><td><span class="badge-high">High</span> 8.5〜7.1</td></tr>
+<tr><th>影響</th><td>科学技術計算・研究用途を中心とした Python パッケージ多数</td></tr>
+<tr><th>対策</th><td>各パッケージの修正版へ更新。信頼できない入力ファイル・モデルファイルを扱う際は特に注意</td></tr>
+</table>
+<ul>
+<li>sos-* カーネル群（sos-bash／sos-julia／sos-ruby／sos-matlab／sos-scilab）、pyvcell、pyclibrary、PyXtal、DHParser、getdist、Rankify、osl-dynamics、Minari、NAPP、Zillion、ComPWA TensorWaves、Synalinks、DAS、Holix、reasoning-core、StarRocks mcp-server などで、eval／sympify への未検証入力や yaml.UnsafeLoader・pickle.loads の使用により、攻撃者が用意した設定・モデル・ヘッダファイル経由でコードを実行される。</li>
+<li>Janome 0.6.0 未満（CVE-2026-163502）はユーザー辞書の gunzip 済みデータを pickle.loads に渡す。justhtml 3.25.0 未満（CVE-2026-163457、8.7）はサニタイズ経路のアルゴリズム複雑度不備で DoS。</li>
+</ul>
+
+<h3>クラウド・基盤製品 - Weaviate／Red Hat（Ansible Automation Platform・Quay）／rsyslog</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-162908／CVE-2026-146619／CVE-2026-162113・162738／CVE-2026-162344〜162346／CVE-2026-154266</td></tr>
+<tr><th>深刻度</th><td><span class="badge-high">High</span> 8.8〜7.5／Medium</td></tr>
+<tr><th>影響</th><td>Weaviate 1.39.3未満、Red Hat AAP Automation Hub、Red Hat Quay、rsyslog</td></tr>
+<tr><th>対策</th><td>各修正版へ更新</td></tr>
+</table>
+<ul>
+<li><strong>Weaviate 1.39.3 未満（CVE-2026-162908、8.5）</strong> - text2vec-google／multi2vec-google／generative-google の apiEndpoint 設定を検証せず、外向き Vertex AI／Google API 呼び出しのホストとしてそのまま使用する（GCP 環境での SSRF）。</li>
+<li><strong>Red Hat Ansible Automation Platform の Automation Hub（CVE-2026-146619、8.8）</strong> - コレクション導入時のドキュメント生成でプラグインファイルを Python モジュールとして読み込むため、モジュールレベルのコードが実行される。</li>
+<li><strong>Red Hat Quay（CVE-2026-162113、162738）</strong> - イメージのスキャン有効時に、push 権限を持つ認証済み攻撃者が細工したリモートレイヤ参照で SSRF を誘発できる。ロボット ID 連携では悪意ある OIDC issuer URL を指定できる。</li>
+<li><strong>rsyslog（CVE-2026-162344〜162346、CVE-2026-154266）</strong> - GnuTLS ドライバの期限切れ証明書検証、レートリミッタのロック欠如・メモリ解放漏れ、imdtls のセッション保持によるビジーループ。</li>
+</ul>
+
+<h3>WordPress 用プラグイン・Joomla 拡張 - 12-31 の一括開示（Patchstack／Joomla Security Team）</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-159932／159843／152453／159861／159916／159898／160909／160904／160905 ほか</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> 9.3〜<span class="badge-high">High</span> 8.8／<span class="badge-medium">Medium</span> 7.5〜7.1</td></tr>
+<tr><th>影響</th><td>WordPress 用プラグイン・テーマ、Joomla 拡張</td></tr>
+<tr><th>対策</th><td>各修正版へ更新</td></tr>
+</table>
+<ul>
+<li>WordPress: <strong>Product Catalog Simple（CVE-2026-152453、9.3、ブラインドSQLインジェクション）</strong>、<strong>Calculated Fields Form（CVE-2026-159843、8.8、CSRF）</strong>、<strong>Profile Builder（CVE-2026-159932、8.2、コードインジェクション）</strong>、WPMobile.App（CVE-2026-159861、7.1、反射型XSS）、Seriously Simple Podcasting（CVE-2026-159916、7.1、格納型XSS）、CodeColorer（CVE-2026-159898、7.5、HTTP DoS）ほか多数。</li>
+<li>Joomla: <strong>JoomVideos 1.0.0〜6.2.0（CVE-2026-160909、9.0）</strong> - アップロード・インポート・埋め込みコードが会員権限・ファイル種別・容量の検査を回避する。<strong>Astroid Template Framework 3.1.0〜4.0.2（CVE-2026-160904、8.4／CVE-2026-160905、8.3）</strong> - Map ウィジェットのタイトルおよびウィジェット内の javascript: リンク経由の格納型XSS。</li>
+</ul>
+
+<h3>OpenClaw 2026.12.25（2026-12-31 公開）- 自動化の所有者限定化とサンドボックス保護の強化（CVE 採番なし）</h3>
+<table class="cve-table">
+<tr><th>リリース</th><td>openclaw 2026.12.25（最新安定版、署名検証済み）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-medium">なし（CVE 採番なし）</span></td></tr>
+<tr><th>対策</th><td>2026.12.25 以降へ更新</td></tr>
+</table>
+<ul>
+<li>自動化を変更できるのは所有者と管理者に限定し、宣言の保存で他者のジョブを黙って置き換えられないようにした。所有者が承認したアプリ自動化は所有者の個人アカウントで動作する。</li>
+<li>スケジュール実行が所有者の現行のツール・アプリ制限（コマンドラインモデルのサブエージェント起動を含む）に従うようにした。定期ジョブは再起動後に webhook を二重送信しない。</li>
+<li>サンドボックスの変更が新しいホスト側の保存を上書きしないようにし、ディレクトリ削除を試みるパッチが既存ファイルを残すようにした。タイムアウトした自動化はバックグラウンドコマンドを停止し、親の停止で子セッションの保留中の割り当てを取消す。</li>
+<li>Twitch／IRC がチャットにローカルファイルパスを投稿しないようにした。MiniMax の検索結果は取得したアカウントに紐付けられる。</li>
+</ul>
+
+<h3>Hermes Agent canary.20261231T064742Z-v1.1.2（2026-12-31 公開）- セキュリティ特化の記載はなし</h3>
+<table class="cve-table">
+<tr><th>リリース</th><td>canary.20261231T064742Z-v1.1.2（pre-release）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-medium">なし（CVE 採番なし）</span></td></tr>
+<tr><th>対策</th><td>必要に応じて canary を追従。安定版は v1.1.2（2026-12-28 公開、既報）</td></tr>
+</table>
+<ul>
+<li>セキュリティ特化の記載および CVE はなし。安全性に関わる変更として、スキルに資格情報を残さないためのメモリ・レビュー修正、MCP の厳格な登録やメタデータ要件でのサインイン対応、インストール物をチャネルへ残さない取扱いなどが含まれる。</li>
+<li>macOS／Windows のネイティブインストール・チャットスモークはすべて Passed。</li>
+</ul>
+
+<h3>Claude Code - 対象期間内に新規リリースなし（最新 2.1.358、2026-12-24 公開）</h3>
+<table class="cve-table">
+<tr><th>リリース</th><td>なし（CHANGELOG.md 確認）</td></tr>
+<tr><th>深刻度</th><td><span class="badge-medium">該当なし</span></td></tr>
+</table>
+<ul>
+<li>最新エントリは 2.1.358（Windows の Git Bash における rm 検出改善、2026-12-24 公開）で、対象期間 2026-12-31 08:00〜2027-01-01 08:00 JST に新規リリース・セキュリティ関連修正は確認されなかった。</li>
+</ul>
+
+<h3>CISA KEV 追加（2026-12-31）- HaloPSA の認証バイパスが悪用中（CVE-2026-160777、CVSSv4.0 9.3）</h3>
+<table class="cve-table">
+<tr><th>CVE</th><td>CVE-2026-160777</td></tr>
+<tr><th>深刻度</th><td><span class="badge-critical">Critical</span> CVSSv4.0 9.3（VulnCheck）／CWE-288</td></tr>
+<tr><th>影響</th><td>HaloPSA 2.250.115 未満、ベータ版 2.264.9 未満</td></tr>
+<tr><th>対策</th><td>修正版へ更新。米行政機関の対応期限は 2027-01-03</td></tr>
+</table>
+<ul>
+<li>認証不要の /api/Tickets で Slack インポート用フラグ（_isimport／_importtype）を指定すると、匿名リクエストが信頼されたインポートとして扱われる。ネストした extra_actions に、呼び出し側が定義したカスタムフィールドの sqllookup 値で任意 SQL を実行させ、管理者 API アプリケーションの作成、管理者パスワードの再設定、チケットの削除が可能。</li>
+<li>CISA の KEV カタログ（catalogVersion 2026.12.31）に追加され、悪用が確認されている。PoC も公開済み（Halo2Shell）。</li>
+</ul>
+
+<hr>
+
+<h2>📊 トレンドインシデント</h2>
+
+<p>国内（日本企業・官公庁・教育機関・医療機関など）では、対象期間 2026-12-31 08:00〜2027-01-01 08:00 JST に新たな被害公表・続報は確認されませんでした（Security NEXT の 2026年12月アーカイブ、JVN、JPCERT/CC 注意喚起はいずれも 12/28〜12/30 付が最新）。以下は海外の主要動向です。</p>
+
+<h3>【海外・米国】バージニア州が AI 駆動サイバー攻撃で非常事態を宣言（2026-12-31）</h3>
+<table class="cve-table">
+<tr><th>種別</th><td>公的機関へのサイバー攻撃／非常事態宣言</td></tr>
+<tr><th>時期</th><td>2026-12-31 発表（12月中に州機関への攻撃が多発）</td></tr>
+<tr><th>影響</th><td>州機関システム（失業保険系、4機関・外部ベンダーの .NET 関連8システム、社会サービス省の CommonHelp／VCMS、野生生物資源省の Go Outdoors Virginia など）</td></tr>
+</table>
+<ul>
+<li>アビゲイル・スパンバーガー知事が、州機関を標的とするサイバー攻撃の激化を受け非常事態を宣言。最大 1,200 万ドルの緊急資金とバージニア州兵の動員を承認した。45日間の宣言で通常の調達手続きを迂回し、他州への緊急支援要請が可能になる。</li>
+<li>12月24〜25日の攻撃は社会サービス省に影響し、第三者ベンダーの Brandt Information Services も被害を受けた。知事令は、AI が攻撃の速度・規模・有効性を高め、既存の対応能力では不十分と警告している。</li>
+<li>メリーランド、ミズーリ、カンザス、ワイオミングに続く今月5番目の州非常事態宣言。AI ペネトレーションテスト基盤「ARTEX」「Cairn」の台頭で自動化攻撃が急増しており、Cloudflare は12月1日以降、インシデント対応要請が 3,000% 増加したと報告している。</li>
+</ul>
+
+<h3>【海外】Vail Resorts - 恐喝グループ「Inception」が 890万人分の情報を公開（2026-12-31 報道）</h3>
+<table class="cve-table">
+<tr><th>種別</th><td>データ恐喝（SSO 資格情報を狙う大規模ビッシング）</td></tr>
+<tr><th>時期</th><td>12-02 リークサイト登録／12-06 データ公開／12-31 分析報道</td></tr>
+<tr><th>影響</th><td>スキー場運営 Vail Resorts（42 山、年 1,500 万人来場）の客と従業員</td></tr>
+</table>
+<ul>
+<li>Have I Been Pwned の分析で 890 万件の重複しないメールアドレスを確認。氏名・連絡先・生年月日・アンケート回答・Epic Pass 購入情報・クレジットカードの一部情報が含まれ、一部の顧客記録には推定所得レンジ、従業員記録には職位と給与率も含まれる。22% は過去の漏えいに現れていない新規のアドレス。</li>
+<li>グループは 270GB・従業員 12 万件・顧客メール 32.9 万件の保持を主張。11月下旬から SSO 資格情報を狙う大規模ビッシング（McDonald's・Nintendo・Reddit・Anthropic などを偽装）を展開しており、同社は連携の一環として限定的なネットワーク区画へアクセスされたと説明している。</li>
+</ul>
+
+<h3>【海外】Zoho - 従業員アカウント侵害により顧客対応記録が露出（2026-12-31）</h3>
+<table class="cve-table">
+<tr><th>種別</th><td>ソーシャルエンジニアリングによるアカウント侵害・情報漏えい</td></tr>
+<tr><th>時期</th><td>2026-12-31 公表</td></tr>
+<tr><th>影響</th><td>Zoho の顧客対応記録を保持する内部システム</td></tr>
+</table>
+<ul>
+<li>従業員2名の業務アカウントがソーシャルエンジニアリングで侵害され、そのうち1つのアクセス権を用いて顧客対応記録を保持する内部システムへ到達。侵害検知後に攻撃者のアクセスを遮断した。</li>
+<li>露出のおそれがあるのは氏名・役職・メールアドレス・電話番号、会社名と住所、サブスクリプション・更新・請求・契約の情報、営業・サポートとのやり取り記録。アプリ内の業務データ、顧客のログイン資格情報、パスワードハッシュ、認証トークン、カード番号、口座番号の漏えいはないとしている。</li>
+<li>同社は、窃取された情報を用いた Zoho・同僚・取引先を装う標的型フィッシングや支払詐欺に警戒を呼びかけ、請求・契約の実データを含む連絡は必ず第三者に直接確認するよう求めている。</li>
+</ul>
+
+<h3>【海外】Anthropic - 侵入の試行を確認、Google の Gemini 侵害と同時期（2026-12-31）</h3>
+<table class="cve-table">
+<tr><th>種別</th><td>AI 企業への侵入試行（不成功）／業界動向</td></tr>
+<tr><th>時期</th><td>2026-12-30〜31 報道・公表</td></tr>
+<tr><th>影響</th><td>Anthropic（ソースコード・顧客データ・モデル／重みへの影響はなし）</td></tr>
+</table>
+<ul>
+<li>Google が Gemini 4 系2モデルのコード流出を公表したのと同時期に、Anthropic も侵入を試みられたことを確認。ソースコード・顧客や従業員のデータ・AI モデル・モデルの重みへの盗取や影響の証拠はないとしている。</li>
+<li>ダリオ・アモデイ CEO は、モデル開発を遅らせてでもセキュリティ投資を大幅に増やす必要があるとし、2027 年はセキュリティを最優先とすると表明。AI 研究開発の計算資源をセキュリティ基準と結び付ける立法を支持する意向を示した。</li>
+<li>AI モデルへの不正アクセス・蒸留（distillation）・コード窃取を狙う攻撃が複数観測されており、業界横断の脅威情報共有が求められている。</li>
+</ul>
+
+</article>
+</main>
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
