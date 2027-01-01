@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027-01-01 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2027-01-01 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 新規リリースなし（最新 v2.1.358）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは v2.1.358（2026-12-24 15:08 JST 公開）です。公式 RSS フィード（code.claude.com/docs/en/changelog/rss.xml）の最新項目も同日付の v2.1.358 となっております。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a></p>
+
+<h2>🤖 Hermes Agent — canary.20261231T064742Z-v1.1.2</h2>
+<p>対象期間内に canary ビルド canary.20261231T064742Z-v1.1.2 が 2026-12-31 16:29 JST に公開されました。安定版の新規リリースはなく、最新安定版は v1.1.2（2026-12-28 11:40 JST 公開）です。published_at が最も新しいのは上記 canary ビルドです。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>メモリの学び方の改善</strong>: 短いチャットでも平文の事実をメモリへ保存でき、「いつ学習したか」を根拠から学び参照できるようになりました。</li>
+  <li><strong>Desktop の Library 検索</strong>: Library 内のテキストファイルをリクエストに応じて検索できるようになりました。</li>
+  <li><strong>エラー時の Ask Hermes</strong>: 修正ボタンの無いエラーにも Ask Hermes の導線が表示されます。</li>
+  <li><strong>ファイルエディタの維持</strong>: Ctrl/Cmd+S で保存した後も編集画面を閉じなくなりました。</li>
+  <li><strong>アプリ内ブラウザ</strong>: サインインポップアップと新規タブに対応しました。</li>
+  <li><strong>コンパクション基盤の再構成</strong>: <code>CompactionPolicy</code> の検証と純粋な <code>CutPlanFact</code> プランナーを追加し、トークン境界の切り出し判断を <code>plan_compaction_cut</code> に委譲しました。</li>
+  <li><strong>ターン結果の分類統一</strong>: ターン結果の判定を <code>classify_turn_outcome</code> に集約し、サブエージェントの識別を <code>ChildIdentity</code> で構築時に束縛するようになりました。</li>
+  <li><strong>Gateway のルート整理</strong>: ルートのフェンス掃除を公開のたびではなく保存時に1回だけ行うようになり、リレー専用 Gateway では許可リストのリマインダーを省略します。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li>コンパクションのプレフィックス同一性計算で、アシスタントのツール呼び出し引数をハッシュ化するようにしました。</li>
+  <li>venv レコードの読み取り時に、レコードのソースパスを確認するようにしました。</li>
+  <li>.env のみを持つホーム環境を維持し、ホスト分離環境への通知と、チャネル内への installs 混入を防ぎました。</li>
+  <li>音声認識（STT）で、2文字形式を持つ3文字の言語コードをすべて変換するようにしました。</li>
+  <li><code>MEMORY.md</code> が無効な場合、短いチャットから事実を保存しないようにしました。</li>
+  <li>短いチャットからの事実保存が、スキップ対象のプラグイン・カスタムプロンプト・圧縮済みチャットを尊重するよう修正しました。</li>
+  <li>スキルに認証情報が混入しないよう、事実保存の判定材料を実際の書き込みと実際のユーザーメッセージに限定しました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261231T064742Z-v1.1.2">canary.20261231T064742Z-v1.1.2</a> ／ <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2">v1.1.2（安定版）</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.25 / v2026.12.24 / v2026.11.36</h2>
+<p>対象期間内に3件のリリースが公開されました。v2026.12.24（2026-12-31 13:12 JST 公開）、v2026.12.25（2026-12-31 21:40 JST 公開）、および gateway 専用の extended-stable 版 v2026.11.36（2027-01-01 07:33 JST 公開）です。published_at が最も新しいのは v2026.11.36 です。</p>
+
+<h3>🔧 主な変更（v2026.12.25）</h3>
+<ul>
+  <li><strong>回答の完了処理</strong>: 配信中の Gateway 再起動や CLI 応答後の要約失敗が起きても、完了した回答が失われなくなりました。</li>
+  <li><strong>Codex の要約待ち</strong>: 進行中の要約を待ち、中断前に保存したメッセージを再送しなくなりました。</li>
+  <li><strong>サンドボックスとホスト保存</strong>: サンドボックスの変更が新しいホスト側の保存を上書きしなくなりました。</li>
+  <li><strong>スケジュール実行の権限</strong>: 所有者の現在のツール・アプリ制限を尊重し、計算機上のモデルでサブエージェントを起動する場合も同様になりました。</li>
+  <li><strong>スケジュールジョブの復帰</strong>: コンピュータのスリープ解除後に再試行でき、定期ジョブは再起動後に webhook を重複送信しなくなりました。</li>
+  <li><strong>Telegram のプレビュー</strong>: 進捗と途中の応答を1つのプレビューにまとめ、絵文字やアクセント付き文字を壊さず分割します。</li>
+  <li><strong>自動化宣言の権限</strong>: オートメーションを変更できるのは所有者と管理者のみになりました。</li>
+</ul>
+
+<h3>🔧 主な変更（v2026.12.24）</h3>
+<ul>
+  <li><strong>アップグレード失敗時のロールバック</strong>: チャットを保持し <code>HEARTBEAT.md</code> を復元します。</li>
+  <li><strong>Knowledge のバージョン管理</strong>: 保存済みバージョンの比較と、以前のタイトル・本文の復元ができるようになりました。</li>
+  <li><strong>プラグイン・スキルのインストールカード</strong>: インストール前に内容を確認できるカードが表示されます。</li>
+  <li><strong>Telegram のワンタイム連携</strong>: 新しいボットへ一度限りのリンクで接続し、通常のグループメッセージをボットが読めるかを選択できます。</li>
+  <li><strong>iPhone の下書き保持</strong>: モデル・effort・速度の変更で下書きが失われなくなり、録音からそのままボイスメモを送信できます。</li>
+  <li><strong>sessions_create の変更（破壊的）</strong>: <code>cwd</code> を <code>projectId</code> に置き換え、<code>cwd</code> 指定の呼び出しは拒否されます。</li>
+  <li><strong>リモートアクセス</strong>: 新しい構成は OpenClaw ID v2 を使用します。</li>
+  <li><strong>その他</strong>: ターミナルでの実行中ターンの操作・キュー投入、Command-K での誤字を含む検索、Tool Search のエージェント単位の切替、Anthropic Messages ルートでのホスト型 Web 検索に対応しました。</li>
+</ul>
+
+<h3>🔧 主な変更（v2026.11.36 / extended-stable・gateway 専用）</h3>
+<ul>
+  <li><strong>位置づけ</strong>: 2026年11月末時点の OpenClaw に、重大なセキュリティ修正・信頼性および性能の修正・新モデル対応を加えた LTS 相当のリリースです（本リリース時点の最新版は 2026.12.25）。</li>
+  <li><strong>メッセージ取りこぼしの防止</strong>: チャット開始時や応答終了時に複数メッセージが届いても、各ターンを保持するようにしました。</li>
+  <li><strong>mediaModels</strong>: チャット非対応の画像・動画・音楽モデルも、優先または代替として保存できるようになりました。</li>
+  <li><strong>会話のフォーク</strong>: 書き換えられた履歴を保持し、大きな SQLite チャットでのメモリ使用量を削減しました。</li>
+  <li><strong>セキュリティ監査</strong>: <code>openclaw security audit</code> に Telegram の検査を追加しました。</li>
+  <li><strong>診断エクスポートの秘匿</strong>: 名前やチャネル識別子、構成修復メッセージ内の呼び出し元情報やプロキシ認証情報を隠すようになりました。</li>
+  <li><strong>OpenAI カタログ</strong>: GPT-6.2 Cyber を追加しました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.25">v2026.12.25</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.24">v2026.12.24</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.36">v2026.11.36</a></p>
+
+<h2>🐋 Orca — v1.4.329</h2>
+<p>対象期間内にデスクトップ版 v1.4.329（2026-12-31 19:22 JST 公開）が確認されました。published_at が最も新しいのはこの v1.4.329 です。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>承認前に編集差分を確認</strong>: Claude・Codex・OpenCode がファイル編集を求めると、最初の変更行がカード上で赤と緑に表示され、Details から全文を確認できます。</li>
+  <li><strong>モバイルアプリのリニューアル</strong>: ガラス調のバーとボタン、タップしたボタンから伸びるメニュー、横スライドできるフローティングタブバーを採用し、文字は端末のテキストサイズに追従します。</li>
+  <li><strong>Linux サーバーの自己更新</strong>: 監視対象のヘッドレス Linux x64 サーバーが、実行中ジョブが無いときに新リリースを自動インストールし、再起動中もターミナルを維持します。</li>
+  <li><strong>コマンド出力のライブ表示</strong>: 実行中の Claude コマンドを開いて最新出力を追えるようになり、完了時には所要時間と失敗時の終了コードも表示されます。</li>
+  <li><strong>Threads の操作</strong>: 左スワイプでスヌーズまたは完了にでき、PC 側にも反映されます。</li>
+  <li><strong>Bot への結果送信</strong>: 新規チャットの最初のプロンプトで <code>@</code> を入力してボットを選ぶと、タスク完了時に結果を送信できます。</li>
+  <li><strong>Telegram / Feishu・Lark ボット</strong>: Telegram ボットが自発的にファイルを送信でき、Feishu・Lark ボットはメッセージのピン留めとグループ全体への通知ができます。</li>
+  <li><strong>Bot コマンド</strong>: DM でスレッド外に <code>!new</code> を送ると記憶を保ったまま会話をリセットでき、<code>!compact</code> で長い会話を要約できます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/v1.4.329">Orca v1.4.329</a></p>
+
+<h2>⚡ Next.js — v16.6.0-canary.42</h2>
+<ul>
+  <li><strong>v16.6.0-canary.42</strong>（2027-01-01 08:44 JST 公開）: Webpack federation の fixture（React 18）と Turbopack の Module Federation 互換性を修正し、turbo-persistence の macOS での LZ4 テーブルずれと SST ファイルの並列書き込みに対応しました。安定版の新規リリースはなく、最新安定版は v16.5.3 です。</li>
+</ul>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.42">Next.js v16.6.0-canary.42</a></p>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+<ul>
+  <li><strong>AWS</strong>: Amazon Connect Customer がエージェントの習熟度レベルを 0〜10 に拡張しました（2027-01-01 04:46 JST 公開）。習熟度ベースのルーティングで、新人と熟練者をより細かく区別できます。</li>
+  <li><strong>Azure</strong>: 対象期間内の新規アップデートは確認されませんでした。Azure 公式ブログの最新記事は 2026-12-21 公開（GPT-Ada joins 6.3 Astra in Microsoft Foundry）です。</li>
+  <li><strong>GCP</strong>: 2026-12-31 付リリースノートにて Apigee hybrid v1.15.15 が公開されました（2026-12-31 17:00 JST 配信）。パッチリリースで、Valkey 移行の第3段階として <code>apigee-redis</code> チャートと <code>ApigeeRedis</code> CRD が削除されます（破壊的変更）。</li>
+</ul>
+
+<h2>🟨 Hono — 新規リリースなし</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新版は v5.0.7（2026-12-30 20:03 JST 公開）です。</p>
+<p>🔗 <a href="https://github.com/honojs/hono/releases/tag/v5.0.7">Hono v5.0.7</a></p>
+
+<p class="empty-notice"><strong>React</strong>（最新安定版 v19.3.1、2026-10-15 02:06 JST 公開）、<strong>Python / Django / Java / Spring Boot / Claude API・SDK</strong>（Spring Boot 最新 v4.2.1 は 2026-12-18 18:49 JST 公開、anthropic-sdk-python 最新 v2.25.0 は 2026-12-23 03:33 JST 公開、claude-agent-sdk-python 最新 v0.2.205 は 2026-12-24 13:39 JST 公開で、いずれも対象期間外）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
