@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027-01-02 技術ニュース朝刊</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="./">← 技術ニュース一覧</a> ·
+    <a href="../">ポータル</a>
+  </nav>
+  <h1>🔧 2027-01-02 技術ニュース朝刊</h1>
+  <p class="subtitle">対象期間: 前日09:00 〜 当日09:00 JST（過去24時間）</p>
+</header>
+
+<main>
+<article>
+
+<h2>🧠 Claude Code — 新規リリースなし（最新 v2.1.358）</h2>
+<p>対象期間内に新規リリースは確認されませんでした。最新バージョンは v2.1.358（2026-12-24 15:08 JST 公開）です。公式 RSS フィード（code.claude.com/docs/en/changelog/rss.xml）の最新項目も同日付の v2.1.358 となっております。</p>
+<p>🔗 <a href="https://code.claude.com/docs/en/changelog">Claude Code changelog</a></p>
+
+<h2>🤖 Hermes Agent — v1.1.3</h2>
+<p>対象期間内に安定版 v1.1.3 が 2027-01-02 04:26 JST に公開されました。あわせて canary ビルド canary.20270101T192859Z-v1.1.3 も 2027-01-02 05:05 JST に公開されており、published_at が最も新しいのはこちらの canary ビルドです。v1.1.3 は v1.1.2 以降にマージされた 1,691 件の PR をすべてのチャネル向けにまとめたパッチリリースで、体系化された詳細なリリースノートは v1.2.0 で提供予定とされています。</p>
+
+<h3>🔧 新機能・改善</h3>
+<ul>
+  <li><strong>Marketplace の Agents タブ</strong>: 学習コーチや受信箱管理などの既製エージェント 13 種を閲覧し、クリックひとつで追加できるようになりました。追加したエージェントは独自のチャットと設定を持つコピーとして扱われ、ルーティンは一時停止状態で追加されます。</li>
+  <li><strong>音声認識のローカル実行が既定に</strong>: 新しいエンジン TinyASR が 75 言語を検出し、必要な言語のモデル（約 35MB）のみをダウンロードして端末上で動作します。利用者が自分で選んだ音声エンジンはそのまま維持されます。</li>
+  <li><strong>ルーティンの作成</strong>: 何をいつ行うかを文章で入力するだけでルーティンを作成できるようになりました。</li>
+  <li><strong>Library</strong>: お気に入り・コレクション・保存済み検索を Library で保持できるようになりました。</li>
+  <li><strong>アプリ内ブラウザ</strong>: ポップアップ経由のサインインと新規タブの開く操作に対応しました。</li>
+  <li><strong>その他</strong>: Desktop に Mail ページ、CLI・TUI に <code>/mail</code>、波形付きディクテーション、チャット単位でモデルを選ぶボタン、端末での数式の記号表示、macOS 差分ダウンロード更新、音声メモの継続利用などを追加しました。</li>
+</ul>
+
+<h3>🐛 主な修正</h3>
+<ul>
+  <li>同じチャットを 2 つのウィンドウで開いている場合に、もう一方のウィンドウから送ったメッセージの順序や表示が一時的に崩れる既知の問題が報告されています（次回リリースで修正予定）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3">v1.1.3</a> ／ <a href="https://github.com/NousResearch/hermes-agent/releases/tag/canary.20270101T192859Z-v1.1.3">canary.20270101T192859Z-v1.1.3</a></p>
+
+<h2>🐙 OpenClaw — v2026.12.27 / v2026.12.26 / v2027.1.1-beta.1</h2>
+<p>対象期間内に 3 件のリリースが公開されました。v2026.12.26（2027-01-01 14:54 JST 公開）、v2027.1.1-beta.1（2027-01-01 21:19 JST 公開）、v2026.12.27（2027-01-02 00:43 JST 公開）です。published_at が最も新しいのは v2026.12.27 です。</p>
+
+<h3>🔧 主な変更（v2026.12.27）</h3>
+<ul>
+  <li><strong>無料での開始</strong>: 導入手順で「No, start free」を選ぶと、カード情報なしで OpenRouter にサインインし、最初のモデル応答を試せます（日次上限あり、一部モデルは学習に利用される場合あり）。</li>
+  <li><strong>返信の取りこぼし対策</strong>: 長時間離席後にチャットへ戻った際の返信欠落や、Gateway の停止を修正しました。</li>
+  <li><strong>音声入力</strong>: 音声アップロード中に Stop を押しても、文字起こし全文が編集可能な下書きとして失われなくなりました。</li>
+  <li><strong>Telegram</strong>: 会話をリセットした後もグループ名と返信先が保持されます。</li>
+  <li><strong>更新と保守</strong>: Linux の Gateway が更新時に 1 件の返信を失う問題、ホスト名変更後に再起動が停止し続ける問題、macOS で 2 つ目の Gateway が起動できない場合に本体が無効化される問題などを修正しました。</li>
+</ul>
+
+<h3>🔧 主な変更（v2026.12.26）</h3>
+<ul>
+  <li><strong>返信の振り分け</strong>: 返信を正しいチャットに保ち、選択したモデル環境と自動化の定時実行の信頼性を高めました。</li>
+  <li><strong>セットアップ</strong>: エージェント選択の導線欠落と、システムエージェントのワークスペース移動時に他のエージェントを巻き込む問題を修正しました。</li>
+  <li><strong>Web UI</strong>: Claude CLI 起動中に送られたブラウザからのメッセージがキューに積まれ、独自のターンとして処理されるようになりました。検索インデックスからは隠し応答と背景イベントを除外します。</li>
+  <li><strong>Windows / OpenSSH</strong>: 管理対象の Windows インストールで、OpenSSH 経由のコマンドと Gateway 起動を復旧しました。</li>
+</ul>
+
+<h3>🔧 主な変更（v2027.1.1-beta.1・プレリリース）</h3>
+<ul>
+  <li><strong>ペアリング端末</strong>: ペアリング済みの Mac・Linux が既定でチャットをホストするようになりました（コマンド専用にしたい端末は <code>nodeHost.workerRuns.enabled</code> を <code>false</code> に設定）。</li>
+  <li><strong>接続断への耐性</strong>: サポート対象のモデル要求中にインターネット接続が失われても、再接続を待って処理を継続します。</li>
+  <li><strong>オフラインチャット（iPhone）</strong>: 最近の会話閲覧やオフラインでのチャット開始・送信予約に対応しました。</li>
+  <li><strong>その他</strong>: チャット検索、チャット間メッセージの配送状況表示、セッションのフォーク高速化（<code>session.transcriptStorage: "v2"</code>・実験的）、Claude Opus/Sonnet 5.6 の推奨追加などが含まれます。</li>
+</ul>
+<p>🔗 <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.27">v2026.12.27</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.26">v2026.12.26</a> ／ <a href="https://github.com/openclaw/openclaw/releases/tag/v2027.1.1-beta.1">v2027.1.1-beta.1</a></p>
+
+<h2>🐋 Orca — android-v0.0.90（プレリリース）</h2>
+<p>対象期間内に Orca Mobile Android の android-v0.0.90 が 2027-01-02 05:32 JST に公開されました。デスクトップ版の安定版は対象期間内の新規リリースはなく、最新版は v1.4.329（2026-12-31 19:22 JST 公開）です。</p>
+
+<h3>🔧 主な変更</h3>
+<ul>
+  <li><strong>新しい外観</strong>: ガラス調のバーとボタン、タップしたボタンから伸びるメニュー、横にスライドできるフローティングタブバーを採用しました。Home の外観はモバイルアプリの更新が必要です。</li>
+  <li><strong>Threads の操作</strong>: 左スワイプでスヌーズまたは完了にでき、PC 側にも同じ状態が反映されます。Threads は質問・直近の作業をまとめた 1 つのリストになり、プロジェクトでの絞り込みにも対応しました。</li>
+  <li><strong>Android の改善</strong>: メッセージボックスがキーボードに追従し、横向きでも崩れません。Orca のリンクをタップすると、アプリがバックグラウンドで終了していても該当箇所を開きます。</li>
+  <li><strong>再開位置の保持</strong>: PC がオフライン中に送ったメッセージは復帰後に送信され、Automations・MCP サーバー・Files・エージェント履歴は前回の表示内容ですぐに開きます。</li>
+  <li><strong>更新の起動</strong>: PC 側の Orca が古い場合、Feed の行に「Update」が表示され、タップで更新を開始できます（再起動が会話やターミナルを止める場合は事前に確認）。</li>
+</ul>
+<p>🔗 <a href="https://github.com/stablyai/orca/releases/tag/android-v0.0.90">Orca android-v0.0.90</a> ／ <a href="https://github.com/stablyai/orca/releases/tag/v1.4.329">v1.4.329</a></p>
+
+<h2>⚡ Next.js — v16.6.0-canary.43</h2>
+<ul>
+  <li><strong>v16.6.0-canary.43</strong>（2027-01-02 08:43 JST 公開）: next-swc で browserslist と wasmparser を重複排除し、コールドクレートのサイズを最適化しました。安定版の新規リリースはなく、最新安定版は v16.5.3 です。</li>
+</ul>
+<p>🔗 <a href="https://github.com/vercel/next.js/releases/tag/v16.6.0-canary.43">Next.js v16.6.0-canary.43</a></p>
+
+<h2>🟨 Hono — v5.0.8</h2>
+<ul>
+  <li><strong>v5.0.8</strong>（2027-01-01 21:48 JST 公開）: Bun で WebSocket アップグレード時にステータス 101 を返すよう修正し、immutable ヘッダーを持つレスポンスへのヘッダー設定、Cloudflare Workers での要求された WebSocket サブプロトコルの返却、SSG で正規表現パラメータが重複するルートのファイル生成を修正しました。</li>
+</ul>
+<p>🔗 <a href="https://github.com/honojs/hono/releases/tag/v5.0.8">Hono v5.0.8</a></p>
+
+<h2>☁️ AWS / Azure / GCP</h2>
+<ul>
+  <li><strong>AWS</strong>: 対象期間内の新規アップデートは確認されませんでした。What's New フィードの最新項目は Amazon Connect Customer の習熟度レベル拡張（2027-01-01 04:46 JST 公開）です。</li>
+  <li><strong>Azure</strong>: 対象期間内の新規アップデートは確認されませんでした。</li>
+  <li><strong>GCP</strong>: 対象期間内の新規アップデートは確認されませんでした。公式リリースノートの最新エントリは 2026-12-31 付の Apigee hybrid v1.15.15 です。</li>
+</ul>
+
+<p class="empty-notice"><strong>React</strong>（最新安定版 v19.3.1、2026-10-15 02:06 JST 公開）、<strong>Python / Django / Java / Spring Boot / Claude API・SDK</strong>（Spring Boot 最新 v4.2.1 は 2026-12-18 18:49 JST 公開、anthropic-sdk-python 最新 v2.25.0 は 2026-12-23 03:33 JST 公開で、いずれも対象期間外）については、対象期間内の公式アップデート・リリース・セキュリティアドバイザリは確認されませんでした。</p>
+
+</article>
+</main>
+
+<footer>
+  <p><a href="https://github.com/k02miu/tech-news" target="_blank" rel="noopener noreferrer">k02miu/tech-news</a> · Generated by Hermes Agent cron</p>
+</footer>
+</body>
+</html>
